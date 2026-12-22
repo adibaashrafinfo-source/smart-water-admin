@@ -1,8 +1,0 @@
-import { DndContext,closestCenter,PointerSensor,KeyboardSensor,useSensor,useSensors,type DragEndEvent } from '@dnd-kit/core';
-import { SortableContext,useSortable,verticalListSortingStrategy,sortableKeyboardCoordinates,arrayMove } from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
-import { GripVertical } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import type { ReactNode } from 'react';
-function Row({id,children}:{id:string;children:ReactNode}){const {attributes,listeners,setNodeRef,transform,transition}=useSortable({id});return <div ref={setNodeRef} style={{transform:CSS.Transform.toString(transform),transition}} className="cms-sort-row"><Button type="button" variant="ghost" size="icon" title="Drag to reorder" aria-label="Drag to reorder" {...attributes} {...listeners}><GripVertical size={15}/></Button><div className="cms-sort-body">{children}</div></div>;}
-export function SortableList<T>({items,id,onChange,render}:{items:T[];id:(item:T,index:number)=>string;onChange:(items:T[])=>void;render:(item:T,index:number)=>ReactNode}){const sensors=useSensors(useSensor(PointerSensor,{activationConstraint:{distance:5}}),useSensor(KeyboardSensor,{coordinateGetter:sortableKeyboardCoordinates}));const ids=items.map(id);function end(e:DragEndEvent){if(e.over && e.active.id!==e.over.id)onChange(arrayMove(items,ids.indexOf(String(e.active.id)),ids.indexOf(String(e.over.id))));}return <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={end}><SortableContext items={ids} strategy={verticalListSortingStrategy}>{items.map((item,i)=><Row id={id(item,i)} key={id(item,i)}>{render(item,i)}</Row>)}</SortableContext></DndContext>;}

@@ -58,7 +58,6 @@ describe("permission matrix drives menus and the API", () => {
     expect(canAccessPath(["cashier"], "/admin/crm/leads", a("cashier"))).toBe(false);
     expect(canAccessPath(["sales_executive"], "/admin/crm/leads", a("sales_executive"))).toBe(true);
     expect(canAccessPath(["engineer"], "/admin/crm/leads", a("engineer"))).toBe(false);
-    expect(canAccessPath(["content_editor"], "/admin/cms/pages", a("content_editor"))).toBe(true);
     expect(canAccessPath(["content_editor"], "/admin/accounts", a("content_editor"))).toBe(false);
   });
 });

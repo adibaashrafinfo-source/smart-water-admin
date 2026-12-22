@@ -21,7 +21,6 @@ export const DEMO_ACCOUNTS: Array<{ role: AppRole; email: string }> = [
   { role: "accounts", email: "accounts@smartwater.demo" },
   { role: "store_manager", email: "store@smartwater.demo" },
   { role: "cashier", email: "cashier@smartwater.demo" },
-  { role: "content_editor", email: "editor@smartwater.demo" },
 ];
 
 export const hasRole = (roles: readonly AppRole[] | undefined, role: AppRole) => !!roles?.includes(role);
@@ -30,11 +29,10 @@ export const hasAny = (roles: readonly AppRole[] | undefined, want: readonly App
 /** Purchase price, landed cost, profit and margin. Never for cashier or sales executive. */
 export const canSeeCost = (roles: readonly AppRole[] | undefined) => hasAny(roles, ["admin", "accounts"]);
 
-export type AdminModule = "crm" | "inventory" | "procurement" | "accounts" | "cms" | "settings";
+export type AdminModule = "crm" | "inventory" | "procurement" | "accounts" | "settings";
 
 const CRM: AppRole[] = ["admin", "sales_manager", "sales_executive", "engineer", "accounts", "store_manager"];
 const INVENTORY: AppRole[] = ["admin", "sales_manager", "engineer", "accounts", "store_manager"];
-const CMS: AppRole[] = ["admin", "content_editor"];
 
 /** Prompt 10 CRM screens: shared by route guards and the mock API. Accounts cannot open Leads. */
 export const CRM_ACCESS = {
@@ -162,8 +160,6 @@ export function resourcesOfPath(pathname: string): string[] | null {
   if (p.startsWith("/admin/inventory")) return ["inventory"];
   if (p.startsWith("/admin/accounts/payroll")) return ["accounts", "employees"];
   if (p.startsWith("/admin/accounts")) return ["accounts"];
-  if (p === "/admin/cms/inquiries") return ["cms", "leads"];
-  if (p.startsWith("/admin/cms")) return ["cms"];
   if (p === "/admin/settings/audit-log") return ["settings"];
   if (p.startsWith("/admin/settings")) return ["settings"];
   return null;
@@ -231,8 +227,6 @@ function staticCanAccess(roles: readonly AppRole[] | undefined, pathname: string
   if (p.startsWith("/admin/inventory/sales")) return hasAny(roles, INV_ACCESS.sales);
   if (p.startsWith("/admin/inventory/parties")) return hasAny(roles, INV_ACCESS.parties);
   if (p.startsWith("/admin/inventory")) return hasAny(roles, INVENTORY);
-  if (p === "/admin/cms/inquiries") return hasAny(roles, ["admin", "content_editor", "sales_manager"]);
-  if (p.startsWith("/admin/cms")) return hasAny(roles, CMS);
   if (p === "/admin/settings/audit-log") return hasAny(roles, ["admin", "accounts"]);
   if (p.startsWith("/admin/settings")) return hasRole(roles, "admin");
   return hasRole(roles, "admin");
@@ -258,7 +252,6 @@ export const MODULE_HOME: Record<AdminModule, string> = {
   procurement: "/admin/procurement",
   accounts: "/admin/accounts",
   inventory: "/admin/inventory",
-  cms: "/admin/cms/pages",
   settings: "/admin/settings/users",
 };
 
@@ -275,23 +268,19 @@ export function moduleEntry(roles: readonly AppRole[], m: AdminModule, access?: 
   }
   if (m === "procurement") return ok("/admin/procurement") ? "/admin/procurement" : ok("/admin/procurement/requests") ? "/admin/procurement/requests" : null;
   if (m === "accounts") return ok("/admin/accounts") ? "/admin/accounts" : ok("/admin/accounts/payroll") ? "/admin/accounts/payroll" : null;
-  if (m === "cms") {
-    for (const p of ["/admin/cms/pages", "/admin/cms/inquiries"]) if (ok(p)) return p;
-    return null;
-  }
   if (ok("/admin")) return "/admin";
   for (const p of ["/admin/crm/leads", "/admin/crm/customers", "/admin/crm/quotations", "/admin/crm/projects", "/admin/crm/service", "/admin/crm/reports"]) if (ok(p)) return p;
   return null;
 }
 
 export function visibleModules(roles: readonly AppRole[], access?: Access): AdminModule[] {
-  return (["crm", "inventory", "procurement", "accounts", "cms", "settings"] as AdminModule[]).filter((m) => moduleEntry(roles, m, access));
+  return (["crm", "inventory", "procurement", "accounts", "settings"] as AdminModule[]).filter((m) => moduleEntry(roles, m, access));
 }
 
 /** Where to land after sign in: the first module this user may open. */
 export function homeFor(roles: readonly AppRole[], access?: Access): string {
   if (hasRole(roles, "admin")) return "/admin";
-  const order: AdminModule[] = ["crm", "inventory", "procurement", "accounts", "cms", "settings"];
+  const order: AdminModule[] = ["crm", "inventory", "procurement", "accounts", "settings"];
   for (const m of order) { const e = moduleEntry(roles, m, access); if (e) return e; }
   return "/admin";
 }
@@ -300,7 +289,6 @@ export function moduleOfPath(pathname: string): AdminModule {
   if (pathname.startsWith("/admin/inventory")) return "inventory";
   if (pathname.startsWith("/admin/procurement")) return "procurement";
   if (pathname.startsWith("/admin/accounts")) return "accounts";
-  if (pathname.startsWith("/admin/cms")) return "cms";
   if (pathname.startsWith("/admin/settings")) return "settings";
   return "crm";
 }

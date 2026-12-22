@@ -21,7 +21,6 @@ const MODULE_ICON: Record<AdminModule, typeof User> = {
   inventory: Boxes,
   procurement: Ship,
   accounts: Wallet,
-  cms: LayoutDashboard,
   settings: SlidersHorizontal,
 };
 
@@ -175,7 +174,7 @@ function Bell_() {
 function Topbar({ mod, onMenu, menuOpen }: { mod: AdminModule; onMenu: () => void; menuOpen: boolean }) {
   const { user, roles, logout } = useAuth();
   const navigate = useNavigate();
-  const placeholder = mod === "inventory" ? "Search products, invoices, parties…" : mod === "cms" ? "Search pages, media, inquiries…" : "Search leads, companies, quotations…";
+  const placeholder = mod === "inventory" ? "Search products, invoices, parties…" : "Search leads, companies, quotations…";
   const [profile, setProfile] = useState(false);
   const sub = useMemo(() => (user?.roles ?? roles).map((r) => ROLE_LABELS[r]).join(", "), [user, roles]);
 
@@ -236,7 +235,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
     return () => { window.removeEventListener("keydown", esc); document.body.classList.remove("menu-lock"); };
   }, [menu]);
   return (
-    <div className={`app ${mod === 'cms' ? 'cms-workspace' : ''}`}>
+    <div className="app">
       <Sidebar mod={mod} open={menu} onClose={() => setMenu(false)} />
       <div className={`menu-overlay${menu ? " on" : ""}`} onClick={() => setMenu(false)} aria-hidden="true" />
       <div className="main">

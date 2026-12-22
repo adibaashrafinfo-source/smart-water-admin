@@ -32,15 +32,6 @@ import { Route as AdminAccountsEmployeesRouteImport } from './routes/admin.accou
 import { Route as AdminAccountsExpensesRouteImport } from './routes/admin.accounts.expenses'
 import { Route as AdminAccountsPayrollRouteImport } from './routes/admin.accounts.payroll'
 import { Route as AdminAccountsSalesRouteImport } from './routes/admin.accounts.sales'
-import { Route as AdminCmsBrandsRouteImport } from './routes/admin.cms.brands'
-import { Route as AdminCmsHeaderFooterRouteImport } from './routes/admin.cms.header-footer'
-import { Route as AdminCmsIndustriesRouteImport } from './routes/admin.cms.industries'
-import { Route as AdminCmsInquiriesRouteImport } from './routes/admin.cms.inquiries'
-import { Route as AdminCmsMediaRouteImport } from './routes/admin.cms.media'
-import { Route as AdminCmsProductsRouteImport } from './routes/admin.cms.products'
-import { Route as AdminCmsProjectsRouteImport } from './routes/admin.cms.projects'
-import { Route as AdminCmsSeoRouteImport } from './routes/admin.cms.seo'
-import { Route as AdminCmsSiteSettingsRouteImport } from './routes/admin.cms.site-settings'
 import { Route as AdminCrmEmployeesRouteImport } from './routes/admin.crm.employees'
 import { Route as AdminCrmLeadsRouteImport } from './routes/admin.crm.leads'
 import { Route as AdminCrmProjectsRouteImport } from './routes/admin.crm.projects'
@@ -69,9 +60,6 @@ import { Route as AdminSettingsNumberingRouteImport } from './routes/admin.setti
 import { Route as AdminSettingsRolesRouteImport } from './routes/admin.settings.roles'
 import { Route as AdminSettingsUsersRouteImport } from './routes/admin.settings.users'
 import { Route as ProductsCategoryItemRouteImport } from './routes/products_.$category.$item'
-import { Route as AdminCmsPagesIndexRouteImport } from './routes/admin.cms.pages.index'
-import { Route as AdminCmsPagesIdRouteImport } from './routes/admin.cms.pages.$id'
-import { Route as AdminCmsPreviewIdRouteImport } from './routes/admin.cms.preview.$id'
 import { Route as AdminCrmCustomersIndexRouteImport } from './routes/admin.crm.customers.index'
 import { Route as AdminCrmCustomersIdRouteImport } from './routes/admin.crm.customers.$id'
 import { Route as AdminCrmLeadsIdRouteImport } from './routes/admin.crm.leads_.$id'
@@ -197,51 +185,6 @@ const AdminAccountsPayrollRoute = AdminAccountsPayrollRouteImport.update({
 const AdminAccountsSalesRoute = AdminAccountsSalesRouteImport.update({
   id: '/accounts/sales',
   path: '/accounts/sales',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsBrandsRoute = AdminCmsBrandsRouteImport.update({
-  id: '/cms/brands',
-  path: '/cms/brands',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsHeaderFooterRoute = AdminCmsHeaderFooterRouteImport.update({
-  id: '/cms/header-footer',
-  path: '/cms/header-footer',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsIndustriesRoute = AdminCmsIndustriesRouteImport.update({
-  id: '/cms/industries',
-  path: '/cms/industries',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsInquiriesRoute = AdminCmsInquiriesRouteImport.update({
-  id: '/cms/inquiries',
-  path: '/cms/inquiries',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsMediaRoute = AdminCmsMediaRouteImport.update({
-  id: '/cms/media',
-  path: '/cms/media',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsProductsRoute = AdminCmsProductsRouteImport.update({
-  id: '/cms/products',
-  path: '/cms/products',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsProjectsRoute = AdminCmsProjectsRouteImport.update({
-  id: '/cms/projects',
-  path: '/cms/projects',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsSeoRoute = AdminCmsSeoRouteImport.update({
-  id: '/cms/seo',
-  path: '/cms/seo',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsSiteSettingsRoute = AdminCmsSiteSettingsRouteImport.update({
-  id: '/cms/site-settings',
-  path: '/cms/site-settings',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminCrmEmployeesRoute = AdminCrmEmployeesRouteImport.update({
@@ -388,21 +331,6 @@ const ProductsCategoryItemRoute = ProductsCategoryItemRouteImport.update({
   path: '/$item',
   getParentRoute: () => ProductsCategoryRoute,
 } as any)
-const AdminCmsPagesIndexRoute = AdminCmsPagesIndexRouteImport.update({
-  id: '/cms/pages/',
-  path: '/cms/pages/',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsPagesIdRoute = AdminCmsPagesIdRouteImport.update({
-  id: '/cms/pages/$id',
-  path: '/cms/pages/$id',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCmsPreviewIdRoute = AdminCmsPreviewIdRouteImport.update({
-  id: '/cms/preview/$id',
-  path: '/cms/preview/$id',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminCrmCustomersIndexRoute = AdminCrmCustomersIndexRouteImport.update({
   id: '/crm/customers/',
   path: '/crm/customers/',
@@ -486,15 +414,6 @@ export interface FileRoutesByFullPath {
   '/admin/accounts/expenses': typeof AdminAccountsExpensesRoute
   '/admin/accounts/payroll': typeof AdminAccountsPayrollRoute
   '/admin/accounts/sales': typeof AdminAccountsSalesRoute
-  '/admin/cms/brands': typeof AdminCmsBrandsRoute
-  '/admin/cms/header-footer': typeof AdminCmsHeaderFooterRoute
-  '/admin/cms/industries': typeof AdminCmsIndustriesRoute
-  '/admin/cms/inquiries': typeof AdminCmsInquiriesRoute
-  '/admin/cms/media': typeof AdminCmsMediaRoute
-  '/admin/cms/products': typeof AdminCmsProductsRoute
-  '/admin/cms/projects': typeof AdminCmsProjectsRoute
-  '/admin/cms/seo': typeof AdminCmsSeoRoute
-  '/admin/cms/site-settings': typeof AdminCmsSiteSettingsRoute
   '/admin/crm/employees': typeof AdminCrmEmployeesRoute
   '/admin/crm/leads': typeof AdminCrmLeadsRoute
   '/admin/crm/projects': typeof AdminCrmProjectsRoute
@@ -524,8 +443,6 @@ export interface FileRoutesByFullPath {
   '/admin/accounts/': typeof AdminAccountsIndexRoute
   '/admin/inventory/': typeof AdminInventoryIndexRoute
   '/admin/procurement/': typeof AdminProcurementIndexRoute
-  '/admin/cms/pages/$id': typeof AdminCmsPagesIdRoute
-  '/admin/cms/preview/$id': typeof AdminCmsPreviewIdRoute
   '/admin/crm/customers/$id': typeof AdminCrmCustomersIdRoute
   '/admin/crm/leads/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/quotations/$id': typeof AdminCrmQuotationsIdRoute
@@ -534,7 +451,6 @@ export interface FileRoutesByFullPath {
   '/admin/inventory/invoices/$id': typeof AdminInventoryInvoicesIdRoute
   '/admin/inventory/products/$id': typeof AdminInventoryProductsIdRoute
   '/admin/inventory/products/new': typeof AdminInventoryProductsNewRoute
-  '/admin/cms/pages/': typeof AdminCmsPagesIndexRoute
   '/admin/crm/customers/': typeof AdminCrmCustomersIndexRoute
   '/admin/crm/quotations/': typeof AdminCrmQuotationsIndexRoute
   '/admin/inventory/products/': typeof AdminInventoryProductsIndexRoute
@@ -561,15 +477,6 @@ export interface FileRoutesByTo {
   '/admin/accounts/expenses': typeof AdminAccountsExpensesRoute
   '/admin/accounts/payroll': typeof AdminAccountsPayrollRoute
   '/admin/accounts/sales': typeof AdminAccountsSalesRoute
-  '/admin/cms/brands': typeof AdminCmsBrandsRoute
-  '/admin/cms/header-footer': typeof AdminCmsHeaderFooterRoute
-  '/admin/cms/industries': typeof AdminCmsIndustriesRoute
-  '/admin/cms/inquiries': typeof AdminCmsInquiriesRoute
-  '/admin/cms/media': typeof AdminCmsMediaRoute
-  '/admin/cms/products': typeof AdminCmsProductsRoute
-  '/admin/cms/projects': typeof AdminCmsProjectsRoute
-  '/admin/cms/seo': typeof AdminCmsSeoRoute
-  '/admin/cms/site-settings': typeof AdminCmsSiteSettingsRoute
   '/admin/crm/employees': typeof AdminCrmEmployeesRoute
   '/admin/crm/leads': typeof AdminCrmLeadsRoute
   '/admin/crm/projects': typeof AdminCrmProjectsRoute
@@ -599,8 +506,6 @@ export interface FileRoutesByTo {
   '/admin/accounts': typeof AdminAccountsIndexRoute
   '/admin/inventory': typeof AdminInventoryIndexRoute
   '/admin/procurement': typeof AdminProcurementIndexRoute
-  '/admin/cms/pages/$id': typeof AdminCmsPagesIdRoute
-  '/admin/cms/preview/$id': typeof AdminCmsPreviewIdRoute
   '/admin/crm/customers/$id': typeof AdminCrmCustomersIdRoute
   '/admin/crm/leads/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/quotations/$id': typeof AdminCrmQuotationsIdRoute
@@ -609,7 +514,6 @@ export interface FileRoutesByTo {
   '/admin/inventory/invoices/$id': typeof AdminInventoryInvoicesIdRoute
   '/admin/inventory/products/$id': typeof AdminInventoryProductsIdRoute
   '/admin/inventory/products/new': typeof AdminInventoryProductsNewRoute
-  '/admin/cms/pages': typeof AdminCmsPagesIndexRoute
   '/admin/crm/customers': typeof AdminCrmCustomersIndexRoute
   '/admin/crm/quotations': typeof AdminCrmQuotationsIndexRoute
   '/admin/inventory/products': typeof AdminInventoryProductsIndexRoute
@@ -638,15 +542,6 @@ export interface FileRoutesById {
   '/admin/accounts/expenses': typeof AdminAccountsExpensesRoute
   '/admin/accounts/payroll': typeof AdminAccountsPayrollRoute
   '/admin/accounts/sales': typeof AdminAccountsSalesRoute
-  '/admin/cms/brands': typeof AdminCmsBrandsRoute
-  '/admin/cms/header-footer': typeof AdminCmsHeaderFooterRoute
-  '/admin/cms/industries': typeof AdminCmsIndustriesRoute
-  '/admin/cms/inquiries': typeof AdminCmsInquiriesRoute
-  '/admin/cms/media': typeof AdminCmsMediaRoute
-  '/admin/cms/products': typeof AdminCmsProductsRoute
-  '/admin/cms/projects': typeof AdminCmsProjectsRoute
-  '/admin/cms/seo': typeof AdminCmsSeoRoute
-  '/admin/cms/site-settings': typeof AdminCmsSiteSettingsRoute
   '/admin/crm/employees': typeof AdminCrmEmployeesRoute
   '/admin/crm/leads': typeof AdminCrmLeadsRoute
   '/admin/crm/projects': typeof AdminCrmProjectsRoute
@@ -676,8 +571,6 @@ export interface FileRoutesById {
   '/admin/accounts/': typeof AdminAccountsIndexRoute
   '/admin/inventory/': typeof AdminInventoryIndexRoute
   '/admin/procurement/': typeof AdminProcurementIndexRoute
-  '/admin/cms/pages/$id': typeof AdminCmsPagesIdRoute
-  '/admin/cms/preview/$id': typeof AdminCmsPreviewIdRoute
   '/admin/crm/customers/$id': typeof AdminCrmCustomersIdRoute
   '/admin/crm/leads_/$id': typeof AdminCrmLeadsIdRoute
   '/admin/crm/quotations/$id': typeof AdminCrmQuotationsIdRoute
@@ -686,7 +579,6 @@ export interface FileRoutesById {
   '/admin/inventory/invoices/$id': typeof AdminInventoryInvoicesIdRoute
   '/admin/inventory/products/$id': typeof AdminInventoryProductsIdRoute
   '/admin/inventory/products/new': typeof AdminInventoryProductsNewRoute
-  '/admin/cms/pages/': typeof AdminCmsPagesIndexRoute
   '/admin/crm/customers/': typeof AdminCrmCustomersIndexRoute
   '/admin/crm/quotations/': typeof AdminCrmQuotationsIndexRoute
   '/admin/inventory/products/': typeof AdminInventoryProductsIndexRoute
@@ -716,15 +608,6 @@ export interface FileRouteTypes {
     | '/admin/accounts/expenses'
     | '/admin/accounts/payroll'
     | '/admin/accounts/sales'
-    | '/admin/cms/brands'
-    | '/admin/cms/header-footer'
-    | '/admin/cms/industries'
-    | '/admin/cms/inquiries'
-    | '/admin/cms/media'
-    | '/admin/cms/products'
-    | '/admin/cms/projects'
-    | '/admin/cms/seo'
-    | '/admin/cms/site-settings'
     | '/admin/crm/employees'
     | '/admin/crm/leads'
     | '/admin/crm/projects'
@@ -754,8 +637,6 @@ export interface FileRouteTypes {
     | '/admin/accounts/'
     | '/admin/inventory/'
     | '/admin/procurement/'
-    | '/admin/cms/pages/$id'
-    | '/admin/cms/preview/$id'
     | '/admin/crm/customers/$id'
     | '/admin/crm/leads/$id'
     | '/admin/crm/quotations/$id'
@@ -764,7 +645,6 @@ export interface FileRouteTypes {
     | '/admin/inventory/invoices/$id'
     | '/admin/inventory/products/$id'
     | '/admin/inventory/products/new'
-    | '/admin/cms/pages/'
     | '/admin/crm/customers/'
     | '/admin/crm/quotations/'
     | '/admin/inventory/products/'
@@ -791,15 +671,6 @@ export interface FileRouteTypes {
     | '/admin/accounts/expenses'
     | '/admin/accounts/payroll'
     | '/admin/accounts/sales'
-    | '/admin/cms/brands'
-    | '/admin/cms/header-footer'
-    | '/admin/cms/industries'
-    | '/admin/cms/inquiries'
-    | '/admin/cms/media'
-    | '/admin/cms/products'
-    | '/admin/cms/projects'
-    | '/admin/cms/seo'
-    | '/admin/cms/site-settings'
     | '/admin/crm/employees'
     | '/admin/crm/leads'
     | '/admin/crm/projects'
@@ -829,8 +700,6 @@ export interface FileRouteTypes {
     | '/admin/accounts'
     | '/admin/inventory'
     | '/admin/procurement'
-    | '/admin/cms/pages/$id'
-    | '/admin/cms/preview/$id'
     | '/admin/crm/customers/$id'
     | '/admin/crm/leads/$id'
     | '/admin/crm/quotations/$id'
@@ -839,7 +708,6 @@ export interface FileRouteTypes {
     | '/admin/inventory/invoices/$id'
     | '/admin/inventory/products/$id'
     | '/admin/inventory/products/new'
-    | '/admin/cms/pages'
     | '/admin/crm/customers'
     | '/admin/crm/quotations'
     | '/admin/inventory/products'
@@ -867,15 +735,6 @@ export interface FileRouteTypes {
     | '/admin/accounts/expenses'
     | '/admin/accounts/payroll'
     | '/admin/accounts/sales'
-    | '/admin/cms/brands'
-    | '/admin/cms/header-footer'
-    | '/admin/cms/industries'
-    | '/admin/cms/inquiries'
-    | '/admin/cms/media'
-    | '/admin/cms/products'
-    | '/admin/cms/projects'
-    | '/admin/cms/seo'
-    | '/admin/cms/site-settings'
     | '/admin/crm/employees'
     | '/admin/crm/leads'
     | '/admin/crm/projects'
@@ -905,8 +764,6 @@ export interface FileRouteTypes {
     | '/admin/accounts/'
     | '/admin/inventory/'
     | '/admin/procurement/'
-    | '/admin/cms/pages/$id'
-    | '/admin/cms/preview/$id'
     | '/admin/crm/customers/$id'
     | '/admin/crm/leads_/$id'
     | '/admin/crm/quotations/$id'
@@ -915,7 +772,6 @@ export interface FileRouteTypes {
     | '/admin/inventory/invoices/$id'
     | '/admin/inventory/products/$id'
     | '/admin/inventory/products/new'
-    | '/admin/cms/pages/'
     | '/admin/crm/customers/'
     | '/admin/crm/quotations/'
     | '/admin/inventory/products/'
@@ -1101,69 +957,6 @@ declare module '@tanstack/react-router' {
       path: '/accounts/sales'
       fullPath: '/admin/accounts/sales'
       preLoaderRoute: typeof AdminAccountsSalesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/brands': {
-      id: '/admin/cms/brands'
-      path: '/cms/brands'
-      fullPath: '/admin/cms/brands'
-      preLoaderRoute: typeof AdminCmsBrandsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/header-footer': {
-      id: '/admin/cms/header-footer'
-      path: '/cms/header-footer'
-      fullPath: '/admin/cms/header-footer'
-      preLoaderRoute: typeof AdminCmsHeaderFooterRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/industries': {
-      id: '/admin/cms/industries'
-      path: '/cms/industries'
-      fullPath: '/admin/cms/industries'
-      preLoaderRoute: typeof AdminCmsIndustriesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/inquiries': {
-      id: '/admin/cms/inquiries'
-      path: '/cms/inquiries'
-      fullPath: '/admin/cms/inquiries'
-      preLoaderRoute: typeof AdminCmsInquiriesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/media': {
-      id: '/admin/cms/media'
-      path: '/cms/media'
-      fullPath: '/admin/cms/media'
-      preLoaderRoute: typeof AdminCmsMediaRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/products': {
-      id: '/admin/cms/products'
-      path: '/cms/products'
-      fullPath: '/admin/cms/products'
-      preLoaderRoute: typeof AdminCmsProductsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/projects': {
-      id: '/admin/cms/projects'
-      path: '/cms/projects'
-      fullPath: '/admin/cms/projects'
-      preLoaderRoute: typeof AdminCmsProjectsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/seo': {
-      id: '/admin/cms/seo'
-      path: '/cms/seo'
-      fullPath: '/admin/cms/seo'
-      preLoaderRoute: typeof AdminCmsSeoRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/site-settings': {
-      id: '/admin/cms/site-settings'
-      path: '/cms/site-settings'
-      fullPath: '/admin/cms/site-settings'
-      preLoaderRoute: typeof AdminCmsSiteSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/crm/employees': {
@@ -1362,27 +1155,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsCategoryItemRouteImport
       parentRoute: typeof ProductsCategoryRoute
     }
-    '/admin/cms/pages/': {
-      id: '/admin/cms/pages/'
-      path: '/cms/pages'
-      fullPath: '/admin/cms/pages/'
-      preLoaderRoute: typeof AdminCmsPagesIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/pages/$id': {
-      id: '/admin/cms/pages/$id'
-      path: '/cms/pages/$id'
-      fullPath: '/admin/cms/pages/$id'
-      preLoaderRoute: typeof AdminCmsPagesIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/cms/preview/$id': {
-      id: '/admin/cms/preview/$id'
-      path: '/cms/preview/$id'
-      fullPath: '/admin/cms/preview/$id'
-      preLoaderRoute: typeof AdminCmsPreviewIdRouteImport
-      parentRoute: typeof AdminRoute
-    }
     '/admin/crm/customers/': {
       id: '/admin/crm/customers/'
       path: '/crm/customers'
@@ -1470,15 +1242,6 @@ interface AdminRouteChildren {
   AdminAccountsExpensesRoute: typeof AdminAccountsExpensesRoute
   AdminAccountsPayrollRoute: typeof AdminAccountsPayrollRoute
   AdminAccountsSalesRoute: typeof AdminAccountsSalesRoute
-  AdminCmsBrandsRoute: typeof AdminCmsBrandsRoute
-  AdminCmsHeaderFooterRoute: typeof AdminCmsHeaderFooterRoute
-  AdminCmsIndustriesRoute: typeof AdminCmsIndustriesRoute
-  AdminCmsInquiriesRoute: typeof AdminCmsInquiriesRoute
-  AdminCmsMediaRoute: typeof AdminCmsMediaRoute
-  AdminCmsProductsRoute: typeof AdminCmsProductsRoute
-  AdminCmsProjectsRoute: typeof AdminCmsProjectsRoute
-  AdminCmsSeoRoute: typeof AdminCmsSeoRoute
-  AdminCmsSiteSettingsRoute: typeof AdminCmsSiteSettingsRoute
   AdminCrmEmployeesRoute: typeof AdminCrmEmployeesRoute
   AdminCrmLeadsRoute: typeof AdminCrmLeadsRoute
   AdminCrmProjectsRoute: typeof AdminCrmProjectsRoute
@@ -1507,8 +1270,6 @@ interface AdminRouteChildren {
   AdminAccountsIndexRoute: typeof AdminAccountsIndexRoute
   AdminInventoryIndexRoute: typeof AdminInventoryIndexRoute
   AdminProcurementIndexRoute: typeof AdminProcurementIndexRoute
-  AdminCmsPagesIdRoute: typeof AdminCmsPagesIdRoute
-  AdminCmsPreviewIdRoute: typeof AdminCmsPreviewIdRoute
   AdminCrmCustomersIdRoute: typeof AdminCrmCustomersIdRoute
   AdminCrmLeadsIdRoute: typeof AdminCrmLeadsIdRoute
   AdminCrmQuotationsIdRoute: typeof AdminCrmQuotationsIdRoute
@@ -1517,7 +1278,6 @@ interface AdminRouteChildren {
   AdminInventoryInvoicesIdRoute: typeof AdminInventoryInvoicesIdRoute
   AdminInventoryProductsIdRoute: typeof AdminInventoryProductsIdRoute
   AdminInventoryProductsNewRoute: typeof AdminInventoryProductsNewRoute
-  AdminCmsPagesIndexRoute: typeof AdminCmsPagesIndexRoute
   AdminCrmCustomersIndexRoute: typeof AdminCrmCustomersIndexRoute
   AdminCrmQuotationsIndexRoute: typeof AdminCrmQuotationsIndexRoute
   AdminInventoryProductsIndexRoute: typeof AdminInventoryProductsIndexRoute
@@ -1530,15 +1290,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAccountsExpensesRoute: AdminAccountsExpensesRoute,
   AdminAccountsPayrollRoute: AdminAccountsPayrollRoute,
   AdminAccountsSalesRoute: AdminAccountsSalesRoute,
-  AdminCmsBrandsRoute: AdminCmsBrandsRoute,
-  AdminCmsHeaderFooterRoute: AdminCmsHeaderFooterRoute,
-  AdminCmsIndustriesRoute: AdminCmsIndustriesRoute,
-  AdminCmsInquiriesRoute: AdminCmsInquiriesRoute,
-  AdminCmsMediaRoute: AdminCmsMediaRoute,
-  AdminCmsProductsRoute: AdminCmsProductsRoute,
-  AdminCmsProjectsRoute: AdminCmsProjectsRoute,
-  AdminCmsSeoRoute: AdminCmsSeoRoute,
-  AdminCmsSiteSettingsRoute: AdminCmsSiteSettingsRoute,
   AdminCrmEmployeesRoute: AdminCrmEmployeesRoute,
   AdminCrmLeadsRoute: AdminCrmLeadsRoute,
   AdminCrmProjectsRoute: AdminCrmProjectsRoute,
@@ -1567,8 +1318,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAccountsIndexRoute: AdminAccountsIndexRoute,
   AdminInventoryIndexRoute: AdminInventoryIndexRoute,
   AdminProcurementIndexRoute: AdminProcurementIndexRoute,
-  AdminCmsPagesIdRoute: AdminCmsPagesIdRoute,
-  AdminCmsPreviewIdRoute: AdminCmsPreviewIdRoute,
   AdminCrmCustomersIdRoute: AdminCrmCustomersIdRoute,
   AdminCrmLeadsIdRoute: AdminCrmLeadsIdRoute,
   AdminCrmQuotationsIdRoute: AdminCrmQuotationsIdRoute,
@@ -1577,7 +1326,6 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminInventoryInvoicesIdRoute: AdminInventoryInvoicesIdRoute,
   AdminInventoryProductsIdRoute: AdminInventoryProductsIdRoute,
   AdminInventoryProductsNewRoute: AdminInventoryProductsNewRoute,
-  AdminCmsPagesIndexRoute: AdminCmsPagesIndexRoute,
   AdminCrmCustomersIndexRoute: AdminCrmCustomersIndexRoute,
   AdminCrmQuotationsIndexRoute: AdminCrmQuotationsIndexRoute,
   AdminInventoryProductsIndexRoute: AdminInventoryProductsIndexRoute,

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Ship, ClipboardList, PackageCheck, BarChart3, CheckSquare, ClipboardCheck, FileText, Globe, HardHat, Image, Inbox, LayoutDashboard, Layers, ListTree, Package, PanelBottom, Receipt, RotateCcw, Settings, ShieldCheck, ShoppingCart, Tags, Truck, Users, Warehouse, Wrench, Factory, FolderKanban, Building2, Database, History , Wallet } from "lucide-react";
+import { Ship, ClipboardList, PackageCheck, BarChart3, CheckSquare, ClipboardCheck, FileText, HardHat, Inbox, LayoutDashboard, Layers, Package, Receipt, RotateCcw, Settings, ShieldCheck, ShoppingCart, Truck, Users, Warehouse, Wrench, Building2, Database, History , Wallet } from "lucide-react";
 import type { LinkProps } from "@tanstack/react-router";
 import type { AdminModule } from "@/lib/rules/roles";
 
@@ -15,13 +15,12 @@ export interface NavGroup {
   items: NavItem[];
 }
 
-export const MODULE_LABEL: Record<AdminModule, string> = { crm: "CRM", inventory: "Inventory", procurement: "Procurement", accounts: "Accounts", cms: "CMS", settings: "Settings" };
+export const MODULE_LABEL: Record<AdminModule, string> = { crm: "CRM", inventory: "Inventory", procurement: "Procurement", accounts: "Accounts", settings: "Settings" };
 export const MODULE_SUBTITLE: Record<AdminModule, string> = {
   crm: "CRM · Water Treatment",
   inventory: "Inventory · POS",
   procurement: "Procurement · Imports",
   accounts: "Accounts · Money",
-  cms: "CMS · Website",
   settings: "Settings · Access",
 };
 export const MODULE_FOOTER: Record<AdminModule, [string, string]> = {
@@ -29,7 +28,6 @@ export const MODULE_FOOTER: Record<AdminModule, [string, string]> = {
   inventory: ["Dhaka & Chattogram warehouses", "Stock updates in real time"],
   procurement: ["Request, approve, order, receive", "Orders above the limit need approval"],
   accounts: ["Sales, profit, expenses, salary", "Numbers update with every sale"],
-  cms: ["Draft and publish workflow", "Changes go live on publish"],
   settings: ["Roles control every screen", "Changes are logged"],
 };
 
@@ -97,23 +95,6 @@ export const NAV: Record<AdminModule, NavGroup[]> = {
       { label: "Reports", icon: BarChart3, to: "/admin/inventory/reports" },
       { label: "Settings", icon: Settings, to: "/admin/inventory/settings" },
     ] },
-  ],
-  cms: [
-    { title: "Website", items: [
-      { label: "Pages", icon: FileText, to: "/admin/cms/pages" },
-      { label: "Navigation", icon: ListTree, to: "/admin/cms/header-footer" },
-      { label: "Footer", icon: PanelBottom, to: "/admin/cms/header-footer" },
-      { label: "Site Settings", icon: Globe, to: "/admin/cms/site-settings" },
-    ] },
-    { title: "Content", items: [
-      { label: "Products & Services", icon: Package, to: "/admin/cms/products" },
-      { label: "Industries", icon: Factory, to: "/admin/cms/industries" },
-      { label: "Brands", icon: Tags, to: "/admin/cms/brands" },
-      { label: "Projects", icon: FolderKanban, to: "/admin/cms/projects" },
-      { label: "Media Library", icon: Image, to: "/admin/cms/media" },
-      { label: "SEO Overview", icon: Globe, to: "/admin/cms/seo" },
-    ] },
-    { title: "Inbox", items: [{ label: "Website Inquiries", icon: Inbox, to: "/admin/cms/inquiries" }] },
   ],
   settings: [
     { title: "Access", items: [

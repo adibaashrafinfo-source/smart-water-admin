@@ -185,16 +185,6 @@ textarea.in{padding:10px 14px;min-height:88px;resize:vertical}
 .h2{font:600 26px/1.2 Oswald,sans-serif;color:var(--navy)}
 
 /* login */
-.lg{display:flex;flex-wrap:wrap;min-height:900px;background:#fff}
-.lg-l{flex:1 1 640px;position:relative;overflow:hidden;background:linear-gradient(135deg,#4FA83F 0%,#2F7D32 70%,#0A3D6B 100%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.lg-l:before{content:"";position:absolute;right:-60px;top:120px;width:420px;height:420px;background:rgba(255,255,255,.1);clip-path:polygon(0 0,100% 50%,0 100%)}
-.lg-l:after{content:"";position:absolute;right:160px;bottom:-90px;width:360px;height:360px;background:rgba(20,26,40,.4);clip-path:polygon(0 0,100% 100%,0 100%)}
-.lg-l>*{position:relative;z-index:1}
-.lg-l h1{font:600 58px/1.08 Oswald,sans-serif;max-width:560px}
-.lg-l p{max-width:520px;font-size:16px;color:#fff}
-.lg-r{flex:1 1 480px;display:grid;place-items:center;padding:48px 32px;background:linear-gradient(180deg,#DCEEFA 0%,#fff 70%)}
-.lgf{width:100%;max-width:420px;display:flex;flex-direction:column;gap:18px}
-.lgf h2{font:600 34px/1.1 Oswald,sans-serif;color:var(--navy)}
 
 /* Printing (salary sheet, reports): only the page content, no menus or buttons */
 .print-only{display:none}

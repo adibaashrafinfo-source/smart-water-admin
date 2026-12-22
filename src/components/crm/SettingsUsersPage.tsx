@@ -11,7 +11,7 @@ import { PERMISSION_ROWS, levelOf } from "@/lib/rules/roles";
 
 const ROLES: { v: AppRole; l: string }[] = [
   { v: "admin", l: "Admin" }, { v: "sales_manager", l: "Sales Manager" }, { v: "sales_executive", l: "Sales Executive" }, { v: "engineer", l: "Engineer" },
-  { v: "accounts", l: "Accounts Manager" }, { v: "store_manager", l: "Store Manager" }, { v: "cashier", l: "Cashier" }, { v: "content_editor", l: "Content Editor" },
+  { v: "accounts", l: "Accounts Manager" }, { v: "store_manager", l: "Store Manager" }, { v: "cashier", l: "Cashier" },
 ];
 const roleName = (r?: string) => ROLES.find((x) => x.v === r)?.l ?? r ?? "";
 const TABS = ["Users", "Roles and permissions", "Master data", "Notifications", "Activity log"] as const;
@@ -75,7 +75,7 @@ function Matrix() {
       <div className="ch"><h3>Who can open what</h3><span className="muted">Pick a level for each role and each section</span></div>
       <div className="scroll"><table className="tbl" style={{ minWidth: 980 }}>
         <thead><tr><th>Section</th>{ROLES.map((r) => <th key={r.v}>{r.l}</th>)}</tr></thead>
-        <tbody>{PERMISSION_ROWS.map((row) => <tr key={row.key}><td><b>{row.label}</b><small style={{ display: "block" }} className="muted">{row.hint}</small></td>{ROLES.map((r) => { const l = level(r.v, row.key); return <td key={r.v}>{r.v === "admin" ? <span className="b b-ok">Full</span> : <select className={`b ${tone(l)}`} aria-label={`${row.label} for ${r.l}`} value={l === "hidden" ? "none" : l} onChange={(e) => set(r.v, row.key, e.target.value)}>
+        <tbody>{PERMISSION_ROWS.filter((row) => row.key !== "cms").map((row) => <tr key={row.key}><td><b>{row.label}</b><small style={{ display: "block" }} className="muted">{row.hint}</small></td>{ROLES.map((r) => { const l = level(r.v, row.key); return <td key={r.v}>{r.v === "admin" ? <span className="b b-ok">Full</span> : <select className={`b ${tone(l)}`} aria-label={`${row.label} for ${r.l}`} value={l === "hidden" ? "none" : l} onChange={(e) => set(r.v, row.key, e.target.value)}>
           <option value="full">Full</option><option value="own">Own only</option><option value="view">View only</option><option value="none">No access</option></select>}</td>; })}</tr>)}</tbody>
       </table></div>
       <p className="muted" style={{ marginTop: 10 }}><b>Full</b> = can do everything in that section. <b>Own only</b> = only their own records. <b>View only</b> = can look, not change. <b>No access</b> = the section disappears from their menu and the server refuses it. A role with no access to a section never sees it in the menu or on the dashboard. To give a role work it never did before (for example POS for a Sales Manager), choose <b>Full</b>. “View only” cannot add a section that role never had.</p>

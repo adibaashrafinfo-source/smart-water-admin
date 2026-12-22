@@ -43,7 +43,7 @@ export function buildCoreSeed(): MockDBShape {
       { id: "n-1", roles: ["admin", "sales_manager", "sales_executive"], title: "9 follow-ups due today", body: "Calls and site visits are waiting.", link: "/admin/crm/tasks", is_read: false, created_at: t },
       { id: "n-2", roles: ["admin", "sales_manager"], title: "Discount approval needed", body: "QT-2026-0148 v2 asks for more than 5%.", link: "/admin/crm/quotations", is_read: false, created_at: t },
       { id: "n-3", roles: ["admin", "store_manager", "accounts"], title: "Low stock: cartridge filters", body: "Dhaka warehouse is below reorder level.", link: "/admin/inventory/stock", is_read: false, created_at: t },
-      { id: "n-4", roles: ["admin", "content_editor"], title: "New website inquiry", body: "Apex Textile asked about an ETP.", link: "/admin/cms/inquiries", is_read: false, created_at: t },
+      { id: "n-4", roles: ["admin", "content_editor"], title: "New website inquiry", body: "Apex Textile asked about an ETP.", link: "/admin/crm/leads", is_read: false, created_at: t },
       { id: "n-5", roles: ["cashier"], title: "Shift started", body: "Counter is linked to Dhaka warehouse.", link: "/admin/inventory/pos", is_read: true, created_at: t },
     ],
     counters: {},

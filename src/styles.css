@@ -14,8 +14,8 @@
 @import "./styles/website.css";
 @import "./styles/admin-brand.css";
 @import "./styles/dash.css";
+@import "./styles/login.css";
 @import "./styles/cms.css";
-@import "./styles/cms-premium.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -209,12 +209,6 @@
 .nav a.on .nb{background:oklch(1 0 0 / 25%)}
 .ibtn{position:relative}
 .me{cursor:pointer;background:none;border:0;text-align:left;font:inherit;color:inherit}
-.chip-demo{cursor:pointer;border:1px solid transparent;transition:border-color .15s, transform .15s}
-.chip-demo:hover{border-color:var(--brand-navy);transform:translateY(-1px)}
-.chip-demo.on{background:var(--brand-navy);color:var(--primary-foreground)}
-.lg-hint{font-size:12.5px;color:var(--muted-foreground);text-align:center}
-.lg-err{padding:10px 14px;border-radius:12px;background:var(--brand-red-light);color:var(--brand-red-dark);font-size:13px;font-weight:500}
-.lg-ok{padding:10px 14px;border-radius:12px;background:var(--success-light);color:var(--success);font-size:13px;font-weight:500}
 .btn:disabled{opacity:.7;cursor:progress}
 .btn:focus-visible,.nav a:focus-visible,.modsw a:focus-visible,.in:focus-visible,.sel:focus-visible,.ibtn:focus-visible{outline:2px solid var(--brand-navy);outline-offset:2px}
 .benefit{border-radius:22px;padding:28px 32px;background:var(--gradient-benefit);color:var(--primary-foreground)}

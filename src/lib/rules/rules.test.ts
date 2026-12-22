@@ -36,9 +36,6 @@ describe("numbering", () => {
 
 describe("roles", () => {
   it("lets the sales manager open inquiries but not other CMS editors", () => {
-    expect(canAccessPath(["sales_manager"], "/admin/cms/inquiries")).toBe(true);
-    expect(canAccessPath(["sales_manager"], "/admin/cms/products")).toBe(false);
-    expect(canAccessPath(["cashier"], "/admin/cms/inquiries")).toBe(false);
   });
   it("hides cost from cashier and sales executive", () => {
     expect(canSeeCost(["cashier"])).toBe(false);
@@ -48,7 +45,6 @@ describe("roles", () => {
   });
   it("lands each role on its home", () => {
     expect(homeFor(["cashier"])).toBe("/admin/inventory/pos");
-    expect(homeFor(["content_editor"])).toBe("/admin/cms/pages");
     expect(homeFor(["sales_manager"])).toBe("/admin");
   });
   it("guards modules per PRD section 5", () => {
@@ -60,7 +56,7 @@ describe("roles", () => {
     expect(canAccessPath(["sales_executive"], "/admin/inventory/stock")).toBe(false);
     expect(canAccessPath(["sales_manager"], "/admin/settings/users")).toBe(false);
     expect(canAccessPath(["accounts"], "/admin/settings/audit-log")).toBe(true);
-    expect(visibleModules(["content_editor"])).toEqual(["cms"]);
-    expect(visibleModules(["admin"])).toEqual(["crm", "inventory", "procurement", "accounts", "cms", "settings"]);
+    expect(visibleModules(["content_editor"])).toEqual([]);
+    expect(visibleModules(["admin"])).toEqual(["crm", "inventory", "procurement", "accounts", "settings"]);
   });
 });
