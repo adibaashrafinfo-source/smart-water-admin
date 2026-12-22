@@ -1,0 +1,361 @@
+{
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$note": "CRM screen-by-screen spec. Visual source of truth: design/png/crm/*.png and design/html/crm/*.html with design/css/uh.css. Sample data below is the demo seed; it must match the design. Money format: BDT with lakh grouping (18,50,000). L = lakh, Cr = crore in KPI cards.",
+
+  "shell": {
+    "route_prefix": "/admin/crm",
+    "sidebar": {
+      "module_switcher": "Pill row above nav: CRM | Inventory | CMS | Settings. Active = red.",
+      "brand_block": "UH logo tile + 'Smart Water & Technologies' + 'CRM · Water Treatment'",
+      "groups": [
+        { "title": "Sales", "items": [
+          { "label": "Dashboard", "icon": "layout-dashboard", "route": "/admin" },
+          { "label": "Leads & Inquiries", "icon": "inbox", "route": "/admin/crm/leads", "badge": "open leads count" },
+          { "label": "Customers", "icon": "users", "route": "/admin/crm/customers" },
+          { "label": "Quotations", "icon": "file-text", "route": "/admin/crm/quotations" }
+        ] },
+        { "title": "Delivery", "items": [
+          { "label": "Site Surveys", "icon": "clipboard-check", "route": "/admin/crm/surveys/new" },
+          { "label": "Projects", "icon": "hard-hat", "route": "/admin/crm/projects" },
+          { "label": "Service & AMC", "icon": "wrench", "route": "/admin/crm/service" }
+        ] },
+        { "title": "Manage", "items": [
+          { "label": "Tasks & Follow-ups", "icon": "check-square", "route": "/admin/crm/tasks", "badge": "overdue count" },
+          { "label": "Reports", "icon": "bar-chart-3", "route": "/admin/crm/reports" },
+          { "label": "Users & Settings", "icon": "settings", "route": "/admin/settings/users" }
+        ] }
+      ],
+      "footer_block": "Dhaka & Chattogram offices. 'Branch-wise access enabled'."
+    },
+    "topbar": ["Global search (leads, customers, quotations)", "Branch filter select (All branches / Dhaka / Chattogram)", "Notification bell", "Avatar menu with role label (e.g. 'AD / Admin / Head office')"]
+  },
+
+  "screens": [
+    {
+      "id": "login",
+      "route": "/admin/login",
+      "design": "design/png/crm/01-login.png",
+      "layout": "Split screen. Left: red-maroon gradient panel with logo, headline 'Every inquiry. Every follow-up. One place.', sub text, 4 feature chips (Leads, Quotations, Projects, Service & AMC), footer 'Dhaka office · Chattogram office'. Right: white card 'Welcome back / Sign in'.",
+      "fields": ["Email", "Password (show/hide)", "Keep me signed in", "Forgot password? link"],
+      "actions": ["Sign in to CRM (mock login with demo accounts, chips fill the form)", "Forgot password shows a success message (Phase 1)"],
+      "extra": "Role chips at bottom: Admin, Sales Manager, Sales Executive, Engineer, Accounts. After login redirect by role: sales roles to /admin, cashier to /admin/inventory/pos, content_editor to /admin/cms/pages.",
+      "this_login_is_shared": "One login page for the whole admin (CRM, Inventory, CMS)."
+    },
+    {
+      "id": "dashboard",
+      "route": "/admin",
+      "design": "design/png/crm/02-dashboard.png",
+      "greeting": "Good morning/afternoon/evening, {first name}. Summary sentence: '{n} follow-ups are due today, {n} quotations are waiting for a reply and {n} AMC renewals are coming up.' + button 'View today's tasks'.",
+      "kpis": [
+        { "label": "New leads (30 days)", "sample": "48", "sub": "12% more than previous 30 days", "tone": "teal" },
+        { "label": "Open quotations", "sample": "17", "sub": "Pipeline value BDT 6.8 Cr", "tone": "navy" },
+        { "label": "Won (30 days)", "sample": "6", "sub": "Revenue BDT 1.24 Cr", "tone": "green" },
+        { "label": "Overdue follow-ups", "sample": "5", "sub": "Needs action today", "tone": "red" }
+      ],
+      "panels": [
+        { "title": "Sales pipeline (last 30 days)", "type": "horizontal funnel bars", "data": [["New", 48], ["Contacted", 36], ["Site survey", 21], ["Quotation sent", 17], ["Negotiation", 9], ["Won", 6]] },
+        { "title": "Leads by source", "type": "bars with %", "data": [["Website", 34], ["WhatsApp", 26], ["Referral", 18], ["Facebook ads", 14], ["Walk-in", 8]] },
+        { "title": "Won revenue, last 6 months (BDT crore)", "type": "column chart (Recharts)", "months": ["May", "Jun", "Jul", "Aug", "Sep", "Oct"] },
+        { "title": "Today's tasks", "type": "list", "row": "icon tile (CL/SV/EM), title, time and note, action chip (Due/Visit/Email/Renewal)", "link": "See all" },
+        { "title": "Recent inquiries", "type": "table", "columns": ["Company", "Interest", "Source", "Owner", "Stage"], "link": "Open pipeline", "rows": [
+          ["Apex Textile Ltd. (Chattogram)", "ETP, 300 m³/day", "Website", "Rakib H.", "Contacted"],
+          ["Blue Lagoon Resort (Dhaka)", "Swimming pool plant", "WhatsApp", "Nusrat J.", "Site survey"],
+          ["Sunrise Beverage Co. (Dhaka)", "RO + bottling line", "Referral", "Tanvir A.", "Quotation sent"],
+          ["Lakeview School (Chattogram)", "IRP, 20 m³/hr", "Facebook ads", "Rakib H.", "New"],
+          ["Meghna Steel Works (Dhaka)", "DM plant, boiler water", "Exhibition", "Nusrat J.", "Negotiation"]
+        ] },
+        { "title": "Upcoming service & AMC", "type": "list", "rows": [
+          ["Membrane replacement", "Greenfield Pharma · in 9 days", "Due soon"],
+          ["AMC renewal", "City Care Hospital · in 12 days", "Renew"],
+          ["Resin regeneration check", "Riverside Apartments · in 20 days", "Planned"],
+          ["Cartridge filter change", "Sunrise Beverage · in 24 days", "Planned"]
+        ] }
+      ],
+      "benefit_strip": "Bottom card 'What this screen gives your business' with 4 mini points. Keep it as an optional 'Why this screen' collapsible, default hidden in production, shown when Settings > Demo mode is on.",
+      "data_rules": "KPIs computed by api.crm.dashboard per branch filter. Pipeline value = sum(expected_value) of open leads."
+    },
+    {
+      "id": "leads",
+      "route": "/admin/crm/leads",
+      "design": "design/png/crm/03-leads.png",
+      "views": ["Pipeline (kanban, default)", "List (table)"],
+      "header": "03 · Leads & Inquiries. Title 'Sales pipeline'. Buttons: Import from Excel (CSV/XLSX upload with column mapping), + New lead.",
+      "filters": ["Source", "Product", "Owner", "Branch"],
+      "kpis": [["Open leads", 20], ["Pipeline value", "BDT 6.8 Cr"], ["Won (30 days)", 6], ["Lost (30 days)", "3 · Top reason: price"]],
+      "stages": ["New", "Contacted", "Site survey", "Quotation sent", "Negotiation", "Won", "Lost"],
+      "card": "Company, product interest, source chip, owner avatar initials, expected value (e.g. BDT 18 L), next follow-up chip (Call today / Overdue / Tomorrow / Tue 3 Nov / Visit Wed / Report pending / Close this week). Overdue in red.",
+      "dnd": "Drag between columns with @dnd-kit. Moving to Lost asks for lost reason (Price, Competitor, Budget, No response, Other). Moving to Won asks to create project/quotation link.",
+      "column_header": "Stage name, total value, count",
+      "quick_add_panel": {
+        "title": "Quick add lead",
+        "note": "Same form is used for website and WhatsApp inquiries",
+        "fields": [
+          { "name": "company", "type": "text", "required": true },
+          { "name": "contact_person", "type": "text" },
+          { "name": "phone", "label": "Phone / WhatsApp", "type": "tel", "required": true },
+          { "name": "source", "type": "select", "options": ["Website", "WhatsApp", "Phone", "Referral", "Facebook ads", "Exhibition", "Walk-in"] },
+          { "name": "product_interest", "type": "select", "options": ["Industrial RO plant", "ETP / STP", "Iron removal plant", "DM plant", "Swimming pool", "Membranes and spares"] },
+          { "name": "branch", "type": "select", "options": ["Dhaka", "Chattogram"] },
+          { "name": "expected_capacity", "type": "text" },
+          { "name": "assign_to", "type": "select", "options": ["Auto (by branch and product)", "Rakib H.", "Nusrat J.", "Tanvir A."] }
+        ],
+        "buttons": ["Cancel", "Save lead"],
+        "on_save": "Create lead stage New, auto-task 'Call within 24h' for owner."
+      },
+      "sample_cards": {
+        "New": [["Lakeview School", "Iron Removal Plant", "Facebook ads", "RH", "BDT 18 L", "Call today"], ["Riverside Apartments", "Water softener", "Website", "NJ", "BDT 9 L", "Tomorrow"], ["Delta Foods", "RO plant", "WhatsApp", "TA", "BDT 24 L", "Tue 3 Nov"]],
+        "Contacted": [["Apex Textile Ltd.", "ETP 300 m³/day", "Website", "RH", "BDT 62 L", "Overdue"], ["City Care Hospital", "STP + RO", "Referral", "NJ", "BDT 48 L", "Mon 2 Nov"]],
+        "Site survey": [["Blue Lagoon Resort", "Swimming pool plant", "WhatsApp", "NJ", "BDT 35 L", "Visit Wed"], ["Greenfield Pharma Ltd.", "Pharma water system", "Exhibition", "TA", "BDT 85 L", "Report pending"]],
+        "Quotation sent": [["Sunrise Beverage Co.", "RO + bottling line", "Referral", "TA", "BDT 1.2 Cr", "Follow up"], ["Hillview Hotel", "Water treatment", "Website", "NJ", "BDT 28 L", "Thu 5 Nov"]],
+        "Negotiation": [["Meghna Steel Works", "DM plant, boiler", "Exhibition", "NJ", "BDT 74 L", "Close this week"], ["Palm Garden Resort", "STP", "Referral", "RH", "BDT 31 L", "Mon 2 Nov"]]
+      },
+      "list_view_columns": ["Company", "Contact", "Interest", "Source", "Owner", "Branch", "Stage", "Value", "Next follow-up", "Created"],
+      "lead_detail": "Right drawer on click: details, activity timeline, tasks, linked survey and quotations, buttons Call, WhatsApp, Log activity, Create survey, Create quotation, Convert to customer."
+    },
+    {
+      "id": "customers",
+      "route": "/admin/crm/customers",
+      "design": "design/png/crm/04-customer.png (detail)",
+      "list": { "columns": ["Customer", "Industry", "Branch", "Account owner", "Lifetime value", "Open quotations", "Next service", "Status"], "filters": ["Industry", "Branch", "Owner", "AMC status"], "actions": ["+ New customer", "Export"] }
+    },
+    {
+      "id": "customer_360",
+      "route": "/admin/crm/customers/:id",
+      "design": "design/png/crm/04-customer.png",
+      "header": "Name 'Greenfield Pharma Ltd.', chips: industry (Pharmaceutical), branch (Dhaka branch), Active customer, AMC active, Account owner. Buttons: Call, WhatsApp, + New quotation.",
+      "kpis": [["Lifetime value", "BDT 2.45 Cr"], ["Open quotation", "1 · QT-2026-0148 · v2"], ["Active projects", "1 · Procurement stage"], ["Next service", "9 days · Membrane replacement"]],
+      "tabs": ["Activity", "Contacts", "Quotations", "Projects", "Equipment", "Documents"],
+      "activity_timeline": [
+        ["Call with Mr. Rahman (Plant Manager)", "Today, 10:30 · Tanvir A.", "Asked for 2 brand options on membranes. Wants delivery in 35 days."],
+        ["Quotation QT-2026-0148 v2 sent", "Yesterday, 16:10 · BDT 30.43 L · opened by customer", ""],
+        ["Site survey completed", "28 Oct · Engineer: Sabbir K. · Report attached", "Deep tube-well, TDS 1,150 ppm, iron 2.4 ppm. Recommended: IRP + RO."],
+        ["WhatsApp message received", "24 Oct · Added as lead from WhatsApp", ""],
+        ["Earlier project handed over: 5 m³/hr RO plant", "Previous year · Warranty and AMC contract attached", ""]
+      ],
+      "button": "+ Log activity (call, visit, email, WhatsApp, note)",
+      "side_panels": [
+        { "title": "Contacts", "action": "Add", "rows": [["Mr. Rahman", "Plant Manager · Primary"], ["Ms. Parveen", "Purchase Officer"], ["Mr. Anwar", "Accounts"]] },
+        { "title": "Installed equipment", "rows": [["RO plant, 5 m³/hr", "Commissioned last year · warranty active", "OK"], ["8\" membranes ×6 (Toray)", "Replacement due in 9 days", "Due"], ["Cartridge filters 5 micron", "Last changed 4 months ago", "Planned"]] },
+        { "title": "Documents", "rows": ["Survey report.pdf · 28 Oct", "Quotation QT-2026-0148 v2.pdf · Yesterday", "AMC agreement.pdf · Previous year"], "upload": "Drag and drop; stored with api.media.upload (bucket name documents)" }
+      ],
+      "inventory_link": "Equipment tab and a 'Purchases' tab can show sales from inventory for this customer (read-only list of invoices)."
+    },
+    {
+      "id": "survey",
+      "route": "/admin/crm/surveys/new (and /admin/crm/surveys/:id)",
+      "design": "design/png/crm/05-survey.png",
+      "header": "05 · Site Survey & Requirement. Buttons: Save draft, Submit survey.",
+      "sections": [
+        { "title": "1 · Site information", "fields": ["Customer (select)", "Site address", "Visit date", "Engineer (Sabbir K., Imran H.)"] },
+        { "title": "2 · Water source and quality", "fields": [
+          { "name": "water_source", "type": "chips", "options": ["Deep tube-well", "Surface water", "Seawater", "Municipal supply"] },
+          "TDS (ppm)", "Iron (ppm)", "pH", "Hardness (ppm)", "Turbidity"
+        ] },
+        { "title": "3 · Customer requirement", "fields": [
+          { "name": "application", "type": "chips", "options": ["Pharmaceutical process water", "Drinking water", "Boiler feed", "Swimming pool", "Effluent / sewage"] },
+          "Required capacity", "Operating hours per day", "Space available", "Power supply", "Target date", "Engineer notes (textarea)"
+        ] },
+        { "title": "4 · Site photos", "fields": ["Slots: Pump room, Water tank, Installation space + '+ Add photo'. Stored with api.media.upload (bucket name documents), thumbnails, remove."] }
+      ],
+      "side_panel": {
+        "survey_progress": "In progress. '3 of 4 sections complete' with checklist (Site information Done, Water quality Done, Requirement Done, Photos 1 more).",
+        "recommended_system": "Chips: Iron Removal Plant, RO plant 10 m³/hr, Dosing system. Help text: 'Based on iron 2.4 ppm and TDS 1,150 ppm. Engineer can edit before creating the quotation.' Simple rules: iron > 0.3 ppm adds IRP; TDS > 500 adds RO; seawater adds SWRO; effluent adds ETP/STP.",
+        "button": "Create quotation from survey (copies recommended items to a draft quotation)",
+        "assigned_engineer": "Avatar + name + role/branch"
+      }
+    },
+    {
+      "id": "quotations",
+      "route": "/admin/crm/quotations",
+      "list": { "columns": ["No.", "Customer", "Version", "Amount (BDT)", "Owner", "Status", "Valid until", "Sent", "Opened"], "status_values": ["Draft", "Sent", "Approved", "Rejected", "Expired"], "filters": ["Status", "Owner", "Branch", "Date"], "kpis": ["Open quotations", "Open value", "Win rate", "Awaiting approval"] }
+    },
+    {
+      "id": "quotation_builder",
+      "route": "/admin/crm/quotations/:id",
+      "design": "design/png/crm/06-quotation.png",
+      "header": "06 · Quotation Management. 'QT-2026-0148' + 'Version 2 · Sent'. Buttons: Duplicate as v3, Download PDF, Send to customer.",
+      "numbering": "QT-YYYY-NNNN from number_sequences. Duplicate creates a new version (v3) keeping the number.",
+      "customer_block": ["Customer", "Contact", "Linked survey", "Valid until"],
+      "items_table": {
+        "columns": ["#", "Item (name + description)", "Brand", "Qty", "Unit price", "Total (BDT)"],
+        "add": "+ Add from catalog (products table search) or free-text line",
+        "sample_rows": [
+          [1, "Industrial RO plant, 10 m³/hr · SS skid, control panel", "Smart Water assembled", 1, "18,50,000", "18,50,000"],
+          [2, "RO membrane 8040, brackish water · Alternatives: Puran, Toshio, Hydranautics", "Toray", 6, "62,000", "3,72,000"],
+          [3, "FRP pressure vessel 1465 · Standard", "Standard", 3, "48,000", "1,44,000"],
+          [4, "Automatic multiport valve · Standard", "Standard", 2, "55,000", "1,10,000"],
+          [5, "Dosing pump + antiscalant set · Standard", "Standard", 1, "85,000", "85,000"],
+          [6, "Installation and commissioning", "Smart Water team", 1, "2,25,000", "2,25,000"]
+        ]
+      },
+      "brand_options": {
+        "title": "Brand options for item 2",
+        "text": "Customer can choose by price and availability",
+        "options": [
+          { "label": "Option A", "brand": "Puran", "price": "BDT 5,20,000 for 6 pcs", "note": "In stock" },
+          { "label": "Option B · Selected", "brand": "Toray", "price": "BDT 3,72,000 for 6 pcs", "note": "Delivery 3 weeks" },
+          { "label": "Option C", "brand": "Hydranautics", "price": "BDT 4,60,000 for 6 pcs", "note": "Delivery 4 weeks" }
+        ]
+      },
+      "terms": { "delivery_time": "text", "payment": "50% advance, 40% on delivery, 10% after commissioning", "warranty": "12 months on plant, membranes as per brand warranty", "template_select": "Terms templates from Settings > Master data" },
+      "summary": {
+        "subtotal": "27,86,000",
+        "discount": "5% = − 1,39,300",
+        "vat": "15% on (subtotal − discount) = 3,97,005",
+        "total": "30,43,705",
+        "rule": "Discount above 5% needs Sales Manager approval (status 'Awaiting approval', manager gets task). Totals are recomputed by quotationTotals() in src/lib/rules, not trusted from the form."
+      },
+      "status_tracking": ["Created · Mon 26 Oct · Done", "Sent to customer · Yesterday, 16:10 · Done", "Opened by customer · Yesterday, 18:45 · Done (tracked by public view link with token)", "Accepted · Waiting"],
+      "pdf_preview": "Right panel miniature: 'Smart Water & Technologies · Quotation', To, Ref, Total, tagline. Download PDF generates A4 with logo, items, brand options, terms, totals, signature block (jsPDF).",
+      "send": "Send to customer: email through a mailto: link (automatic email needs the backend, Phase 2) with the PDF link and public view page /q/:token that records 'opened' (token looked up in MockDB). WhatsApp: opens wa.me link with message template.",
+      "on_approved": "Buttons: Convert to project, Create sales order (inventory)."
+    },
+    {
+      "id": "projects",
+      "route": "/admin/crm/projects",
+      "design": "design/png/crm/07-projects.png",
+      "header": "07 · Projects & Orders. 'Project tracker'. Buttons: Export list, + Convert quotation to project.",
+      "kpis": [["Active projects", 7], ["Delayed", "2 · Waiting for imported parts"], ["Handover this month", 1], ["Payments pending", "BDT 48 L"]],
+      "featured_project": {
+        "title": "PRJ-0031 · Greenfield Pharma Ltd. · 10 m³/hr RO plant with iron removal",
+        "badge": "Procurement",
+        "stepper": [["Order confirmed", "Done · 29 Oct"], ["Design", "Done · 31 Oct"], ["Procurement", "In progress"], ["Delivery", "Pending"], ["Installation", "Pending"], ["Commissioning", "Pending"], ["Handover", "Pending"]],
+        "progress": "30% complete"
+      },
+      "table": {
+        "tabs": ["All", "Delayed", "Completed"],
+        "columns": ["Project", "Engineer", "Stage", "Delivery", "Payment", "Status"],
+        "rows": [
+          ["RO + IRP 10 m³/hr · Greenfield Pharma", "Sabbir K.", "Procurement", "10 Dec", "1 of 3 received", "On track"],
+          ["DM plant 5 m³/hr · Meghna Steel Works", "Imran H.", "Delivery", "5 Nov", "2 of 3 received", "Delayed"],
+          ["STP 80 m³/day · Palm Garden Resort", "Sabbir K.", "Installation", "20 Nov", "2 of 3 received", "On track"],
+          ["RO + bottling line · Sunrise Beverage", "Imran H.", "Design", "30 Dec", "1 of 3 received", "On track"],
+          ["Pool filtration · Hillview Hotel", "Sabbir K.", "Handover", "Done", "Paid in full", "Completed"]
+        ]
+      },
+      "side": {
+        "payment_milestones": [["Advance 50%", "BDT 15.2 L", "Received"], ["On delivery 40%", "BDT 12.2 L", "Pending"], ["After commissioning 10%", "BDT 3.0 L", "Later"]],
+        "documents": ["Purchase order.pdf", "P&ID drawing v1.pdf", "Supplier proforma.pdf"]
+      },
+      "rules": ["PRJ-NNNN numbering", "Convert from an approved quotation copies customer, items, payment terms into milestones", "Delay flag when delivery date passed or stage overdue", "Issue material button creates inventory 'project_issue' stock movements and links to project", "Handover creates service contract draft and equipment list for Customer 360"]
+    },
+    {
+      "id": "service",
+      "route": "/admin/crm/service",
+      "design": "design/png/crm/08-service.png",
+      "header": "08 · Service, AMC & Reminders. Buttons: + New AMC contract, + New service ticket.",
+      "kpis": [["Open service tickets", "8 · 2 high priority"], ["Active AMC contracts", 24], ["AMC renewals (30 days)", 3], ["Consumables due (30 days)", "11 · Possible repeat sales"]],
+      "consumable_reminders": {
+        "title": "Consumable replacement reminders (next 30 days). Tabs: Next 30 days, Overdue.",
+        "columns": ["Customer", "Item", "Last changed", "Due", "Action"],
+        "rows": [
+          ["Greenfield Pharma · RO plant 5 m³/hr", "8\" RO membrane ×6 (Toray)", "14 months ago", "In 9 days", "Create quote"],
+          ["Sunrise Beverage · Bottling RO line", "5 micron cartridge ×20", "5 months ago", "In 24 days", "Create quote"],
+          ["Riverside Apartments · Water softener", "Cation resin 200 L", "22 months ago", "Overdue 5 days", "Create quote"],
+          ["City Care Hospital · UV disinfection", "UV lamp set", "11 months ago", "In 15 days", "Create quote"],
+          ["Hillview Hotel · Pool filtration", "Sand media + pool chemicals", "8 months ago", "In 28 days", "Create quote"]
+        ],
+        "logic": "Each installed equipment item has replace_every_months. due_date = last_changed + interval. Daily job creates a CRM task and in-app notification 30 days before due. 'Create quote' opens quotation builder pre-filled with the item from products."
+      },
+      "amc_renewals": [["City Care Hospital", "Expires in 12 days", "Renew"], ["Apex Textile (ETP)", "Expires in 21 days", "Call"], ["Blue Lagoon Resort", "Expires in 27 days", "Planned"]],
+      "tickets": {
+        "title": "Open service tickets",
+        "rows": [["Low permeate flow", "Meghna Steel · Sabbir K.", "High"], ["Dosing pump not priming", "Greenfield Pharma · Imran H.", "High"], ["Routine inspection", "Hillview Hotel · Sabbir K.", "Normal"]],
+        "fields": ["Customer", "Equipment", "Issue", "Priority (High/Normal/Low)", "Assigned engineer", "Status (Open, In progress, Waiting parts, Resolved, Closed)", "Photos", "Resolution notes", "Parts used (from inventory)"]
+      },
+      "amc_contract_fields": ["Customer", "Equipment", "Start", "End", "Visits per year", "Amount", "Terms file", "Auto-renew reminder days (default 30)"]
+    },
+    {
+      "id": "tasks",
+      "route": "/admin/crm/tasks",
+      "design": "design/png/crm/09-tasks.png",
+      "header": "09 · Tasks & Follow-ups. 'This week'. Tabs: Week | List. Chips: Overdue (5) | My team. Button: + New task.",
+      "week_view": "7 day columns Sun to Thu (Bangladesh week, configurable) with task cards: icon, title, time · note. Today column highlighted.",
+      "sample_week": {
+        "Sun 1 Nov (Today)": ["Call: Greenfield Pharma · 10:30 · Quotation v2 feedback", "Visit: Lakeview School · 12:00 · Water test", "Email brochure: Apex Textile · 15:00 · ETP inquiry", "AMC call: City Care · 16:30 · Renewal"],
+        "Mon 2 Nov": ["Call: Palm Garden Resort · 11:00 · Negotiation", "Call: City Care Hospital · 14:00 · Survey date"],
+        "Tue 3 Nov": ["Call: Delta Foods · 10:00 · New WhatsApp lead"],
+        "Wed 4 Nov": ["Visit: Blue Lagoon Resort · 11:00 · Pool plant survey", "Meeting: Meghna Steel · 15:30 · Contract signing"],
+        "Thu 5 Nov": ["Follow up: Hillview Hotel · 10:30 · Quotation reply"]
+      },
+      "overdue_panel": ["Call Apex Textile about ETP requirement · Due 3 days ago · Rakib H.", "Send revised quotation to Sunrise Beverage · Due 2 days ago · Tanvir A.", "Confirm site visit date with Lakeview School · Due yesterday · Rakib H.", "Resin replacement quote: Riverside Apartments · Due yesterday · Nusrat J."],
+      "log_a_call": { "fields": ["Customer", "Outcome (Interested, send quote | Call back later | Not interested)", "Notes", "Next follow-up date"], "button": "Save and set reminder", "effect": "Creates crm_activity + next crm_task" },
+      "message_templates": [["Quotation sent", "WhatsApp · SMS · Email"], ["Follow-up after survey", "WhatsApp · Email"], ["AMC renewal reminder", "SMS · Email"]],
+      "template_note": "Template Use opens WhatsApp (wa.me) or mailto with the text filled with merge fields {customer} {quotation_no}. SMS is phase 2 (store only).",
+      "task_fields": ["Title", "Type (Call, Visit, Email, Meeting, Other)", "Due date and time", "Assignee", "Linked to (lead, customer, quotation, project)", "Notes", "Reminder before", "Status (Open, Done)"]
+    },
+    {
+      "id": "reports",
+      "route": "/admin/crm/reports",
+      "design": "design/png/crm/10-reports.png",
+      "header": "10 · Reports & Analytics. 'Business reports'. Filters: date range (Last 6 months), branch, product. Buttons: Export Excel, Export PDF.",
+      "kpis": [["Lead to won rate", "12.5% · 6 won from 48 leads"], ["Quotation win rate", "35% · 6 won from 17 quotations"], ["Average deal size", "BDT 20.6 L"], ["Average days to close", "38 · From first inquiry"]],
+      "charts": [
+        { "title": "Revenue by product group (BDT crore)", "data": [["RO plants", 1.9], ["ETP / STP", 1.4], ["Components", 0.9], ["Chemicals, media", 0.6], ["Service & AMC", 0.5], ["Pool systems", 0.3]] },
+        { "title": "Revenue by industry (BDT crore)", "data": [["Pharmaceutical", 1.6], ["Food and beverage", 1.3], ["Textile", 0.9], ["Hotel and resort", 0.7], ["Hospital", 0.5], ["Steel and power", 0.4]] },
+        { "title": "Why deals were lost", "data": [["Price", 9], ["Competitor", 6], ["Budget", 4], ["No response", 3]] }
+      ],
+      "tables": [
+        { "title": "Salesperson performance", "columns": ["Name", "Leads", "Quotations", "Won", "Revenue (BDT)", "Conversion"], "rows": [["Tanvir A. · Dhaka", 18, 7, 3, "62.0 L", "16.7%"], ["Nusrat J. · Dhaka", 17, 6, 2, "41.5 L", "11.8%"], ["Rakib H. · Chattogram", 13, 4, 1, "20.5 L", "7.7%"]] },
+        { "title": "Branch comparison", "rows": [["Dhaka", "34 leads · 4 won", "BDT 0.9 Cr"], ["Chattogram", "14 leads · 2 won", "BDT 0.34 Cr"]] }
+      ],
+      "export": "Excel via SheetJS (xlsx) client-side; PDF via jsPDF autotable."
+    },
+    {
+      "id": "settings",
+      "route": "/admin/settings/users",
+      "design": "design/png/crm/11-settings.png",
+      "header": "11 · Users, Roles & Settings. Button: + Invite user.",
+      "tabs": ["Users", "Roles and permissions", "Master data", "Notifications", "Activity log"],
+      "users_table": {
+        "columns": ["User", "Role", "Branch", "Last active", "Status"],
+        "rows": [
+          ["Admin (admin@company)", "Admin", "All branches", "Just now", "Active"],
+          ["Tanvir A.", "Sales Manager", "Dhaka", "10 min ago", "Active"],
+          ["Nusrat J.", "Sales Executive", "Dhaka", "1 hour ago", "Active"],
+          ["Rakib H.", "Sales Executive", "Chattogram", "Yesterday", "Active"],
+          ["Sabbir K.", "Engineer (Site Engineer)", "Dhaka", "2 hours ago", "Active"],
+          ["Mr. Anwar", "Accounts", "Dhaka", "3 days ago", "Invited"]
+        ],
+        "invite": "Admin enters email, role, branch. api.users.invite creates the mock user and shows a one-time temporary password."
+      },
+      "permission_matrix": {
+        "legend": "Full · Own = only their records · View · None",
+        "columns": ["Module", "Admin", "Manager", "Sales Exec.", "Engineer", "Accounts"],
+        "rows": [
+          ["Leads", "Full", "Full", "Own", "View", "None"],
+          ["Customers", "Full", "Full", "Own", "View", "View"],
+          ["Quotations", "Full", "Full + approve", "Own", "View", "View"],
+          ["Surveys and projects", "Full", "Full", "View", "Full", "View"],
+          ["Service and AMC", "Full", "Full", "View", "Full", "View"],
+          ["Reports", "Full", "Full", "Own", "None", "View"],
+          ["Users and settings", "Full", "None", "None", "None", "None"]
+        ],
+        "extension": "Add rows for Inventory, POS, CMS and the extra roles (store_manager, cashier, content_editor) from PRD section 5. The matrix is stored in table role_permissions and read by the UI and by the role checks inside src/api."
+      },
+      "master_data": [["Products and brands", "Systems, components, media, 100+ brands"], ["Lead sources", "Website, WhatsApp, referral…"], ["Industries", "Pharma, textile, hotel…"], ["Pipeline stages and lost reasons", ""], ["Quotation terms templates", ""], ["Message templates", ""]],
+      "notifications": ["In-app alerts (on)", "Email alerts (on)", "SMS reminders (off, setup later)", "WhatsApp reminders (phase 2, disabled)"],
+      "activity_log": "Table from audit_log: who, what, entity, time. Examples: 'Tanvir A. approved a discount · QT-2026-0146 · 12 min ago', 'Nusrat J. created a lead · Delta Foods', 'Admin changed a role · Mr. Anwar to Accounts'."
+    }
+  ],
+
+  "shared_components": ["KpiCard", "StatusPill", "StageBadge", "Avatar initials", "DataTable with filters and pagination", "KanbanBoard", "Timeline", "Stepper", "ChipSelect", "SideDrawer", "ConfirmDialog", "FileDropzone", "MoneyText"],
+
+  "automation": [
+    "New lead: create task 'Call within 24h' for the owner; notify manager if unassigned for 2h.",
+    "Quotation sent: create follow-up task in 3 days.",
+    "Quotation opened: in-app notification to owner.",
+    "Discount above 5%: approval task for Sales Manager; blocks 'Send' until approved.",
+    "Project handover: draft AMC contract + equipment records + first reminder dates.",
+    "Runs on CRM dashboard load, idempotent (api.crm.generateReminders; a cPanel cron in Phase 2): create due-date reminders for consumables and AMC renewals (30 days), mark overdue tasks."
+  ],
+
+  "acceptance": [
+    "Every CRM screen visually matches its PNG at 1440px.",
+    "Dragging a lead updates its stage and the pipeline KPIs.",
+    "Sample quotation totals 30,43,705 exactly.",
+    "Website contact form creates a lead with source Website that shows in the New column.",
+    "Sales Executive sees only own leads; Accounts cannot open Leads.",
+    "Quotation PDF downloads with brand options and terms."
+  ]
+}

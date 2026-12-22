@@ -1,0 +1,440 @@
+{
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$note": "Inventory + POS screen-by-screen spec with business rules and sample data. Visual source of truth: design/png/inventory/*.png, design/html/inventory/*.html, design/css/uh.css + inv.css. Sample numbers below are the demo seed and must reproduce exactly.",
+
+  "shell": {
+    "route_prefix": "/admin/inventory",
+    "sidebar": {
+      "module_switcher": "Same pill row as CRM (CRM | Inventory | CMS | Settings). Inventory active.",
+      "brand_block": "UH logo tile + 'Smart Water & Technologies' + 'Inventory · POS'",
+      "groups": [
+        { "title": "Sell", "items": [
+          { "label": "Dashboard", "icon": "layout-dashboard", "route": "/admin/inventory" },
+          { "label": "POS Sale", "icon": "shopping-cart", "route": "/admin/inventory/pos", "accent": "red pill" },
+          { "label": "Invoices", "icon": "receipt", "route": "/admin/inventory/sales?tab=invoices" },
+          { "label": "Sales & Returns", "icon": "rotate-ccw", "route": "/admin/inventory/sales" }
+        ] },
+        { "title": "Stock", "items": [
+          { "label": "Products", "icon": "package", "route": "/admin/inventory/products" },
+          { "label": "Stock & Warehouses", "icon": "warehouse", "route": "/admin/inventory/stock" },
+          { "label": "Purchases", "icon": "truck", "route": "/admin/inventory/purchases" }
+        ] },
+        { "title": "Manage", "items": [
+          { "label": "Customers & Suppliers", "icon": "users", "route": "/admin/inventory/parties" },
+          { "label": "Reports", "icon": "bar-chart-3", "route": "/admin/inventory/reports" },
+          { "label": "Settings", "icon": "settings", "route": "/admin/inventory/settings" }
+        ] }
+      ],
+      "footer_block": "Dhaka & Chattogram warehouses. 'Stock updates in real time'."
+    },
+    "topbar": ["Warehouse select (All warehouses / Dhaka / Chattogram). POS locks it to the cashier's warehouse.", "Global search", "Avatar and role"]
+  },
+
+  "business_rules": {
+    "prices": {
+      "purchase_price": "Stored in the product_costs collection (separate from products so api.products.list can leave it out for cashier). Updated on goods receipt from landed cost. Method setting: weighted_average (default) or last_cost. Hidden from cashier.",
+      "price_lists": [
+        { "name": "Retail", "use": "Counter and walk-in customers", "default": true },
+        { "name": "Dealer", "use": "Resellers, bulk buyers", "typical_discount": "8 to 15% lower" },
+        { "name": "Project", "use": "Plant and installation jobs", "typical_discount": "10 to 20% lower" }
+      ],
+      "min_price": "Lowest allowed price (cashier limit). Sale below it is blocked unless role has override_price.",
+      "margin_formula": "(sale_price - purchase_price) / sale_price * 100",
+      "profit_per_unit": "sale_price - purchase_price"
+    },
+    "landed_cost": {
+      "inputs": ["goods value", "sea and air freight", "customs duty and taxes", "C&F agent and port charges", "other charges"],
+      "allocation": "By value (default) or by quantity. add_on_per_unit = allocated_charge / qty. purchase_price = supplier_price + add_on_per_unit.",
+      "on_receive": "GRN confirm updates product purchase price, writes stock movements, and recalculates margin views."
+    },
+    "vat": { "default_rate": 15, "rates": ["15%", "5%", "Exempt"], "mode": "exclusive by default (setting), taxable amount = subtotal - discount" },
+    "numbering": { "invoice": "INV-YYYY-NNNN", "credit_note": "CN-YYYY-NNNN", "purchase_order": "PO-NNNN", "grn": "GRN-NNNN", "transfer": "TR-NNNN", "sales_order": "SO-YYYY-NNNN", "challan": "DC-NNNN", "rule": "Gapless per-year sequence from a Postgres function, never from the client." },
+    "stock": {
+      "ledger": "stock_movements is the single source. on_hand = sum(qty_in - qty_out) by product and warehouse.",
+      "movement_types": ["opening", "purchase", "sale", "sale_return", "transfer_out", "transfer_in", "adjustment", "project_issue", "damaged"],
+      "negative_stock": "Blocked by default (setting allow_negative_stock = false).",
+      "tracking": ["none", "serial", "batch_expiry"],
+      "alerts": ["low stock when total <= reorder_level", "expiry within 60 days for batch products", "dead stock: no sale in 90 days"]
+    },
+    "payments": { "methods": ["Cash", "bKash", "Nagad", "Card", "Bank transfer", "Cheque"], "split": "A sale may have many payments. status = Paid (balance 0) | Partial | Due.", "credit_limit": "Warn or block sale when customer's due + new due > credit limit (setting)." },
+    "privacy": "Purchase price, landed cost, profit and margin columns are removed by the data layer for cashier and sales_executive (api.products.list returns no cost fields for them; the server does the same in Phase 2). Accounts and admin see cost. Store manager can view purchase price (see permission matrix).",
+    "profit_on_bill": "profit = (subtotal - discount) - sum(qty * purchase_price). Margin = profit / (subtotal - discount). Admin only."
+  },
+
+  "screens": [
+    {
+      "id": "dashboard",
+      "route": "/admin/inventory",
+      "design": "design/png/inventory/01-dashboard.png",
+      "header": "01 · Inventory Dashboard. 'Business at a glance'. Buttons: + New purchase, Open POS.",
+      "kpis": [
+        { "label": "Today's sales", "sample": "BDT 1,86,400", "sub": "14 invoices · 9 on POS" },
+        { "label": "Gross profit, 30 days", "sample": "BDT 7.9 L", "sub": "20.6% margin on sales of 38.4 L" },
+        { "label": "Stock value at purchase price", "sample": "BDT 48.6 L", "sub": "Worth 61.2 L at sale price" },
+        { "label": "Low stock items", "sample": "9", "sub": "3 will run out this week" }
+      ],
+      "panels": [
+        { "title": "Sales and purchases, last 7 days (BDT lakh)", "type": "grouped columns", "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"], "legend": ["Sales 11.3 L", "Purchases 5.4 L"] },
+        { "title": "Stock value by warehouse (at purchase price)", "data": [["Dhaka", "32.1 L"], ["Chattogram", "16.5 L"]] },
+        { "title": "Money to collect and pay", "rows": [["Customers owe you", "11 invoices open", "BDT 14.2 L"], ["You owe suppliers", "6 bills open", "BDT 9.8 L"]] },
+        { "title": "Low stock: reorder soon (View all 9)", "columns": ["Product", "Dhaka", "Chattogram", "Total", "Reorder at", "Action"], "rows": [
+          ["Antiscalant 20 kg · ANTISC-20", 3, 1, 4, 10, "Create PO"],
+          ["Anion resin 25 L · RESIN-AN-25", 4, 3, 7, 20, "Create PO"],
+          ["PAC 25 kg · PAC-25", 6, 3, 9, 15, "Create PO"],
+          ["FRP housing 4\" · FRP-H-4040", 5, 3, 8, 10, "Create PO"]
+        ], "action": "Create PO opens purchase form with the product and suggested qty = max_stock - total." },
+        { "title": "Recent invoices (All sales)", "rows": [["INV-2026-0412", "Greenfield Pharma · BDT 62,100", "Paid"], ["INV-2026-0411", "Walk-in · BDT 3,450", "Paid"], ["INV-2026-0410", "Apex Textile · BDT 1,24,000", "Partial"], ["INV-2026-0409", "Hillview Hotel · BDT 38,600", "Due"]] },
+        { "title": "Top selling, 30 days (BDT lakh)", "data": [["RO membrane 8\"", 5.2], ["Cation resin", 4.1], ["Cartridges", 2.8], ["Antiscalant", 2.3], ["UV lamps", 1.9]] },
+        { "title": "Stock value by category (BDT lakh, purchase price)", "data": [["Membranes", 18.4], ["Media, resin", 9.6], ["Pumps, parts", 8.2], ["Chemicals", 7.1], ["Cartridges", 5.3]] }
+      ],
+      "visibility": "Cost-based tiles (profit, stock value at purchase price) are hidden for cashier. Cashier home is the POS."
+    },
+    {
+      "id": "pos",
+      "route": "/admin/inventory/pos",
+      "design": "design/png/inventory/02-pos.png",
+      "header": "02 · POS Dashboard. 'Point of Sale'. Buttons: Held bills (2), Today's bills. Price list chip: 'Retail price list' (selectable if permitted). Warehouse chip is fixed to the user's warehouse.",
+      "layout": "Two columns (class .pos): left product area (.pos-l), right bill panel (.pos-r, 440px, sticky).",
+      "left": {
+        "search": "Search or scan a product (name, SKU, barcode). F2 focuses. Enter on exact barcode adds 1.",
+        "category_tabs": ["All", "Membranes", "Cartridges", "Media, resin", "Chemicals", "Pumps, parts", "Pool"],
+        "tile": "(.ptile) name, SKU, price (big), unit ('per pc/bag/can'), stock count badge at corner. States: 'in bill ×N' (red outline + qty), 'low stock' (amber), out of stock (disabled).",
+        "sample_tiles": [
+          ["RO membrane 8\" (Toray)", "RO-MEM-8040", "48,000", "per pc", 40],
+          ["RO membrane 4\"", "RO-MEM-4040", "14,500", "per pc", 320],
+          ["5 micron cartridge 20\"", "CART-5M-20", "260", "per pc", 58, "in bill ×20"],
+          ["Cation resin 25 L", "RESIN-CAT-25", "8,200", "per bag", 17, "in bill ×4"],
+          ["UV lamp 40W", "UV-LAMP-40W", "3,900", "per pc", 6, "in bill ×2"],
+          ["Dosing pump 0–10 L/h", "DOS-PUMP", "21,000", "per pc", 9],
+          ["PAC 25 kg", "PAC-25", "3,200", "per bag", 4, "low stock"],
+          ["Antiscalant 20 kg", "ANTISC-20", "10,200", "per can", 120, "in bill ×1"],
+          ["Silica sand 25 kg", "SAND-25", "950", "per bag", 85],
+          ["Pressure gauge 0–16 bar", "PRESS-GAUGE", "750", "per pc", 8],
+          ["FRP housing 4\"", "FRP-H-4040", "18,500", "per pc", 7],
+          ["Anion resin 25 L", "RESIN-AN-25", "9,600", "per bag", 3, "low stock"]
+        ],
+        "note": "Tile numbers in the design (e.g. 40, 320) are stock counts for the selected warehouse. Keep the layout, but read real data."
+      },
+      "right_bill": {
+        "header": "Current bill: invoice number preview INV-2026-0412 (reserved on completion, not on open). Customer selector (default Walk-in; sample 'Greenfield Pharma Ltd.') with '+ New' quick-create. F4 focuses.",
+        "lines": "(.cl) name, 'BDT 260 each', stepper (− qty +) (.qty), line total. Tap price to override if allowed (respects min_price). Per-line discount optional.",
+        "sample_lines": [
+          ["5 micron cartridge 20\"", 260, 20, 5200],
+          ["Cation resin 25 L", 8200, 4, 32800],
+          ["UV lamp 40W", 3900, 2, 7800],
+          ["Antiscalant 20 kg", 10200, 1, 10200]
+        ],
+        "totals": { "subtotal": 56000, "discount": 2000, "taxable": 54000, "vat_15": 8100, "total": 62100 },
+        "profit_line": "Profit on this bill (admin only): 12,200 · 22.6%. Hidden for cashier.",
+        "payments": "Tabs (.pays/.pay): Cash, bKash, Nagad, Card, Bank. Sample: Cash received 42,100 + bKash received 20,000 = 62,100; Balance due 0. Change returned shown when cash exceeds due. Reference field for bKash/Nagad/Card/Bank.",
+        "buttons": ["Complete sale · BDT 62,100 (primary red, F8)", "Download PDF", "Print", "Hold bill"],
+        "after_complete": "Navigate to /admin/inventory/invoices/:id (Invoice screen) with success toast."
+      },
+      "held_bills": "Hold saves the cart to held_bills (per user). 'Held bills (2)' opens a list to resume or delete. Today's bills lists today's invoices with reprint.",
+      "keyboard": { "F2": "search", "F4": "customer", "F8": "complete sale", "Esc": "clear cart (confirm)", "+/-": "qty on selected line" },
+      "checkout_rpc": "pos_checkout(_customer, _warehouse, _price_list, _lines jsonb, _discount, _payments jsonb, _notes) is implemented as api.pos.checkout in src/api/mock (see 08-api-contract.json). It runs as ONE all-or-nothing transaction on MockDB: validate qty and min_price, allocate invoice number, insert sales, sale_items, sale_item_costs (cost snapshot), payments, stock_movements; returns sale id. Fail with clear messages (e.g. 'Only 3 left for PAC 25 kg').",
+      "tablet": "Must be fully usable on a 10 inch tablet: tiles min 150px, bill panel becomes bottom sheet under 1100px."
+    },
+    {
+      "id": "invoice",
+      "route": "/admin/inventory/invoices/:id",
+      "design": "design/png/inventory/03-invoice.png",
+      "header": "03 · Invoice. 'Invoice INV-2026-0412'. Text: 'The sale is complete. Download the PDF, print it, or send it to the customer straight from here.' Buttons: New sale, Download PDF.",
+      "paper": {
+        "class": ".paper",
+        "head": "Logo tile UH + 'Smart Water & Technologies', 'Water Treatment Solutions · Dhaka · Chattogram', right side 'INVOICE' + number",
+        "meta": [["Billed to", "Greenfield Pharma Ltd., Gazipur, Dhaka, [Customer phone]"], ["Invoice date", "01 Nov 2026 · Issued from Dhaka warehouse"], ["Payment", "Paid in full · Cash + bKash"]],
+        "stamp": "PAID (rotated, red outline). Variants: PARTIAL (amber), DUE (red).",
+        "table": { "columns": ["#", "Description (+ SKU line)", "Qty", "Unit price", "Amount"], "rows": [
+          [1, "5 micron cartridge 20\" · CART-5M-20", 20, "260", "5,200"],
+          [2, "Cation resin 25 L bag · RESIN-CAT-25", 4, "8,200", "32,800"],
+          [3, "UV lamp 40W · UV-LAMP-40W", 2, "3,900", "7,800"],
+          [4, "Antiscalant 20 kg · ANTISC-20", 1, "10,200", "10,200"]
+        ] },
+        "sumbox": { "Subtotal": "56,000", "Discount": "− 2,000", "Taxable amount": "54,000", "VAT 15%": "8,100", "Total (BDT)": "62,100", "Paid": "62,100", "Balance due": "0" },
+        "amount_in_words": "Sixty-two thousand one hundred taka only. (use a Bangladeshi taka words helper)",
+        "notes": "Thank you for your business. Replacement reminders for membranes, resin and cartridges will be sent before they are due.",
+        "terms": "Warranty follows the manufacturer's terms. Goods can be returned within 7 days if unused and sealed.",
+        "footer": "Computer generated invoice · no signature needed · [Company phone] · [Company email] · [Website] (read from company_settings)"
+      },
+      "side_panel": {
+        "download_and_share": ["Download PDF", "Print", "WhatsApp (wa.me link with secure share link)", "Email (mailto: link with the PDF link in Phase 1)", "Secure share link, valid 30 days (token page /i/:token, token looked up in MockDB)"],
+        "options": { "paper_size": ["A4 invoice", "Thermal 80 mm", "Challan only"], "toggles": ["Show VAT breakdown", "Show company logo", "Show warranty terms", "Show SKU codes only"] },
+        "payment_received": { "title": "Payment received", "action": "+ Add payment", "rows": [["Cash", "01 Nov, 11:42", "42,100"], ["bKash", "Ref: [transaction ID]", "20,000"]] },
+        "related_documents": [["Delivery challan", "Print for the delivery man", "Create"], ["Credit note", "If goods come back", "Create"]]
+      },
+      "pdf": "jsPDF + autotable. A4 matches the paper preview. Thermal 80mm variant: single column receipt. Filename INV-2026-0412.pdf. Use embedded Inter/Oswald or standard fonts with a Bangla-safe fallback; logo from company_settings.",
+      "re_download": "Any past invoice can be re-downloaded from Sales list (PDF button)."
+    },
+    {
+      "id": "products",
+      "route": "/admin/inventory/products",
+      "design": "design/png/inventory/04-products.png",
+      "header": "04 · Products and Prices. 'Product catalogue'. Buttons: Import Excel, Print barcodes, + Add product.",
+      "kpis": [["Active products", "1,286 · From 112 brands, 14 categories"], ["Average margin", "24.3% · On retail price list"], ["Below 15% margin", "17 · Check the price"], ["Out of stock", "23 · Active items with zero stock"]],
+      "tabs": ["All", "Membranes", "Cartridges", "Media, resin", "Chemicals", "Pumps, parts", "Pool", "Low stock"],
+      "table": {
+        "columns": ["Product (+ SKU · Brand)", "Category", "Purchase price", "Sale price", "Margin", "Stock", "Status"],
+        "rows": [
+          ["8\" RO membrane · RO-MEM-8040 · Toray", "Membranes", "38,500", "48,000", "19.8%", 24, "In stock"],
+          ["4\" RO membrane · RO-MEM-4040 · Hydranautics", "Membranes", "11,200", "14,500", "22.8%", 40, "In stock"],
+          ["5 micron cartridge 20\" · CART-5M-20 · Local", "Cartridges", "180", "260", "30.8%", 320, "In stock"],
+          ["Cation resin 25 L · RESIN-CAT-25 · Imported", "Media, resin", "6,200", "8,200", "24.4%", 58, "In stock"],
+          ["Anion resin 25 L · RESIN-AN-25 · Imported", "Media, resin", "7,400", "9,600", "22.9%", 7, "Low"],
+          ["UV lamp 40W · UV-LAMP-40W · Imported", "Components", "2,800", "3,900", "28.2%", 17, "In stock"],
+          ["Dosing pump 0–10 L/h · DOS-PUMP · Imported", "Pumps, parts", "15,500", "21,000", "26.2%", 6, "In stock"],
+          ["PAC 25 kg · PAC-25 · Local", "Chemicals", "2,400", "3,200", "25.0%", 9, "Low"],
+          ["Antiscalant 20 kg · ANTISC-20 · Imported", "Chemicals", "7,800", "10,200", "23.5%", 4, "Low"],
+          ["Silica sand 25 kg · SAND-25 · Local", "Media, resin", "650", "950", "31.6%", 120, "In stock"],
+          ["Pressure gauge 0–16 bar · PRESS-GAUGE · Local", "Components", "450", "750", "40.0%", 85, "In stock"],
+          ["FRP housing 4\" · FRP-H-4040 · Local", "Pumps, parts", "14,000", "18,500", "24.3%", 8, "Low"]
+        ],
+        "notes": "Margin below 15% shown in amber. Purchase price column hidden for roles without permission."
+      },
+      "price_lists_panel": { "title": "Price lists (Manage)", "rows": [["Retail", "Counter and walk-in customers", "Default"], ["Dealer", "Resellers, bulk buyers", "8 to 15% lower"], ["Project", "Plant and installation jobs", "10 to 20% lower"]] },
+      "margin_watch": { "title": "Margin watch", "rows": [["8\" RO membrane, project", "Sale 43,500 · cost 38,500", "11.5%"], ["8\" RO membrane, dealer", "Sale 45,000 · cost 38,500", "14.4%"]] },
+      "bulk_price_update": { "title": "Bulk price update", "fields": ["Category (Chemicals, Membranes, Media resin…)", "Price list", "Raise sale price by (% or BDT)"], "button": "Preview changes", "flow": "Preview table old vs new vs new margin, then Apply. Logged in audit_log." },
+      "import": "Import Excel/CSV with column mapping and a validation preview. Template download.",
+      "barcodes": "Print barcodes: choose products and label size, generate PDF of labels (Code128) with name and price."
+    },
+    {
+      "id": "product_form",
+      "route": "/admin/inventory/products/new and /products/:id",
+      "design": "design/png/inventory/05-product-form.png",
+      "header": "05 · Add Product. 'New product'. Buttons: Cancel, Save and add another, Save product.",
+      "sections": [
+        { "title": "Basic information", "fields": ["Product name", "SKU (auto, editable)", "Category (Membranes, Cartridges, Media resin, Chemicals, Components, Pumps parts, Pool)", "Brand (Toray, Hydranautics, Local, ...)", "Unit (Piece, Bag, Kg, Litre, Set, Can)", "Barcode", "Tracking (None, Serial number, Batch and expiry)", "Supplier (default)", "Short description"] },
+        { "title": "Purchase price and sale prices (BDT)", "fields": [
+          "Supplier price", "Landed cost added (freight, customs, C&F)", "Purchase price (landed) = supplier price + landed add-on, read-only unless overridden",
+          { "price_table": [["Retail", "Counter and walk-in", 48000, "profit 9,500", "19.8%"], ["Dealer", "Resellers", 45000, "profit 6,500", "14.4%"], ["Project", "Plant jobs", 43500, "profit 5,000", "11.5%"]], "note": "Margin and profit per unit update live as the user types." },
+          "VAT rate (15%, 5%, Exempt)", "Lowest allowed price (cashier limit)"
+        ], "sample": { "supplier_price": 36000, "landed_add_on": 2500, "purchase_price": 38500 } },
+        { "title": "Stock settings", "fields": ["Opening stock, Dhaka", "Opening stock, Chattogram", "Reorder level", "Maximum stock", "Shelf location"] },
+        { "title": "Product photo and files", "fields": ["Product photo (drop or click, bucket name product-images, stored with api.media.upload)", "Datasheet or manual (PDF) 'Attached to quotations and invoices'"] },
+        { "title": "Website", "fields": ["Show on website (switch)", "Website title and short text (optional)", "Website category"], "note": "Extra section added to the design. When on, the item appears in the public catalog with no price and a Request a Quote button." }
+      ],
+      "side_panels": {
+        "live_price_summary": [["Purchase price", "38,500"], ["Retail price", "48,000"], ["Margin", "19.8%"], ["Profit per unit", "9,500"], ["Stock now", "24 pcs"], ["Stock value at cost", "9,24,000"], ["Stock value at retail", "11,52,000"], ["Profit when sold", "2,28,000"]],
+        "barcode_label": "Preview card: '8\" RO membrane 8040 · 8901234567890 · BDT 48,000' + Print",
+        "who_can_see_purchase_price": { "Admin and accounts": true, "Store manager": true, "Cashier": false, "note": "Cashiers only see the sale price on POS. Toggles are stored in role_permissions (purchase_price.view)." }
+      }
+    },
+    {
+      "id": "stock",
+      "route": "/admin/inventory/stock",
+      "design": "design/png/inventory/06-stock.png",
+      "header": "06 · Stock and Warehouses. 'Stock control'. Buttons: Stock count, Adjust stock, + Transfer.",
+      "kpis": [["Stock value at cost", "BDT 48.6 L · Dhaka 32.1 L · Chattogram 16.5 L"], ["Stock value at sale price", "BDT 61.2 L · Potential profit 12.6 L"], ["Transfers in transit", "2 · Dhaka to Chattogram"], ["Lots expiring in 60 days", "5 · Chemicals and media"]],
+      "tabs": ["All warehouses", "Dhaka", "Chattogram", "Low stock", "Expiring"],
+      "table": {
+        "title": "Stock by warehouse",
+        "columns": ["Product", "Dhaka", "Chattogram", "Total", "Reorder at", "Value at cost", "Status"],
+        "rows": [
+          ["8\" RO membrane · RO-MEM-8040", 16, 8, 24, 8, "9,24,000", "Healthy"],
+          ["4\" RO membrane · RO-MEM-4040", 26, 14, 40, 12, "4,48,000", "Healthy"],
+          ["5 micron cartridge 20\" · CART-5M-20", 210, 110, 320, 100, "57,600", "Healthy"],
+          ["Cation resin 25 L · RESIN-CAT-25", 38, 20, 58, 20, "3,59,600", "Healthy"],
+          ["Anion resin 25 L · RESIN-AN-25", 4, 3, 7, 20, "51,800", "Reorder now"],
+          ["PAC 25 kg · PAC-25", 6, 3, 9, 15, "21,600", "Low"],
+          ["Antiscalant 20 kg · ANTISC-20", 3, 1, 4, 10, "31,200", "Reorder now"],
+          ["FRP housing 4\" · FRP-H-4040", 5, 3, 8, 10, "1,12,000", "Low"]
+        ],
+        "status_logic": "Reorder now: total <= 50% of reorder level; Low: total <= reorder level; else Healthy."
+      },
+      "transfer_form": { "title": "Transfer stock", "fields": ["From (Dhaka / Chattogram)", "To", "Product", "Quantity"], "button": "Send transfer", "flow": "Send creates transfer_out (status In transit, challan). Receive at destination creates transfer_in. Cancel reverses." },
+      "in_transit": [["TR-0087 · PAC 25 kg ×10", "Dhaka to Chattogram · sent today", "On the way"], ["TR-0086 · RO-MEM-4040 ×6", "Dhaka to Chattogram · 2 days ago", "On the way"]],
+      "stock_ledger": {
+        "title": "Stock ledger. Every movement, with user and reference",
+        "columns": ["When", "Product", "Type", "Qty", "Warehouse", "Reference"],
+        "rows": [
+          ["01 Nov 11:42", "5 micron cartridge 20\"", "Sale", "− 20", "Dhaka", "INV-2026-0412"],
+          ["01 Nov 11:42", "Cation resin 25 L", "Sale", "− 4", "Dhaka", "INV-2026-0412"],
+          ["01 Nov 09:15", "PAC 25 kg", "Transfer out", "− 10", "Dhaka", "TR-0087"],
+          ["31 Oct 16:30", "8\" RO membrane", "Purchase", "+ 20", "Dhaka", "GRN-0031"],
+          ["30 Oct 12:05", "UV lamp 40W", "Adjustment", "− 1", "Chattogram", "Damaged in store"]
+        ]
+      },
+      "lots_near_expiry": [["PAC 25 kg · Lot B-2410", "Dhaka · 6 bags · expires 15 Dec", "44 days"], ["Antiscalant · Lot A-2409", "Dhaka · 3 cans · expires 28 Dec", "57 days"], ["Sodium bisulfite · Lot S-2408", "Chattogram · 5 bags · expires 10 Jan", "70 days"]],
+      "adjust_stock": "Modal: product, warehouse, new qty or +/- qty, reason (Damaged, Count correction, Lost, Found, Other, required), note. Writes adjustment movement and audit log.",
+      "stock_count": "Stock count sheet per warehouse: expected vs counted, differences become adjustments on confirm."
+    },
+    {
+      "id": "purchases",
+      "route": "/admin/inventory/purchases",
+      "design": "design/png/inventory/07-purchases.png",
+      "header": "07 · Purchases and Landed Cost. 'Buy, receive, and know the true cost'. Buttons: Pay supplier, + New purchase order.",
+      "kpis": [["Open purchase orders", "4 · 2 import, 2 local"], ["Goods in transit", "2 · 1 at customs"], ["Purchases, 30 days", "BDT 21.4 L"], ["Payable to suppliers", "BDT 9.8 L · Next due in 6 days"]],
+      "po_tracker": {
+        "title": "PO-0044 · Overseas supplier A · 8\" RO membranes · At customs",
+        "stepper": [["PO raised", "20 Oct"], ["Shipped", "24 Oct"], ["Customs", "Today"], ["Goods received", "Dhaka"], ["Bill paid", "Pending"]]
+      },
+      "landed_cost_calculation": {
+        "title": "Landed cost calculation. Mode: Spread by value (toggle by quantity)",
+        "columns": ["Item", "Qty", "Supplier price", "Landed add-on", "Purchase price", "Total"],
+        "rows": [["8\" RO membrane · RO-MEM-8040", 20, "36,000", "+ 2,500", "38,500", "7,70,000"]],
+        "summary": [["Goods value (20 × 36,000)", "7,20,000"], ["Sea and air freight", "+ 20,000"], ["Customs duty and taxes", "+ 22,000"], ["C&F agent and port charges", "+ 8,000"], ["Total landed cost", "7,70,000"]],
+        "message": "On receipt, the new purchase price of BDT 38,500 is saved on the product and the margin updates everywhere.",
+        "math_check": "(20,000 + 22,000 + 8,000) / 20 = 2,500 per piece. 36,000 + 2,500 = 38,500. 20 × 38,500 = 7,70,000."
+      },
+      "receive_goods_grn": { "title": "Receive goods (GRN)", "fields": ["Receive into (Dhaka warehouse / Chattogram warehouse)", "Quantity received (per line, partial allowed)", "Serial numbers or batch/expiry (if tracked)"], "button": "Confirm receipt", "effect": "Creates GRN-NNNN, stock movements (purchase), updates product purchase price, updates PO status (Part received / Received)." },
+      "payable_to_suppliers": [["Overseas supplier A", "PO-0044 · due 20 Nov", "5.2 L"], ["Overseas supplier B", "PO-0041 · due 05 Dec", "2.7 L"], ["Local chemical supplier", "PO-0043 · due 07 Nov", "1.9 L"]],
+      "po_table": {
+        "tabs": ["All", "Import", "Local", "Unpaid"],
+        "columns": ["PO", "Supplier", "Type", "Date", "Amount", "Status"],
+        "rows": [["PO-0044", "Overseas supplier A", "Import", "20 Oct", "7,20,000", "At customs"], ["PO-0043", "Local chemical supplier", "Local", "28 Oct", "1,90,000", "Part received"], ["PO-0042", "Local filter supplier", "Local", "22 Oct", "64,000", "Received, paid"], ["PO-0041", "Overseas supplier B", "Import", "12 Oct", "2,70,000", "Shipped"]],
+        "statuses": ["Draft", "PO raised", "Shipped", "At customs", "Part received", "Received", "Received, paid", "Cancelled"]
+      },
+      "new_po_form": ["Supplier", "Type (Import/Local)", "Date", "Expected date", "Lines (product, qty, supplier price)", "Currency note (BDT only in v1; add exchange rate text field)", "Additional costs (freight, customs, C&F, other) with allocation mode", "Notes", "Attachments (proforma, LC, BL)"],
+      "pay_supplier": "Modal: supplier, PO/bill, amount, method, reference. Reduces payable."
+    },
+    {
+      "id": "sales",
+      "route": "/admin/inventory/sales",
+      "design": "design/png/inventory/08-sales.png",
+      "header": "08 · Sales and Returns. 'Every sale, from order to payment'. Buttons: + Sale return, + Sales order, New POS sale.",
+      "kpis": [["Sales today", "BDT 1,86,400 · 14 invoices"], ["Sales, 30 days", "BDT 38.4 L"], ["Customer dues", "BDT 14.2 L · 11 open invoices"], ["Returns, 30 days", "BDT 0.4 L · 1.0% of sales"]],
+      "tabs": ["Invoices", "Sales orders", "Returns", "Delivery challans", "Unpaid"],
+      "invoice_table": {
+        "columns": ["Invoice", "Customer", "Date", "Channel", "Total", "Due", "Status", "PDF"],
+        "rows": [
+          ["INV-2026-0412", "Greenfield Pharma", "01 Nov", "POS", "62,100", "0", "Paid", "Download"],
+          ["INV-2026-0411", "Walk-in", "01 Nov", "POS", "3,450", "0", "Paid", "Download"],
+          ["INV-2026-0410", "Apex Textile", "31 Oct", "Order", "1,24,000", "50,000", "Partial", "Download"],
+          ["INV-2026-0409", "Hillview Hotel", "31 Oct", "Order", "38,600", "38,600", "Due", "Download"],
+          ["INV-2026-0408", "Walk-in", "30 Oct", "POS", "5,750", "0", "Paid", "Download"]
+        ]
+      },
+      "from_crm": { "title": "From CRM: ready to invoice (Linked)", "rows": [["QT-2026-0146 · Meghna Steel", "Accepted · BDT 24.6 L", "Convert"], ["QT-2026-0141 · Greenfield Pharma", "Accepted · BDT 6.2 L", "Convert"]], "effect": "Convert creates a sales order with the quotation lines (matched to products by SKU or created as service lines), customer linked, stock reserved." },
+      "issue_materials": { "title": "Issue materials to project", "fields": ["CRM project (PRJ-0012 · Blue Lagoon pool plant, PRJ-0009 · Meghna Steel ETP)", "Issue from (Dhaka warehouse / Chattogram warehouse)"], "button": "Pick items and issue", "effect": "Creates project_issue stock movements linked to crm_projects; project page shows issued materials and cost." },
+      "sale_return": { "fields": ["Invoice", "Lines and qty", "Outcome (Credit note, Refund, Replacement)"], "button": "Create return", "effect": "Creates credit note CN-YYYY-NNNN, puts stock back to chosen warehouse (or damaged), adjusts customer ledger or refund payment." }
+    },
+    {
+      "id": "parties",
+      "route": "/admin/inventory/parties",
+      "design": "design/png/inventory/09-parties.png",
+      "header": "09 · Customers and Suppliers. 'Who owes you, whom you owe'. Buttons: + Supplier, + Customer.",
+      "kpis": [["Customers", "342 · 28 dealers"], ["Suppliers", "47 · 12 overseas"], ["To collect", "BDT 14.2 L"], ["To pay", "BDT 9.8 L"]],
+      "tabs": ["Customers", "Suppliers", "Dealers", "With dues"],
+      "customers_table": {
+        "columns": ["Name (+ last bill)", "Type", "City", "Total sales", "Due", "Credit limit"],
+        "rows": [
+          ["Greenfield Pharma Ltd. · Last bill 01 Nov", "Corporate", "Dhaka", "12.4 L", "0", "5.0 L"],
+          ["Apex Textile · Last bill 31 Oct", "Corporate", "Narayanganj", "9.8 L", "50,000", "3.0 L"],
+          ["Hillview Hotel · Last bill 31 Oct", "Corporate", "Chattogram", "4.1 L", "38,600", "1.0 L"],
+          ["Riverside Water Dealers · Last bill 29 Oct", "Dealer", "Chattogram", "7.2 L", "1.1 L", "2.0 L"],
+          ["Walk-in customers · Cash counter", "Cash", "Dhaka", "3.6 L", "0", "None"]
+        ]
+      },
+      "ledger_panel": {
+        "title": "Greenfield Pharma · ledger (Clear)",
+        "summary": [["Total billed", "12.4 L"], ["Total paid", "12.4 L"]],
+        "rows": [["INV-2026-0412", "01 Nov · invoice", "62,100"], ["Payment, cash and bKash", "01 Nov · receipt", "− 62,100"], ["INV-2026-0388", "18 Oct · invoice", "1,48,000"]]
+      },
+      "receive_payment": { "fields": ["Customer", "Amount", "Method (Bank transfer, Cash, bKash, Cheque)"], "button": "Save receipt", "effect": "Allocates to oldest open invoices first (or chosen invoice)." },
+      "dues_aging": { "title": "Customer dues by age (BDT lakh)", "data": [["0 to 30 days", 8.1], ["31 to 60 days", 3.9], ["61 to 90 days", 1.4], ["Over 90 days", 0.8]] },
+      "suppliers_to_pay": [["Overseas supplier A", "Import · due 20 Nov", "5.2 L"], ["Overseas supplier B", "Import · due 05 Dec", "2.7 L"], ["Local chemical supplier", "Local · due 07 Nov", "1.9 L"]],
+      "shared_with_crm": "Customers here are the same rows as CRM customers (table customers). Fields: name, type (Corporate/Dealer/Cash/Individual), phone, email, address, city, tax id, credit limit, default price list, account owner, industry.",
+      "supplier_fields": ["Name", "Type (Local/Overseas)", "Country", "Contact", "Phone", "Email", "Payment terms (days)", "Address", "Notes"]
+    },
+    {
+      "id": "reports",
+      "route": "/admin/inventory/reports",
+      "design": "design/png/inventory/10-reports.png",
+      "header": "10 · Reports. 'Profit, stock and tax reports'. Filters: Last 30 days (date range). Buttons: Export Excel, Export PDF.",
+      "kpis": [["Sales", "BDT 38.4 L · Before VAT"], ["Cost of goods sold", "BDT 30.5 L · At landed purchase price"], ["Gross profit", "BDT 7.9 L · 20.6% margin"], ["VAT collected", "BDT 5.8 L · 15% on sales"]],
+      "charts": [
+        { "title": "Sales by category (BDT lakh)", "data": [["Membranes", 15.6], ["Media, resin", 9.1], ["Chemicals", 6.2], ["Pumps, parts", 4.4], ["Cartridges", 3.1]] },
+        { "title": "Profit by category (BDT lakh)", "data": [["Membranes", 2.6], ["Media, resin", 2.2], ["Chemicals", 1.4], ["Cartridges", 0.9], ["Pumps, parts", 0.8]] }
+      ],
+      "top5_table": {
+        "title": "Top 5 products by sales (Last 30 days)",
+        "columns": ["Product", "Qty sold", "Sales", "Cost", "Profit", "Margin"],
+        "rows": [
+          ["8\" RO membrane", 11, "5,20,000", "4,23,500", "96,500", "18.6%"],
+          ["Cation resin 25 L", 50, "4,10,000", "3,10,000", "1,00,000", "24.4%"],
+          ["5 micron cartridge 20\"", "1,080", "2,80,800", "1,94,400", "86,400", "30.8%"],
+          ["Antiscalant 20 kg", 22, "2,24,400", "1,71,600", "52,800", "23.5%"],
+          ["UV lamp 40W", 49, "1,91,100", "1,37,200", "53,900", "28.2%"]
+        ],
+        "total": ["Total, top 5", "", "16,26,300", "12,36,700", "3,89,600", "24.0%"]
+      },
+      "available_reports": ["Sales and purchase register", "Stock valuation by warehouse", "Low stock and expiry", "Dues aging, customers and suppliers", "VAT summary (monthly)", "Cashier-wise sales"],
+      "dead_stock": { "title": "Dead stock: No sale in 90 days", "sample": "14 items · BDT 2.1 L tied up", "action": "View" },
+      "access": "Cost, profit and margin reports: admin, accounts; store manager limited to own warehouse; cashier none."
+    },
+    {
+      "id": "settings",
+      "route": "/admin/inventory/settings",
+      "design": "design/png/inventory/11-settings.png",
+      "header": "11 · Users and Settings. 'Access and system setup'. Button: + Invite user.",
+      "tabs": ["Users and roles", "Warehouses", "Price lists and VAT", "Invoice template", "Payment methods", "Activity log"],
+      "users_table": {
+        "columns": ["User", "Role", "Warehouse", "Last active", "Status"],
+        "rows": [
+          ["Admin · Owner account", "Admin", "All", "Just now", "Active"],
+          ["Store manager · Dhaka", "Store manager", "Dhaka", "20 min ago", "Active"],
+          ["Cashier 1 · Dhaka counter", "Cashier", "Dhaka", "1 hour ago", "Active"],
+          ["Cashier 2 · Chattogram counter", "Cashier", "Chattogram", "Yesterday", "Active"],
+          ["Accounts · Head office", "Accounts", "All", "3 days ago", "Invited"]
+        ]
+      },
+      "permission_matrix": {
+        "legend": "Full · View · None",
+        "columns": ["Module", "Admin", "Store mgr", "Cashier", "Accounts"],
+        "rows": [
+          ["POS sale", "Full", "Full", "Full", "View"],
+          ["Sale price", "Full", "Full", "View", "View"],
+          ["Purchase price", "Full", "View", "Hidden", "View"],
+          ["Purchases", "Full", "Full", "None", "Full"],
+          ["Stock adjust, transfer", "Full", "Full", "None", "View"],
+          ["Reports", "Full", "Own warehouse", "None", "Full"],
+          ["Users and settings", "Full", "None", "None", "None"]
+        ]
+      },
+      "recent_activity": [["Admin changed the sale price of RO-MEM-8040", "46,000 to 48,000 · today 09:20"], ["Store manager adjusted stock of UV-LAMP-40W", "− 1, reason: damaged · 30 Oct"], ["Cashier 1 gave a discount of 2,000 on INV-2026-0412", "Within allowed limit · today 11:40"]],
+      "warehouses": [["Dhaka (main)", "Head office store · 3 users", "Active"], ["Chattogram", "Branch store · 2 users", "Active"]],
+      "price_lists_and_vat": [["Price lists", "Retail, Dealer, Project", "Edit"], ["VAT rate", "15% standard", "Edit"], ["Units", "Piece, bag, kg, litre, set", "Edit"]],
+      "invoice_template": { "fields": ["Prefix (INV-)", "Next number", "Footer note (Thank you for your business.)", "Show amount in words (switch)", "Logo", "Terms text", "Bank details block"] },
+      "payment_methods": ["Cash", "bKash", "Nagad", "Card", "Bank transfer"],
+      "discount_limits": "Per role max discount % without approval (cashier default 5%). Added setting.",
+      "company_settings": "Company legal name, BIN/VAT number, addresses per warehouse/branch, phone, email, website, logo. Feeds invoices and quotation PDFs."
+    }
+  ],
+
+  "seed_data": {
+    "$note": "Seed so every screen looks like the design on first run. Generate remaining rows plausibly. Mark is_demo = true so Settings > Demo data can wipe them.",
+    "warehouses": ["Dhaka (main)", "Chattogram"],
+    "categories": ["Membranes", "Cartridges", "Media, resin", "Chemicals", "Components", "Pumps, parts", "Pool"],
+    "brands": ["Toray", "Hydranautics", "Puran", "DuPont", "Toshio", "Purocarb", "Micbac", "Water Carb", "Puromangan", "Tharmex", "Lewatit", "Cubelite", "Aqualin", "Filtran", "Local", "Imported"],
+    "products_min": "The 12 products listed in the Products table above with those exact prices and per-warehouse stock from the Stock table. Add 28 more across categories (silica sand, PAC, sodium bisulfite, pool chemicals, 5 micron cartridges, 1 micron cartridges, FRP vessels 1465/1054, multiport valves, SS housings, TDS meters, pumps).",
+    "customers": ["Greenfield Pharma Ltd. (Gazipur, Dhaka)", "Apex Textile (Narayanganj)", "Hillview Hotel (Chattogram)", "Riverside Water Dealers (Chattogram, Dealer)", "Walk-in customers (Cash)", "Blue Lagoon Resort", "Sunrise Beverage Co.", "Lakeview School", "Meghna Steel Works", "City Care Hospital", "Palm Garden Resort", "Delta Foods", "Riverside Apartments"],
+    "suppliers": ["Overseas supplier A", "Overseas supplier B", "Local chemical supplier", "Local filter supplier", "Local distributor"],
+    "reference_purchase": { "po": "PO-0044", "supplier": "Overseas supplier A", "item": "RO-MEM-8040", "qty": 20, "supplier_price": 36000, "freight": 20000, "customs": 22000, "cnf": 8000, "expected_purchase_price": 38500, "expected_total": 770000 },
+    "reference_sale": { "invoice": "INV-2026-0412", "customer": "Greenfield Pharma Ltd.", "lines": [["CART-5M-20", 20, 260], ["RESIN-CAT-25", 4, 8200], ["UV-LAMP-40W", 2, 3900], ["ANTISC-20", 1, 10200]], "subtotal": 56000, "discount": 2000, "taxable": 54000, "vat": 8100, "total": 62100, "cost": 41800, "profit": 12200, "margin_pct": 22.6, "payments": [["Cash", 42100], ["bKash", 20000]] },
+    "reference_price_lists_8040": { "purchase": 38500, "retail": 48000, "retail_margin": 19.8, "dealer": 45000, "dealer_margin": 14.4, "project": 43500, "project_margin": 11.5 },
+    "demo_users": [
+      { "email": "admin@smartwater.demo", "role": "admin" },
+      { "email": "sales.manager@smartwater.demo", "role": "sales_manager" },
+      { "email": "sales.exec@smartwater.demo", "role": "sales_executive" },
+      { "email": "engineer@smartwater.demo", "role": "engineer" },
+      { "email": "accounts@smartwater.demo", "role": "accounts" },
+      { "email": "store@smartwater.demo", "role": "store_manager" },
+      { "email": "cashier@smartwater.demo", "role": "cashier" },
+      { "email": "editor@smartwater.demo", "role": "content_editor" }
+    ],
+    "demo_user_note": "Part of the seed data (no Edge Function); passwords are set by the admin, never hard-coded in the repo."
+  },
+
+  "acceptance": [
+    "PO-0044 receipt gives purchase price 38,500 and stock +20 in Dhaka.",
+    "POS sale reproduces INV-2026-0412: subtotal 56,000, discount 2,000, VAT 8,100, total 62,100, profit 12,200 (22.6%) visible to admin only.",
+    "Split payment cash 42,100 + bKash 20,000 gives status Paid.",
+    "After the sample sale the Dhaka stock of 5 micron cartridge drops by 20 (230 to 210 in the design; the demo seed already holds the post-sale numbers, so it goes 210 to 190) and the ledger shows − 20 with the INV reference.",
+    "Cashier session shows no purchase price, cost, profit or margin anywhere, including API responses.",
+    "Selling below min_price is rejected for cashier.",
+    "PDF invoice downloads in A4 and thermal 80mm variants.",
+    "Transfer TR-0087 moves 10 PAC from Dhaka to Chattogram through In transit then Received.",
+    "Return creates credit note and restores stock.",
+    "Product with show_on_website = true appears on the public catalog without price."
+  ]
+}

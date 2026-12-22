@@ -1,0 +1,2016 @@
+{
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$note": "CMS specification for the Smart Water & Technologies admin. Goal: staff can edit header, hero, about, footer, every section of every page, and upload images, with draft and publish. Seed all pages from docs/03-website.json.",
+  "principles": [
+    "Schema-driven: every section type has a field schema below. The inspector form and the stored JSON content are generated from it. Adding a section type = add schema + one React component.",
+    "Every public page reads only published content. Admin edits a draft copy.",
+    "Every image field uses the same ImageField component (pick from library or upload, alt text required).",
+    "No code needed for the client to change text, images, menu, footer, contact details or SEO."
+  ],
+  "field_types": {
+    "text": "Single line input, optional maxLength, optional placeholder.",
+    "textarea": "Multi-line plain text.",
+    "richtext": "Tiptap editor: bold, italic, link, bullet list, numbered list, h2, h3. Sanitized with DOMPurify.",
+    "image": "{ media_id, url, alt, focal_x, focal_y }. ImageField: preview, Replace, Remove, Choose from library, alt text input (required), focal point picker.",
+    "image_list": "Array of image values, drag to reorder, max N.",
+    "link": "{ label, href, new_tab } with internal page picker or external URL.",
+    "button": "{ label, href, variant: primary|secondary|ghost, new_tab }.",
+    "select": "One of options.",
+    "boolean": "Switch.",
+    "number": "Number input.",
+    "color_token": "Pick from brand token set only: red, maroon, teal, navy, ink, white, bg.",
+    "icon": "Lucide icon name picker with search.",
+    "repeater": "Array of objects defined by item_schema. Add, remove, duplicate, drag reorder, collapse.",
+    "collection_ref": "Picks items from a collection (projects, brands, industries, catalog items) with limit and order."
+  },
+  "section_types": {
+    "hero": {
+      "label": "Hero (home)",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "max": 60
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "max": 120,
+          "required": true
+        },
+        {
+          "key": "subheadline",
+          "type": "textarea",
+          "max": 300
+        },
+        {
+          "key": "primary_cta",
+          "type": "button"
+        },
+        {
+          "key": "secondary_cta",
+          "type": "button"
+        },
+        {
+          "key": "trust_chips",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ],
+          "max": 4
+        },
+        {
+          "key": "hero_main",
+          "type": "image",
+          "required": true,
+          "note": "Main hero image, 4:3, min 1600px wide"
+        },
+        {
+          "key": "hero_diamond_1",
+          "type": "image"
+        },
+        {
+          "key": "hero_diamond_2",
+          "type": "image"
+        },
+        {
+          "key": "hero_diamond_3",
+          "type": "image"
+        },
+        {
+          "key": "overlay_opacity",
+          "type": "number",
+          "min": 0,
+          "max": 80,
+          "default": 0
+        },
+        {
+          "key": "variant",
+          "type": "select",
+          "options": [
+            "collage",
+            "full_bleed",
+            "split"
+          ],
+          "default": "collage"
+        }
+      ]
+    },
+    "page_hero": {
+      "label": "Page banner",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "text",
+          "type": "textarea"
+        },
+        {
+          "key": "background",
+          "type": "image"
+        },
+        {
+          "key": "overlay_opacity",
+          "type": "number",
+          "default": 55
+        }
+      ]
+    },
+    "stats": {
+      "label": "Stats strip",
+      "fields": [
+        {
+          "key": "items",
+          "type": "repeater",
+          "max": 6,
+          "item_schema": [
+            {
+              "key": "value",
+              "type": "text"
+            },
+            {
+              "key": "label",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "about_split": {
+      "label": "About (image + text)",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "body",
+          "type": "richtext"
+        },
+        {
+          "key": "bullets",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "cta",
+          "type": "button"
+        },
+        {
+          "key": "image",
+          "type": "image"
+        },
+        {
+          "key": "image_side",
+          "type": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "left"
+        }
+      ]
+    },
+    "rich_text_split": {
+      "label": "Text block with optional image",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "paragraphs",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "key": "image",
+          "type": "image"
+        }
+      ]
+    },
+    "card_grid": {
+      "label": "Card grid",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "columns",
+          "type": "select",
+          "options": [
+            "2",
+            "3",
+            "4"
+          ],
+          "default": "3"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "blurb",
+              "type": "textarea"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "pillars": {
+      "label": "Icon pillars",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "points",
+              "type": "repeater",
+              "item_schema": [
+                {
+                  "key": "text",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "product_tiles": {
+      "label": "Product tiles",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "tiles",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "bullets",
+              "type": "repeater",
+              "item_schema": [
+                {
+                  "key": "text",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "key": "brands",
+              "type": "text"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "icon_grid": {
+      "label": "Icon grid",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            }
+          ]
+        },
+        {
+          "key": "cta",
+          "type": "button"
+        }
+      ]
+    },
+    "process": {
+      "label": "Process steps",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "steps",
+          "type": "repeater",
+          "max": 8,
+          "item_schema": [
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            }
+          ]
+        }
+      ]
+    },
+    "brand_marquee": {
+      "label": "Brand logos",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "source",
+          "type": "select",
+          "options": [
+            "all_brands",
+            "selected"
+          ],
+          "default": "all_brands"
+        },
+        {
+          "key": "brands",
+          "type": "collection_ref",
+          "collection": "cms_brands",
+          "multiple": true
+        },
+        {
+          "key": "cta",
+          "type": "button"
+        }
+      ]
+    },
+    "project_cards": {
+      "label": "Featured projects",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "projects",
+          "type": "collection_ref",
+          "collection": "cms_projects",
+          "limit": 3,
+          "default_filter": "featured"
+        },
+        {
+          "key": "cta",
+          "type": "button"
+        }
+      ]
+    },
+    "cta_band": {
+      "label": "Call to action band",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "text",
+          "type": "textarea"
+        },
+        {
+          "key": "button",
+          "type": "button"
+        },
+        {
+          "key": "secondary",
+          "type": "button"
+        },
+        {
+          "key": "image",
+          "type": "image"
+        },
+        {
+          "key": "background",
+          "type": "color_token",
+          "default": "navy"
+        }
+      ]
+    },
+    "highlight_band": {
+      "label": "Highlight line",
+      "fields": [
+        {
+          "key": "text",
+          "type": "text"
+        },
+        {
+          "key": "background",
+          "type": "color_token",
+          "default": "maroon"
+        }
+      ]
+    },
+    "offices": {
+      "label": "Offices",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "source",
+          "type": "select",
+          "options": [
+            "site_settings"
+          ],
+          "default": "site_settings"
+        }
+      ]
+    },
+    "category_grid": {
+      "label": "Product categories",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "source",
+          "type": "select",
+          "options": [
+            "cms_catalog_categories"
+          ],
+          "default": "cms_catalog_categories"
+        }
+      ]
+    },
+    "industry_cards": {
+      "label": "Industry cards",
+      "fields": [
+        {
+          "key": "items",
+          "type": "collection_ref",
+          "collection": "cms_industries",
+          "multiple": true
+        }
+      ]
+    },
+    "brand_groups": {
+      "label": "Brand groups",
+      "fields": [
+        {
+          "key": "note",
+          "type": "text"
+        },
+        {
+          "key": "groups",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "brands",
+              "type": "collection_ref",
+              "collection": "cms_brands",
+              "multiple": true
+            }
+          ]
+        }
+      ]
+    },
+    "project_grid": {
+      "label": "Project grid",
+      "fields": [
+        {
+          "key": "show_filters",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "projects",
+          "type": "collection_ref",
+          "collection": "cms_projects",
+          "all": true
+        }
+      ]
+    },
+    "contact_split": {
+      "label": "Contact form + offices",
+      "fields": [
+        {
+          "key": "form_title",
+          "type": "text"
+        },
+        {
+          "key": "submit_label",
+          "type": "text"
+        },
+        {
+          "key": "success_message",
+          "type": "text"
+        },
+        {
+          "key": "interest_options",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "notify_email",
+          "type": "text",
+          "note": "Where inquiries are emailed"
+        }
+      ]
+    },
+    "quote_form": {
+      "label": "Quote request form",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "success_message",
+          "type": "text"
+        },
+        {
+          "key": "interest_options",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "rich_text": {
+      "label": "Free text",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "body",
+          "type": "richtext"
+        }
+      ]
+    },
+    "faq": {
+      "label": "FAQ",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "q",
+              "type": "text"
+            },
+            {
+              "key": "a",
+              "type": "richtext"
+            }
+          ]
+        }
+      ]
+    },
+    "gallery": {
+      "label": "Image gallery",
+      "fields": [
+        {
+          "key": "headline",
+          "type": "text"
+        },
+        {
+          "key": "images",
+          "type": "image_list",
+          "max": 24
+        }
+      ]
+    },
+    "hero_photo": {
+      "label": "Hero with photo",
+      "fields": [
+        {
+          "key": "breadcrumb",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "subtitle",
+          "type": "text"
+        },
+        {
+          "key": "text",
+          "type": "textarea"
+        },
+        {
+          "key": "primary",
+          "type": "button"
+        },
+        {
+          "key": "secondary",
+          "type": "button"
+        },
+        {
+          "key": "photo",
+          "type": "image"
+        },
+        {
+          "key": "show_wave",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "wave",
+          "type": "image"
+        },
+        {
+          "key": "theme",
+          "type": "select",
+          "options": [
+            "light",
+            "dark"
+          ],
+          "default": "light"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "max": 3,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "slides",
+          "type": "repeater",
+          "max": 5,
+          "note": "Home slider: up to 5 slides, each with its own photo, headline and sub heading",
+          "item_schema": [
+            {
+              "key": "photo",
+              "type": "image"
+            },
+            {
+              "key": "headline",
+              "type": "text",
+              "note": "Wrap words in [[ ]] to show them in red"
+            },
+            {
+              "key": "subtitle",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            }
+          ]
+        }
+      ]
+    },
+    "feature_strip": {
+      "label": "Feature strip",
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "options": [
+            "static",
+            "tabs"
+          ],
+          "default": "static"
+        },
+        {
+          "key": "style",
+          "type": "select",
+          "options": [
+            "circle",
+            "red-first"
+          ],
+          "default": "circle"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "max": 5,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "caption",
+              "type": "text"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "about_diamond": {
+      "label": "About with diamond photos",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "body_1",
+          "type": "textarea"
+        },
+        {
+          "key": "body_2",
+          "type": "textarea"
+        },
+        {
+          "key": "button",
+          "type": "button"
+        },
+        {
+          "key": "photo_1",
+          "type": "image"
+        },
+        {
+          "key": "photo_2",
+          "type": "image"
+        },
+        {
+          "key": "photo_3",
+          "type": "image"
+        },
+        {
+          "key": "wave",
+          "type": "image"
+        },
+        {
+          "key": "accent",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "about_company": {
+      "label": "About company",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "body_1",
+          "type": "textarea"
+        },
+        {
+          "key": "body_2",
+          "type": "textarea"
+        },
+        {
+          "key": "body_3",
+          "type": "textarea"
+        },
+        {
+          "key": "button",
+          "type": "button"
+        },
+        {
+          "key": "photo_1",
+          "type": "image"
+        },
+        {
+          "key": "photo_2",
+          "type": "image"
+        },
+        {
+          "key": "photo_3",
+          "type": "image"
+        }
+      ]
+    },
+    "ceo_message": {
+      "label": "CEO message",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "type": "text"
+        },
+        {
+          "key": "message",
+          "type": "textarea"
+        },
+        {
+          "key": "signature",
+          "type": "image"
+        },
+        {
+          "key": "name",
+          "type": "text"
+        },
+        {
+          "key": "role",
+          "type": "text"
+        },
+        {
+          "key": "company",
+          "type": "text"
+        },
+        {
+          "key": "photo",
+          "type": "image"
+        },
+        {
+          "key": "quote",
+          "type": "text"
+        }
+      ]
+    },
+    "card_grid_photo": {
+      "label": "Photo card grid",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "columns",
+          "type": "select",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "4+5"
+          ],
+          "default": "3"
+        },
+        {
+          "key": "link_label",
+          "type": "text"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "media_cards": {
+      "label": "Media cards",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "link_label",
+          "type": "text"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "brands",
+              "type": "text"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "parts_strip": {
+      "label": "Parts strip",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "tiles",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "label",
+              "type": "text"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "brand_wall": {
+      "label": "Brand wall",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "line",
+          "type": "textarea"
+        },
+        {
+          "key": "brands",
+          "type": "repeater",
+          "note": "First 5 show large, the rest small",
+          "item_schema": [
+            {
+              "key": "name",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "type": "text"
+            },
+            {
+              "key": "logo",
+              "type": "image"
+            },
+            {
+              "key": "color",
+              "type": "select",
+              "options": [
+                "var(--uh-red)",
+                "var(--uh-navy)",
+                "var(--uh-blue)",
+                "var(--uh-teal)",
+                "var(--uh-ink)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "brand_explorer": {
+      "label": "Brand explorer",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "text",
+          "type": "textarea"
+        },
+        {
+          "key": "show_search",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "search_placeholder",
+          "type": "text"
+        },
+        {
+          "key": "all_label",
+          "type": "text"
+        },
+        {
+          "key": "badge_title",
+          "type": "text"
+        },
+        {
+          "key": "badge_text",
+          "type": "text"
+        },
+        {
+          "key": "categories",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "label",
+              "type": "text"
+            },
+            {
+              "key": "icon",
+              "type": "icon"
+            }
+          ]
+        },
+        {
+          "key": "brands",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "name",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "type": "text"
+            },
+            {
+              "key": "group",
+              "type": "text",
+              "note": "Must match a category label"
+            },
+            {
+              "key": "logo",
+              "type": "image"
+            },
+            {
+              "key": "color",
+              "type": "select",
+              "options": [
+                "var(--uh-red)",
+                "var(--uh-navy)",
+                "var(--uh-blue)",
+                "var(--uh-teal)",
+                "var(--uh-ink)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stats_band": {
+      "label": "Stats band",
+      "fields": [
+        {
+          "key": "items",
+          "type": "repeater",
+          "max": 4,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "value",
+              "type": "text"
+            },
+            {
+              "key": "label",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "background_image",
+          "type": "image"
+        }
+      ]
+    },
+    "values_cards": {
+      "label": "Values cards",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "max": 3,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            },
+            {
+              "key": "checklist",
+              "type": "repeater",
+              "item_schema": [
+                {
+                  "key": "text",
+                  "type": "text"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "facility_gallery": {
+      "label": "Facility gallery",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "photos",
+          "type": "image_list",
+          "max": 4
+        },
+        {
+          "key": "caption",
+          "type": "text"
+        }
+      ]
+    },
+    "industry_grid": {
+      "label": "Industry cards",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "image",
+              "type": "image"
+            },
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "textarea"
+            },
+            {
+              "key": "href",
+              "type": "link"
+            }
+          ]
+        }
+      ]
+    },
+    "why_choose": {
+      "label": "Why choose us",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "items",
+          "type": "repeater",
+          "max": 4,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "process_steps": {
+      "label": "Process steps",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "steps",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    },
+    "contact_form": {
+      "label": "Contact form",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "form_title",
+          "type": "text"
+        },
+        {
+          "key": "submit_label",
+          "type": "text"
+        },
+        {
+          "key": "success_message",
+          "type": "text"
+        },
+        {
+          "key": "subject_options",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "industry_options",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "text",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "notify_email",
+          "type": "text",
+          "note": "Where inquiries are emailed"
+        }
+      ]
+    },
+    "office_cards": {
+      "label": "Office cards and map",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "intro",
+          "type": "textarea"
+        },
+        {
+          "key": "offices",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "photo",
+              "type": "image"
+            },
+            {
+              "key": "label",
+              "type": "text"
+            },
+            {
+              "key": "address",
+              "type": "textarea"
+            },
+            {
+              "key": "phone",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "type": "text"
+            },
+            {
+              "key": "hours",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "map_image",
+          "type": "image"
+        },
+        {
+          "key": "pins",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "label",
+              "type": "text"
+            },
+            {
+              "key": "x",
+              "type": "number"
+            },
+            {
+              "key": "y",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    },
+    "info_cards": {
+      "label": "Info cards",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "text"
+        },
+        {
+          "key": "headline",
+          "type": "text",
+          "note": "Wrap words in [[ ]] to show them in red"
+        },
+        {
+          "key": "cards",
+          "type": "repeater",
+          "max": 4,
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "lines",
+              "type": "repeater",
+              "item_schema": [
+                {
+                  "key": "text",
+                  "type": "text"
+                }
+              ]
+            },
+            {
+              "key": "social",
+              "type": "boolean"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "global_editors": {
+    "header": {
+      "route": "/admin/cms/header-footer (tab Header)",
+      "fields": [
+        {
+          "key": "logo",
+          "type": "image",
+          "note": "SVG or PNG, transparent. Fallback to built-in wordmark."
+        },
+        {
+          "key": "logo_dark",
+          "type": "image",
+          "note": "Optional white version for dark bands"
+        },
+        {
+          "key": "top_bar_enabled",
+          "type": "boolean"
+        },
+        {
+          "key": "top_bar_left",
+          "type": "text"
+        },
+        {
+          "key": "top_bar_items",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "icon",
+              "type": "icon"
+            },
+            {
+              "key": "text",
+              "type": "text"
+            },
+            {
+              "key": "href",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "menu",
+          "type": "menu_builder",
+          "note": "Nested up to 2 levels. Each item: label, link (page picker or URL), visible, open in new tab. Drag to reorder."
+        },
+        {
+          "key": "cta",
+          "type": "button"
+        },
+        {
+          "key": "sticky",
+          "type": "boolean",
+          "default": true
+        }
+      ]
+    },
+    "footer": {
+      "route": "/admin/cms/header-footer (tab Footer)",
+      "fields": [
+        {
+          "key": "logo",
+          "type": "image"
+        },
+        {
+          "key": "about_text",
+          "type": "textarea"
+        },
+        {
+          "key": "groups",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "title",
+              "type": "text"
+            },
+            {
+              "key": "links",
+              "type": "repeater",
+              "item_schema": [
+                {
+                  "key": "label",
+                  "type": "text"
+                },
+                {
+                  "key": "href",
+                  "type": "link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "show_offices",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "key": "social",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "network",
+              "type": "select",
+              "options": [
+                "facebook",
+                "linkedin",
+                "youtube",
+                "instagram",
+                "whatsapp",
+                "x"
+              ]
+            },
+            {
+              "key": "url",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "copyright",
+          "type": "text"
+        },
+        {
+          "key": "bottom_note",
+          "type": "text"
+        },
+        {
+          "key": "background",
+          "type": "color_token",
+          "default": "ink"
+        }
+      ]
+    },
+    "site_settings": {
+      "route": "/admin/cms/site-settings",
+      "fields": [
+        {
+          "key": "site_name",
+          "type": "text"
+        },
+        {
+          "key": "tagline",
+          "type": "text"
+        },
+        {
+          "key": "favicon",
+          "type": "image"
+        },
+        {
+          "key": "phone",
+          "type": "text"
+        },
+        {
+          "key": "whatsapp",
+          "type": "text"
+        },
+        {
+          "key": "email",
+          "type": "text"
+        },
+        {
+          "key": "offices",
+          "type": "repeater",
+          "item_schema": [
+            {
+              "key": "label",
+              "type": "text"
+            },
+            {
+              "key": "address",
+              "type": "textarea"
+            },
+            {
+              "key": "phone",
+              "type": "text"
+            },
+            {
+              "key": "email",
+              "type": "text"
+            },
+            {
+              "key": "map_embed_url",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "key": "default_seo_title_suffix",
+          "type": "text"
+        },
+        {
+          "key": "default_seo_description",
+          "type": "textarea"
+        },
+        {
+          "key": "default_og_image",
+          "type": "image"
+        },
+        {
+          "key": "analytics_id",
+          "type": "text"
+        },
+        {
+          "key": "inquiry_notify_emails",
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "collections": {
+    "cms_catalog_categories": {
+      "fields": [
+        "slug",
+        "title",
+        "intro",
+        "image",
+        "sort",
+        "visible",
+        "seo"
+      ],
+      "admin_route": "/admin/cms/products (tab Categories)"
+    },
+    "cms_catalog_items": {
+      "fields": [
+        "category_id",
+        "slug",
+        "title",
+        "summary",
+        "body(richtext)",
+        "extra_blocks(repeater title+text)",
+        "specs(repeater label+value)",
+        "applications(repeater)",
+        "brands(refs)",
+        "image",
+        "gallery(image_list)",
+        "sort",
+        "visible",
+        "featured",
+        "seo"
+      ],
+      "admin_route": "/admin/cms/products"
+    },
+    "cms_industries": {
+      "fields": [
+        "title",
+        "text",
+        "image",
+        "icon",
+        "sort",
+        "visible"
+      ],
+      "admin_route": "/admin/cms/industries"
+    },
+    "cms_brands": {
+      "fields": [
+        "name",
+        "logo",
+        "group",
+        "url",
+        "sort",
+        "visible"
+      ],
+      "admin_route": "/admin/cms/brands"
+    },
+    "cms_projects": {
+      "fields": [
+        "slug",
+        "title",
+        "category",
+        "location",
+        "capacity",
+        "year",
+        "client_name(optional,public)",
+        "summary",
+        "body(richtext)",
+        "cover_image",
+        "gallery(image_list)",
+        "featured",
+        "visible",
+        "is_sample",
+        "sort",
+        "seo"
+      ],
+      "admin_route": "/admin/cms/projects"
+    }
+  },
+  "admin_ui": {
+    "pages_list": {
+      "route": "/admin/cms/pages",
+      "columns": [
+        "Title",
+        "URL",
+        "Status",
+        "Last edited",
+        "Edited by",
+        "Actions"
+      ],
+      "status_pills": {
+        "published": "green",
+        "draft": "amber",
+        "changed": "blue (has unpublished changes)"
+      },
+      "actions": [
+        "Edit",
+        "Preview",
+        "Duplicate (not for core pages)",
+        "Unpublish (not for Home)"
+      ],
+      "add_page": "New page from template: blank, text page, landing page. Slug validated unique."
+    },
+    "page_editor": {
+      "route": "/admin/cms/pages/:id",
+      "layout": "3 panes. Left 280px section list; centre live preview with device toggle (Desktop 1280, Tablet 820, Mobile 390); right 340px inspector.",
+      "top_bar": [
+        "Back",
+        "Page title + status pill",
+        "Undo/Redo",
+        "Device toggle",
+        "Save draft",
+        "Preview in new tab",
+        "Publish (primary, red)"
+      ],
+      "section_list": "Each row: drag handle, section type icon, label, eye (hide) toggle, duplicate, delete. 'Add section' opens a gallery of section types with thumbnails.",
+      "inspector": "Tabs: Content, Style, SEO(page level). Content = fields from the schema. Style = background token, spacing (S/M/L), alignment, container width.",
+      "autosave": "Autosave draft 2s after last change with 'Saved' indicator.",
+      "inline_edit": "Click any text in the preview selects the matching field in the inspector."
+    },
+    "media_library": {
+      "route": "/admin/cms/media",
+      "features": [
+        "Drag and drop multi-upload with progress",
+        "Grid/list toggle",
+        "Search by name, alt, tag",
+        "Filter by type and folder",
+        "Select to see details panel: preview, dimensions, size, alt text, tags, uploaded by, used in",
+        "Replace file",
+        "Download original",
+        "Delete (blocked if used, with list)"
+      ],
+      "rules": {
+        "bucket": "cms-media (a name only; files go to IndexedDB through api.media.upload)",
+        "max_size_mb": 5,
+        "types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/svg+xml"
+        ],
+        "client_processing": "Resize to max 2400px width, convert jpg/png to WebP quality 82, keep original in 'originals/' path",
+        "alt_required": true,
+        "filename": "slugified + short id"
+      }
+    },
+    "inquiries": {
+      "route": "/admin/cms/inquiries",
+      "columns": [
+        "Date",
+        "Name",
+        "Company",
+        "Phone",
+        "Interest",
+        "Type (contact/quote)",
+        "Status",
+        "Lead link"
+      ],
+      "statuses": [
+        "New",
+        "In progress",
+        "Converted",
+        "Spam"
+      ],
+      "actions": [
+        "Open",
+        "Assign",
+        "Mark spam",
+        "Export CSV"
+      ]
+    }
+  },
+  "workflow": {
+    "states": [
+      "draft",
+      "published"
+    ],
+    "tables": {
+      "cms_pages": "id, slug, title, status, is_core, seo jsonb, published_version_id, published_snapshot jsonb (what the public reads), has_unpublished_changes, published_at, updated_by",
+      "cms_sections": "id, page_id, sort, type, label, content jsonb, style jsonb, visible (these rows ARE the draft; the published copy is the snapshot)",
+      "cms_page_versions": "id, page_id, version_no, snapshot jsonb (page + sections), published_by, published_at, note"
+    },
+    "publish": "api.cms.publishPage(page_id, note) (mock): snapshots the draft sections into cms_page_versions and cms_pages.published_snapshot. The public site reads api.cms.getPublishedPage only (never the draft sections). Hidden sections are kept in the snapshot with visible=false and skipped by the renderer.",
+    "revert": "api.cms.restoreVersion(page_id, version_id) replaces the draft with that snapshot (does not publish). Unpublish: cms_unpublish_page.",
+    "global_settings": "Header, footer and site settings live in cms_settings (keys header, footer, site): edit the draft column, then api.cms.publishSettings(key) copies it to published. The public site reads api.cms.getPublishedSettings. Menus are stored as nested JSON inside the header setting. Collections (catalog, industries, brands, projects) are live: the visible flag controls what the public sees.",
+    "permissions": "Editing: admin, content_editor. Publishing: admin, content_editor. Version restore: admin."
+  },
+  "seeding": {
+    "source": "docs/03-website.json (copied to src/content/default-site.json)",
+    "procedure": "Automatic on first load when MockDB is empty (and a Settings button 'Reset demo data'): 'Seed website content': creates cms_pages + sections from pages[], catalog categories/items from seed_categories, industries, brands, projects (is_sample = true), menu from navigation, site settings from site. Registers cms_media records for each generated image (files in public/demo/) with alt text. Idempotent (upsert by slug).",
+    "demo_images": "Generate from image_prompt per slot. If not possible, store media_id = null and the renderer shows <DemoImage>."
+  },
+  "acceptance": [
+    "Admin changes the hero headline and main image, clicks Publish, public home page updates.",
+    "Admin edits the footer address and social links, publishes, change appears on every page.",
+    "Admin reorders sections of About and the order changes publicly after publish.",
+    "Admin adds a new product item with image; it appears under its category and in the sitemap.",
+    "Uploading a 4 MB PNG converts to WebP under 1 MB; alt text is mandatory.",
+    "Draft changes are not visible to anonymous visitors.",
+    "Restoring an older version works and is logged."
+  ]
+}

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Inventory Dashboard</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search product, SKU, invoice…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">01 · Inventory Dashboard</div>
+<h1>Business at a glance</h1>
+<p>Sales, stock value, profit and alerts for both warehouses, updated with every sale and purchase.</p>
+</div>
+<div class="acts"><a class="btn" href="Purchase.html">+ New purchase</a><a class="btn pri" href="POS.html">Open POS</a></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Today's sales<span class="ico t-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg></span></div><div class="v" style="font-size:30px">BDT 1,86,400</div><div class="d">14 invoices · 9 on POS</div></div>
+<div class="card kpi"><div class="l">Gross profit, 30 days<span class="ico t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></div><div class="v" style="font-size:30px">BDT 7.9 L</div><div class="d">20.6% margin on sales of 38.4 L</div></div>
+<div class="card kpi"><div class="l">Stock value at purchase price<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span></div><div class="v" style="font-size:30px">BDT 48.6 L</div><div class="d">Worth 61.2 L at sale price</div></div>
+<div class="card kpi"><div class="l">Low stock items<span class="ico t-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.5"/></svg></span></div><div class="v">9</div><div class="d">3 will run out this week</div></div>
+</section>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Sales and purchases, last 7 days</h3><span class="b b-gray">BDT lakh</span></div>
+<div class="vb">
+<div class="c"><div class="pair"><i class="s" style="height:46%"></i><i style="height:25%"></i></div><span>Mon</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:67%"></i><i style="height:79%"></i></div><span>Tue</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:54%"></i><i style="height:8%"></i></div><span>Wed</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:88%"></i><i style="height:42%"></i></div><span>Thu</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:38%"></i><i style="height:12%"></i></div><span>Fri</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:100%"></i><i style="height:58%"></i></div><span>Sat</span></div>
+<div class="c"><div class="pair"><i class="s" style="height:78%"></i><i style="height:2%"></i></div><span>Today</span></div>
+</div>
+<div class="key" style="margin-top:14px"><span><i style="background:var(--red)"></i>Sales 11.3 L</span><span><i style="background:var(--navy)"></i>Purchases 5.4 L</span></div>
+</div>
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Stock value by warehouse</h3><span class="b b-gray">At purchase price</span></div>
+<div class="fn">
+<div class="r"><span>Dhaka</span><div class="tr"><i style="width:100%"></i></div><b class="num">32.1 L</b></div>
+<div class="r"><span>Chattogram</span><div class="tr"><i style="width:51%"></i></div><b class="num">16.5 L</b></div>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Money to collect and pay</h3></div>
+<ul class="rows">
+<li><div class="g"><b>Customers owe you</b><small>11 invoices open</small></div><b>BDT 14.2 L</b></li>
+<li><div class="g"><b>You owe suppliers</b><small>6 bills open</small></div><b>BDT 9.8 L</b></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Low stock: reorder soon</h3><a class="lnk" href="Stock.html">View all 9</a></div>
+<div class="scroll">
+<table class="tbl">
+<thead><tr><th>Product</th><th class="num">Dhaka</th><th class="num">Chattogram</th><th class="num">Total</th><th class="num">Reorder at</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><b>Antiscalant 20 kg</b><div class="muted">ANTISC-20</div></td><td class="num">3</td><td class="num">1</td><td class="num"><span class="b b-red">4</span></td><td class="num">10</td><td><a class="lnk" href="Purchase.html">Create PO</a></td></tr>
+<tr><td><b>Anion resin 25 L</b><div class="muted">RESIN-AN-25</div></td><td class="num">4</td><td class="num">3</td><td class="num"><span class="b b-red">7</span></td><td class="num">20</td><td><a class="lnk" href="Purchase.html">Create PO</a></td></tr>
+<tr><td><b>PAC 25 kg</b><div class="muted">PAC-25</div></td><td class="num">6</td><td class="num">3</td><td class="num"><span class="b b-warn">9</span></td><td class="num">15</td><td><a class="lnk" href="Purchase.html">Create PO</a></td></tr>
+<tr><td><b>FRP housing 4"</b><div class="muted">FRP-H-4040</div></td><td class="num">5</td><td class="num">3</td><td class="num"><span class="b b-warn">8</span></td><td class="num">10</td><td><a class="lnk" href="Purchase.html">Create PO</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card narrow">
+<div class="ch"><h3>Recent invoices</h3><a class="lnk" href="Sales.html">All sales</a></div>
+<ul class="rows">
+<li><div class="g"><b>INV-2026-0412</b><small>Greenfield Pharma · BDT 62,100</small></div><span class="b b-ok">Paid</span></li>
+<li><div class="g"><b>INV-2026-0411</b><small>Walk-in · BDT 3,450</small></div><span class="b b-ok">Paid</span></li>
+<li><div class="g"><b>INV-2026-0410</b><small>Apex Textile · BDT 1,24,000</small></div><span class="b b-warn">Partial</span></li>
+<li><div class="g"><b>INV-2026-0409</b><small>Hillview Hotel · BDT 38,600</small></div><span class="b b-red">Due</span></li>
+</ul>
+</div>
+</section>
+
+<section class="g2">
+<div class="card">
+<div class="ch"><h3>Top selling, 30 days</h3><span class="b b-gray">BDT lakh</span></div>
+<div class="fn">
+<div class="r"><span>RO membrane 8"</span><div class="tr"><i class="rd" style="width:100%"></i></div><b class="num">5.2</b></div>
+<div class="r"><span>Cation resin</span><div class="tr"><i class="rd" style="width:79%"></i></div><b class="num">4.1</b></div>
+<div class="r"><span>Cartridges</span><div class="tr"><i class="rd" style="width:54%"></i></div><b class="num">2.8</b></div>
+<div class="r"><span>Antiscalant</span><div class="tr"><i class="rd" style="width:44%"></i></div><b class="num">2.3</b></div>
+<div class="r"><span>UV lamps</span><div class="tr"><i class="rd" style="width:37%"></i></div><b class="num">1.9</b></div>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Stock value by category</h3><span class="b b-gray">BDT lakh, purchase price</span></div>
+<div class="fn">
+<div class="r"><span>Membranes</span><div class="tr"><i style="width:100%"></i></div><b class="num">18.4</b></div>
+<div class="r"><span>Media, resin</span><div class="tr"><i style="width:52%"></i></div><b class="num">9.6</b></div>
+<div class="r"><span>Pumps, parts</span><div class="tr"><i style="width:45%"></i></div><b class="num">8.2</b></div>
+<div class="r"><span>Chemicals</span><div class="tr"><i style="width:39%"></i></div><b class="num">7.1</b></div>
+<div class="r"><span>Cartridges</span><div class="tr"><i style="width:29%"></i></div><b class="num">5.3</b></div>
+</div>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>See cash, stock and profit without asking anyone</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Daily control</b><span>Today's sales and collections on the first screen.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Money tied in stock</b><span>Stock value at cost and at sale price, by warehouse.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Reorder before stock-out</b><span>One click from a low-stock alert to a purchase order.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Cash flow clarity</b><span>What customers owe and what you owe suppliers.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

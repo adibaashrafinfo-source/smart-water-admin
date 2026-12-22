@@ -1,0 +1,2 @@
+import DOMPurify from 'dompurify';
+export function SafeRichText({value,className='site-body'}:{value?:string|undefined;className?:string}) {const html=value ?? '';if(!/<[a-z][\s\S]*>/i.test(html))return <p className={className}>{html}</p>;const safe=typeof DOMPurify.sanitize==='function'?DOMPurify.sanitize(html,{USE_PROFILES:{html:true},FORBID_TAGS:['style','iframe'],FORBID_ATTR:['style']}):html.replace(/<[^>]*>/g,'');return <div className={className} dangerouslySetInnerHTML={{__html:safe}}/>;}

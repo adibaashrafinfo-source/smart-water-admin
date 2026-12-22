@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH CRM Leads Pipeline</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>CRM · Water Treatment</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sales</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="Leads.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg>Leads &amp; Inquiries</a>
+<a href="Customer.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg>Customers</a>
+<a href="Quotation.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Quotations</a>
+<div class="nav-l">Delivery</div>
+<a href="Survey.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Site Surveys</a>
+<a href="Projects.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/></svg>Projects</a>
+<a href="Service.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Service &amp; AMC</a>
+<div class="nav-l">Manage</div>
+<a href="Tasks.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Tasks &amp; Follow-ups</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Users &amp; Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram offices<br>Branch-wise access enabled</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search leads, companies, quotations…" aria-label="Search"></label>
+<button class="sel" type="button">All branches <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">03 · Leads &amp; Inquiries</div>
+<h1>Sales pipeline</h1>
+<p>Drag a lead to the next stage. Every card shows the product interest, expected value, owner and next follow-up.</p>
+</div>
+<div class="acts"><button class="btn" type="button">Import from Excel</button><button class="btn pri" type="button">+ New lead</button></div>
+</div>
+
+<div class="row" style="justify-content:space-between">
+<div class="tabs"><span class="tab on">Pipeline view</span><span class="tab">List view</span></div>
+<div class="row"><button class="sel" type="button">Source: All</button><button class="sel" type="button">Product: All</button><button class="sel" type="button">Owner: All</button></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Open leads</div><div class="v">20</div></div>
+<div class="card kpi"><div class="l">Pipeline value</div><div class="v">BDT 6.8 Cr</div></div>
+<div class="card kpi"><div class="l">Won (30 days)</div><div class="v" style="color:var(--ok)">6</div></div>
+<div class="card kpi"><div class="l">Lost (30 days)</div><div class="v" style="color:var(--red-d)">3</div><div class="d">Top reason: price</div></div>
+</section>
+
+<section class="kan">
+<div class="col">
+<div class="colh"><div><b>New</b><small>BDT 1.1 Cr</small></div><span class="b b-gray">5</span></div>
+<div class="deal"><b>Lakeview School</b><span class="b b-teal" style="align-self:flex-start">Iron Removal Plant</span><div class="ft"><span>Facebook ads</span><span class="av sm">RH</span></div><div class="ft"><span>BDT 18 L</span><span class="b b-red">Call today</span></div></div>
+<div class="deal"><b>Riverside Apartments</b><span class="b b-teal" style="align-self:flex-start">Water softener</span><div class="ft"><span>Website</span><span class="av sm r">NJ</span></div><div class="ft"><span>BDT 9 L</span><span>Tomorrow</span></div></div>
+<div class="deal"><b>Delta Foods</b><span class="b b-teal" style="align-self:flex-start">RO plant</span><div class="ft"><span>WhatsApp</span><span class="av sm">TA</span></div><div class="ft"><span>BDT 24 L</span><span>Tue 3 Nov</span></div></div>
+</div>
+<div class="col">
+<div class="colh"><div><b>Contacted</b><small>BDT 1.6 Cr</small></div><span class="b b-gray">4</span></div>
+<div class="deal"><b>Apex Textile Ltd.</b><span class="b b-teal" style="align-self:flex-start">ETP 300 m³/day</span><div class="ft"><span>Website</span><span class="av sm">RH</span></div><div class="ft"><span>BDT 62 L</span><span class="b b-red">Overdue</span></div></div>
+<div class="deal"><b>City Care Hospital</b><span class="b b-teal" style="align-self:flex-start">STP + RO</span><div class="ft"><span>Referral</span><span class="av sm r">NJ</span></div><div class="ft"><span>BDT 48 L</span><span>Mon 2 Nov</span></div></div>
+</div>
+<div class="col">
+<div class="colh"><div><b>Site survey</b><small>BDT 1.2 Cr</small></div><span class="b b-gray">3</span></div>
+<div class="deal"><b>Blue Lagoon Resort</b><span class="b b-teal" style="align-self:flex-start">Swimming pool plant</span><div class="ft"><span>WhatsApp</span><span class="av sm r">NJ</span></div><div class="ft"><span>BDT 35 L</span><span class="b b-warn">Visit Wed</span></div></div>
+<div class="deal"><b>Greenfield Pharma Ltd.</b><span class="b b-teal" style="align-self:flex-start">Pharma water system</span><div class="ft"><span>Exhibition</span><span class="av sm">TA</span></div><div class="ft"><span>BDT 85 L</span><span>Report pending</span></div></div>
+</div>
+<div class="col">
+<div class="colh"><div><b>Quotation sent</b><small>BDT 1.9 Cr</small></div><span class="b b-gray">4</span></div>
+<div class="deal"><b>Sunrise Beverage Co.</b><span class="b b-teal" style="align-self:flex-start">RO + bottling line</span><div class="ft"><span>Referral</span><span class="av sm">TA</span></div><div class="ft"><span>BDT 1.2 Cr</span><span class="b b-warn">Follow up</span></div></div>
+<div class="deal"><b>Hillview Hotel</b><span class="b b-teal" style="align-self:flex-start">Water treatment</span><div class="ft"><span>Website</span><span class="av sm r">NJ</span></div><div class="ft"><span>BDT 28 L</span><span>Thu 5 Nov</span></div></div>
+</div>
+<div class="col">
+<div class="colh"><div><b>Negotiation</b><small>BDT 1.0 Cr</small></div><span class="b b-gray">3</span></div>
+<div class="deal"><b>Meghna Steel Works</b><span class="b b-teal" style="align-self:flex-start">DM plant, boiler</span><div class="ft"><span>Exhibition</span><span class="av sm r">NJ</span></div><div class="ft"><span>BDT 74 L</span><span class="b b-ok">Close this week</span></div></div>
+<div class="deal"><b>Palm Garden Resort</b><span class="b b-teal" style="align-self:flex-start">STP</span><div class="ft"><span>Referral</span><span class="av sm">RH</span></div><div class="ft"><span>BDT 31 L</span><span>Mon 2 Nov</span></div></div>
+</div>
+</section>
+
+<section class="card">
+<div class="ch"><h3>Quick add lead</h3><span class="muted">Same form is used for website and WhatsApp inquiries</span></div>
+<div class="frm">
+<div class="fld"><label for="c1">Company</label><input class="in" id="c1" value="Hillview Hotel"></div>
+<div class="fld"><label for="c2">Contact person</label><input class="in" id="c2" value="Mr. Karim"></div>
+<div class="fld"><label for="c3">Phone / WhatsApp</label><input class="in" id="c3" placeholder="01XXX-XXXXXX"></div>
+<div class="fld"><label for="c4">Source</label><select class="in" id="c4"><option>Website</option><option>WhatsApp</option><option>Phone</option><option>Referral</option><option>Facebook ads</option><option>Exhibition</option></select></div>
+<div class="fld"><label for="c5">Product interest</label><select class="in" id="c5"><option>Industrial RO plant</option><option>ETP / STP</option><option>Iron removal plant</option><option>DM plant</option><option>Swimming pool</option><option>Membranes and spares</option></select></div>
+<div class="fld"><label for="c6">Branch</label><select class="in" id="c6"><option>Dhaka</option><option>Chattogram</option></select></div>
+<div class="fld"><label for="c7">Expected capacity</label><input class="in" id="c7" placeholder="e.g. 20 m³/hr"></div>
+<div class="fld"><label for="c8">Assign to</label><select class="in" id="c8"><option>Auto (by branch and product)</option><option>Rakib H.</option><option>Nusrat J.</option><option>Tanvir A.</option></select></div>
+</div>
+<div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" type="button">Cancel</button><button class="btn pri" type="button">Save lead</button></div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Never lose an inquiry again</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>One list for all channels</b><span>Website, WhatsApp, phone, referral and exhibitions together.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Clear owner and next step</b><span>Each lead shows who handles it and when.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Spot stuck deals</b><span>See which stage is slowing down sales.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Learn from lost deals</b><span>Lost reasons are recorded and reported.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

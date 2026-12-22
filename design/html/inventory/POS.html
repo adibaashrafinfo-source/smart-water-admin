@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH POS Dashboard</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search product, SKU, invoice…" aria-label="Search"></label>
+<button class="sel" type="button">Dhaka warehouse <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">02 · POS Dashboard</div>
+<h1>Point of Sale</h1>
+<p>Search or scan a product, add it to the bill, take payment and download the invoice. Stock drops the moment the sale is completed.</p>
+</div>
+<div class="acts"><button class="btn" type="button">Held bills (2)</button><a class="btn" href="Sales.html">Today's bills</a></div>
+</div>
+
+<div class="pos">
+<div class="pos-l">
+<div class="pos-bar">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M12 6v12M16 6v12M20 6v12"/></svg><input type="search" placeholder="Scan barcode or search name, SKU, brand…" aria-label="Scan or search product"></label>
+<button class="sel" type="button">Retail price list <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+</div>
+<div class="tabs"><span class="tab on">All</span><span class="tab">Membranes</span><span class="tab">Cartridges</span><span class="tab">Media, resin</span><span class="tab">Chemicals</span><span class="tab">Pumps, parts</span><span class="tab">Pool</span></div>
+
+<div class="ptiles">
+<button class="ptile" type="button"><div class="img c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><path d="M7 8v8M17 8v8"/></svg><span class="q">24</span></div><b>RO membrane 8" (Toray)</b><small>RO-MEM-8040</small><div class="pr"><strong>48,000</strong><em>per pc</em></div></button>
+<button class="ptile" type="button"><div class="img c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="8" rx="4"/><path d="M7 8v8M17 8v8"/></svg><span class="q">40</span></div><b>RO membrane 4"</b><small>RO-MEM-4040</small><div class="pr"><strong>14,500</strong><em>per pc</em></div></button>
+<button class="ptile sel" type="button"><div class="img c2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/></svg><span class="q">320</span></div><b>5 micron cartridge 20"</b><small>CART-5M-20 · in bill ×20</small><div class="pr"><strong>260</strong><em>per pc</em></div></button>
+<button class="ptile sel" type="button"><div class="img c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7V4h6v3"/></svg><span class="q">58</span></div><b>Cation resin 25 L</b><small>RESIN-CAT-25 · in bill ×4</small><div class="pr"><strong>8,200</strong><em>per bag</em></div></button>
+<button class="ptile sel" type="button"><div class="img c5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6a3 3 0 0 0 6 0V3M12 12v9M8 21h8"/></svg><span class="q">17</span></div><b>UV lamp 40W</b><small>UV-LAMP-40W · in bill ×2</small><div class="pr"><strong>3,900</strong><em>per pc</em></div></button>
+<button class="ptile" type="button"><div class="img c3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="12" r="5"/><path d="M15 12h6M10 7V3M7 21h6"/></svg><span class="q">6</span></div><b>Dosing pump 0–10 L/h</b><small>DOS-PUMP</small><div class="pr"><strong>21,000</strong><em>per pc</em></div></button>
+<button class="ptile" type="button"><div class="img c5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM6 9h12M6 15h12"/></svg><span class="q">9</span></div><b>PAC 25 kg</b><small>PAC-25 · low stock</small><div class="pr"><strong>3,200</strong><em>per bag</em></div></button>
+<button class="ptile sel" type="button"><div class="img c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6zM6 9h12M6 15h12"/></svg><span class="q">4</span></div><b>Antiscalant 20 kg</b><small>ANTISC-20 · in bill ×1</small><div class="pr"><strong>10,200</strong><em>per can</em></div></button>
+<button class="ptile" type="button"><div class="img c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7V4h6v3"/></svg><span class="q">120</span></div><b>Silica sand 25 kg</b><small>SAND-25</small><div class="pr"><strong>950</strong><em>per bag</em></div></button>
+<button class="ptile" type="button"><div class="img c2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m12 12 4-4"/></svg><span class="q">85</span></div><b>Pressure gauge 0–16 bar</b><small>PRESS-GAUGE</small><div class="pr"><strong>750</strong><em>per pc</em></div></button>
+<button class="ptile" type="button"><div class="img c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="6" rx="3"/><path d="M6 9v6M18 9v6"/></svg><span class="q">8</span></div><b>FRP housing 4"</b><small>FRP-H-4040</small><div class="pr"><strong>18,500</strong><em>per pc</em></div></button>
+<button class="ptile" type="button"><div class="img c4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5z"/><path d="M9 7V4h6v3"/></svg><span class="q">7</span></div><b>Anion resin 25 L</b><small>RESIN-AN-25 · low stock</small><div class="pr"><strong>9,600</strong><em>per bag</em></div></button>
+</div>
+</div>
+
+<aside class="pos-r" aria-label="Current bill">
+<div class="cart-h">
+<h3>Current bill <span class="b b-teal">INV-2026-0412</span></h3>
+<div class="row">
+<button class="sel" type="button" style="flex:1 1 200px">Greenfield Pharma Ltd. <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="btn sm" type="button">+ New</button>
+</div>
+</div>
+<div class="cl"><div><b>5 micron cartridge 20"</b><small>BDT 260 each</small></div><div class="qty"><button type="button" aria-label="Less">−</button><span>20</span><button type="button" aria-label="More">+</button></div><div class="amt">5,200</div></div>
+<div class="cl"><div><b>Cation resin 25 L</b><small>BDT 8,200 each</small></div><div class="qty"><button type="button" aria-label="Less">−</button><span>4</span><button type="button" aria-label="More">+</button></div><div class="amt">32,800</div></div>
+<div class="cl"><div><b>UV lamp 40W</b><small>BDT 3,900 each</small></div><div class="qty"><button type="button" aria-label="Less">−</button><span>2</span><button type="button" aria-label="More">+</button></div><div class="amt">7,800</div></div>
+<div class="cl"><div><b>Antiscalant 20 kg</b><small>BDT 10,200 each</small></div><div class="qty"><button type="button" aria-label="Less">−</button><span>1</span><button type="button" aria-label="More">+</button></div><div class="amt">10,200</div></div>
+<div class="tot">
+<div><span>Subtotal</span><b class="num">56,000</b></div>
+<div><span>Discount</span><b class="num">− 2,000</b></div>
+<div><span>VAT 15%</span><b class="num">8,100</b></div>
+<div class="pf"><span>Profit on this bill (admin only)</span><b class="num">12,200 · 22.6%</b></div>
+<div class="grand"><span>Total</span><span>BDT 62,100</span></div>
+</div>
+<div class="pays">
+<button class="pay on" type="button">Cash</button>
+<button class="pay" type="button">bKash</button>
+<button class="pay" type="button">Nagad</button>
+<button class="pay" type="button">Card</button>
+<button class="pay" type="button">Bank</button>
+</div>
+<div class="pay-rows">
+<div><span>Cash received</span><b class="num">42,100</b></div>
+<div><span>bKash received</span><b class="num">20,000</b></div>
+<div><span class="muted">Balance due</span><b class="num">0</b></div>
+</div>
+<div class="pos-act">
+<a class="btn pri xl" href="Invoice.html">Complete sale · BDT 62,100</a>
+<div class="row"><a class="btn sm" href="Invoice.html" style="flex:1">Download PDF</a><button class="btn sm" type="button" style="flex:1">Print</button><button class="btn sm" type="button" style="flex:1">Hold bill</button></div>
+</div>
+</aside>
+</div>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Sell in under a minute, with the right price every time</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Fast counter billing</b><span>Scan or tap products. No handwritten bills or calculator.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Live stock check</b><span>Quantity on every tile, low stock flagged before you sell.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Split payments</b><span>Cash, bKash, Nagad, card and bank on one bill.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Profit visible to admin</b><span>Margin shows on each bill; cashiers do not see cost.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

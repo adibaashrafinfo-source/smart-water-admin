@@ -1,0 +1,572 @@
+{
+  "$visual": "LOOK OF THE WEBSITE: layout, colors, fonts and section order come from docs/09-website-visual-spec.md and design/website/*.png (they win over any layout or color wording in this file). This file still supplies copy, image slots, SEO and the pages not shown in the references (projects, request-quote, product detail).",
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$note": "Public website spec for Smart Water & Technologies. Content comes from the company's corporate profile. Copy this file to src/content/default-site.json and seed the mock CMS data from it on first run. Every text and every image below must be editable from the admin CMS (see 04-cms.json). Items marked sample:true are demo content the client replaces later.",
+  "site": {
+    "name": "Smart Water & Technologies",
+    "tagline": "Your Readiness, Our Mission",
+    "descriptor": "Water Treatment Solutions",
+    "domain": "www.smartwater.example",
+    "language": "en",
+    "phone": "+880 1865562283",
+    "email": "info@smartwater.example",
+    "offices": [
+      {
+        "id": "dhaka",
+        "label": "Dhaka Office",
+        "address": "Pritom Zaman Tower, Level-10 (10th floor), 37/2 Box Culvert Road, Purana Paltan, Dhaka-1000"
+      },
+      {
+        "id": "chattogram",
+        "label": "Chattogram Office",
+        "address": "1742, Agrabad Shopping Complex (2nd Floor), S.K. Mujib Road, Agrabad, Chattogram"
+      }
+    ],
+    "special_note": "We are also authorized for defence & aviation support",
+    "social": { "facebook": "", "linkedin": "", "youtube": "", "whatsapp": "8801865562283" },
+    "seo_defaults": {
+      "title_suffix": " | Smart Water & Technologies - Water Treatment Solutions Bangladesh",
+      "description": "Smart Water & Technologies designs and supplies RO, ETP, STP, IRP, DM and ZLD water treatment plants, membranes, filter media, chemicals and spare parts in Bangladesh. Offices in Dhaka and Chattogram."
+    }
+  },
+
+  "navigation": {
+    "top_bar": { "show": true, "left": "Water Treatment Solutions", "right": ["+880 1865562283", "info@smartwater.example"] },
+    "header": [
+      { "label": "Home", "href": "/" },
+      { "label": "About", "href": "/about" },
+      { "label": "Products & Services", "href": "/products", "children": [
+        { "label": "Systems & Plants", "href": "/products/systems-and-plants" },
+        { "label": "Filtration Media & Chemicals", "href": "/products/filtration-media-and-chemicals" },
+        { "label": "Membranes", "href": "/products/membranes" },
+        { "label": "Components & Spare Parts", "href": "/products/components-and-spare-parts" }
+      ] },
+      { "label": "Industries", "href": "/industries" },
+      { "label": "Brands", "href": "/brands" },
+      { "label": "Projects", "href": "/projects" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "header_cta": { "label": "Request a Quote", "href": "/request-quote" },
+    "footer_groups": [
+      { "title": "Company", "links": [
+        { "label": "About us", "href": "/about" },
+        { "label": "Projects", "href": "/projects" },
+        { "label": "Brands we supply", "href": "/brands" },
+        { "label": "Contact", "href": "/contact" }
+      ] },
+      { "title": "Solutions", "links": [
+        { "label": "RO & IRP plants", "href": "/products/systems-and-plants/commercial-and-industrial-water-treatment-plant" },
+        { "label": "ETP & STP", "href": "/products/systems-and-plants/wastewater-treatment-etp-stp" },
+        { "label": "Membranes", "href": "/products/membranes" },
+        { "label": "Spare parts", "href": "/products/components-and-spare-parts" }
+      ] }
+    ],
+    "footer_bottom": { "copyright": "© 2026 Smart Water & Technologies. All rights reserved.", "extra": "We are also authorized for defence & aviation support" }
+  },
+
+  "image_policy": {
+    "rule": "Every image slot has an image_prompt. On first build, generate each image with Lovable's image generation (photorealistic, bright, clean industrial look, no text, no logos, no people's faces in close-up) and save the image file into public/demo/ and register it in the cms_media seed with alt text. If generation is not possible, render the <DemoImage> component: a brand gradient (teal to navy) block with a line icon and the slot name, same aspect ratio. Admin can replace any image from the CMS at any time.",
+    "demo_image_component": "DemoImage({ aspect, label, icon }) renders linear-gradient(135deg,#E2F1F8,#E6EFFA) with a centered 48px stroke icon (lucide) in #0A6E9B and a small caption. Never leave an empty gray box.",
+    "default_alt_rule": "alt is required in the CMS image field. Default to the slot's alt below."
+  },
+
+  "pages": [
+    {
+      "slug": "/",
+      "id": "home",
+      "title": "Water Treatment Solutions in Bangladesh",
+      "seo": { "description": "Design, supply and support of RO, ETP, STP, IRP, DM and ZLD plants, membranes, media, chemicals and spare parts from 100+ brands." },
+      "sections": [
+        {
+          "id": "home-hero",
+          "type": "hero",
+          "layout": "Red gradient block, triangle motif, text left (55%), diamond photo collage right (45%). On mobile the collage goes below the text.",
+          "content": {
+            "eyebrow": "Water Treatment Solutions",
+            "headline": "Clean water for every industry. Engineered for your readiness.",
+            "subheadline": "We design and supply RO, ETP, STP, IRP, DM and ZLD plants, plus membranes, filter media, chemicals and spare parts from more than 100 brands.",
+            "primary_cta": { "label": "Request a Quote", "href": "/request-quote" },
+            "secondary_cta": { "label": "Explore Solutions", "href": "/products" },
+            "trust_chips": ["5+ years experience", "100+ brands", "Dhaka & Chattogram"]
+          },
+          "images": [
+            { "slot": "hero_main", "aspect": "4:3", "alt": "Industrial RO water treatment plant with blue FRP vessels", "image_prompt": "Clean modern industrial reverse osmosis water treatment plant interior, blue FRP pressure vessels, stainless steel skid and piping, bright overhead lighting, photorealistic, wide angle" },
+            { "slot": "hero_diamond_1", "aspect": "1:1", "alt": "RO membrane elements and cartridge filters", "image_prompt": "Close-up product photo of white and gold RO membrane elements and cartridge filters on a white background, studio lighting" },
+            { "slot": "hero_diamond_2", "aspect": "1:1", "alt": "Effluent treatment plant aerial view", "image_prompt": "Aerial view of a modern effluent treatment plant with round clarifier tanks and blue storage tanks, green grass around, sunny day" },
+            { "slot": "hero_diamond_3", "aspect": "1:1", "alt": "Row of white membrane housings in a plant room", "image_prompt": "Row of long white membrane pressure vessels with stainless piping inside a clean plant room, perspective view" }
+          ]
+        },
+        {
+          "id": "home-stats",
+          "type": "stats",
+          "layout": "White card strip overlapping the hero bottom edge, 4 columns, dividers between.",
+          "content": {
+            "items": [
+              { "value": "5+", "label": "Years in water treatment" },
+              { "value": "100+", "label": "Brands represented" },
+              { "value": "2", "label": "Offices: Dhaka and Chattogram" },
+              { "value": "Global", "label": "Logistics support" }
+            ]
+          }
+        },
+        {
+          "id": "home-about",
+          "type": "about_split",
+          "layout": "Two columns. Left image with red corner accent, right text and 3 check bullets.",
+          "content": {
+            "eyebrow": "About Smart Water & Technologies",
+            "headline": "Experienced engineers. Complete water solutions.",
+            "body": "Smart Water & Technologies is a vibrant company with a lot of experience in the water treatment industry. With an experienced team of sales, environment, chemical, mechanical and electrical engineers, we provide a wide variety of solutions for industries that need a specific water quality.",
+            "bullets": [
+              "Cost-efficient solutions for every application",
+              "Systems that meet your water quality requirements",
+              "Technical sales team for sizing and troubleshooting"
+            ],
+            "cta": { "label": "More about us", "href": "/about" }
+          },
+          "images": [
+            { "slot": "about_main", "aspect": "5:4", "alt": "Engineers inspecting a water treatment skid", "image_prompt": "Two engineers in safety helmets and blue overalls inspecting a stainless steel water treatment skid in a clean plant, candid, bright, photorealistic" }
+          ]
+        },
+        {
+          "id": "home-systems",
+          "type": "card_grid",
+          "layout": "3 columns desktop, 2 tablet, 1 mobile. Image top, title, 2-line blurb, 'Learn more' link. Last row centered if incomplete.",
+          "content": {
+            "eyebrow": "Systems & Plants",
+            "headline": "Water treatment systems for every need",
+            "intro": "From commercial RO plants to zero liquid discharge, we plan, supply and support the full system.",
+            "cards": [
+              { "title": "Commercial & Industrial Water Treatment Plant (IRP & RO)", "blurb": "Designed for schools, hotels, apartments, health care facilities and manufacturers needing high quality water.", "href": "/products/systems-and-plants/commercial-and-industrial-water-treatment-plant", "image_slot": "sys_ro", "image_prompt": "Commercial RO plant with blue vessels and control panel, clean room, photorealistic" },
+              { "title": "Sea Water Desalination System", "blurb": "Seawater to drinking and process water. Salt rejection 98% minimum. Containerized option available.", "href": "/products/systems-and-plants/sea-water-desalination-system", "image_slot": "sys_sea", "image_prompt": "Seawater desalination unit on a coast, stainless steel high-pressure pumps and white vessels, ocean in background" },
+              { "title": "Containerized & Movable Water Treatment System", "blurb": "Mobile plants up to 520 GPM for construction sites, camps and industrial use. Move it or keep it permanent.", "href": "/products/systems-and-plants/containerized-and-movable-water-treatment-system", "image_slot": "sys_container", "image_prompt": "Blue shipping container converted into a water treatment plant with open doors showing pipes and tanks, outdoor site" },
+              { "title": "Wastewater Treatment (ETP, STP) & Recycling", "blurb": "Effluent and sewage treatment through physical, biological and chemical stages, meeting required standards.", "href": "/products/systems-and-plants/wastewater-treatment-etp-stp", "image_slot": "sys_etp", "image_prompt": "Aerial view of an effluent treatment plant with circular clarifier tanks and aeration basins, sunny day" },
+              { "title": "Pharmaceutical Water Filtration Systems", "blurb": "Purified water systems for pharmaceutical production with stable, repeatable quality.", "href": "/products/systems-and-plants/pharmaceutical-water-filtration-systems", "image_slot": "sys_pharma", "image_prompt": "Stainless steel pharmaceutical purified water system with sanitary piping in a clean room, bright" },
+              { "title": "Food & Beverage Water Treatment", "blurb": "Complete solutions for fruit juice and bottled water factories, from raw water to filling line.", "href": "/products/systems-and-plants/food-and-beverage-water-treatment-systems", "image_slot": "sys_food", "image_prompt": "Bottled water filling line in a modern factory with stainless steel tanks, bright and clean" },
+              { "title": "Ultra-pure Water Systems (Softener, DM, EDI, MBR & MBBR)", "blurb": "High purity water for electronics, labs and high-tech production.", "href": "/products/systems-and-plants/ultra-pure-water-filtration-systems", "image_slot": "sys_upw", "image_prompt": "Ultra pure water system with DM columns and EDI module, clean laboratory style room" },
+              { "title": "Rainwater Harvesting Systems", "blurb": "Collect, filter and reuse rainwater for buildings and industry.", "href": "/products/systems-and-plants/rainwater-harvesting-systems", "image_slot": "sys_rain", "image_prompt": "Rainwater harvesting system with underground tank, filter unit and roof downpipes at a modern building" },
+              { "title": "Zero Liquid Discharge Plant (ZLD)", "blurb": "Recover and reuse wastewater, reducing liquid waste to zero.", "href": "/products/systems-and-plants/zero-liquid-discharge-plant", "image_slot": "sys_zld", "image_prompt": "Industrial zero liquid discharge plant with evaporator, crystallizer and RO skids, industrial site" }
+            ]
+          }
+        },
+        {
+          "id": "home-why",
+          "type": "pillars",
+          "layout": "Four icon cards on #F1F6FB background, each with a 44px red icon tile.",
+          "content": {
+            "eyebrow": "Why partner with us",
+            "headline": "One partner for knowledge, supply and support",
+            "items": [
+              { "icon": "graduation-cap", "title": "Knowledge and expertise", "points": ["More than 5 years of experience in water treatment", "Wide portfolio of water treatment solutions", "Systems for all types of applications and industries"] },
+              { "icon": "store", "title": "One stop shop", "points": ["All components, consumables and spare parts", "We represent more than 100 brands", "Competitive options for pricing, availability and shipment", "Global logistic support"] },
+              { "icon": "headset", "title": "Technical support", "points": ["Help with selection and sizing of products", "Advice and assistance with troubleshooting"] },
+              { "icon": "book-open", "title": "Comprehensive website", "points": ["Extensive technical information on water and water purification"] }
+            ]
+          }
+        },
+        {
+          "id": "home-products",
+          "type": "product_tiles",
+          "layout": "Three large tiles with image, title, bullet list and brand names, plus 'View all' link.",
+          "content": {
+            "eyebrow": "Products",
+            "headline": "Media, membranes and spare parts from leading brands",
+            "tiles": [
+              { "title": "Filtration Media & Chemicals", "href": "/products/filtration-media-and-chemicals", "bullets": ["Activated carbon and anthracite", "Manganese sand", "Ion exchange resin: cation, anion, mixed bed", "RO antiscalant and cleaner"], "brands": "Purocarb, Micbac, Water Carb, Puromangan, Tharmex, Lewatit, Cubelite, Aqualin", "image_slot": "tile_media", "image_prompt": "Flat lay of filter media samples in glass bowls: activated carbon, anthracite, manganese sand, ion exchange resin beads, white background" },
+              { "title": "Membranes", "href": "/products/membranes", "bullets": ["Brackish, low energy and seawater RO", "Nanofiltration and UF", "Low fouling and heat sanitization", "1.8 inch to 8 inch elements"], "brands": "Puran, Toray, Hydranautics, DuPont, Toshio", "image_slot": "tile_membrane", "image_prompt": "Several 8 inch RO membrane elements in a row on a clean table, studio lighting, blue background" },
+              { "title": "Components & Spare Parts", "href": "/products/components-and-spare-parts", "bullets": ["Membrane and filter housings", "Cartridge filters", "Pumps, valves and fittings", "FRP tanks and instruments"], "brands": "Filtran, Cubelite and more", "image_slot": "tile_spares", "image_prompt": "Collection of water treatment spare parts: FRP vessel, multiport valve, cartridge filter housing, pressure gauge, pump, white background" }
+            ]
+          }
+        },
+        {
+          "id": "home-industries",
+          "type": "icon_grid",
+          "layout": "6 compact cards with line icons, 3 columns.",
+          "content": {
+            "eyebrow": "Industries we serve",
+            "headline": "Water solutions across sectors",
+            "items": [
+              { "icon": "pill", "title": "Pharmaceutical" },
+              { "icon": "utensils", "title": "Food & Beverage" },
+              { "icon": "shirt", "title": "Textile & Paper" },
+              { "icon": "hotel", "title": "Hotels & Apartments" },
+              { "icon": "hospital", "title": "Health Care" },
+              { "icon": "factory", "title": "Steel, Power & Oil and Gas" }
+            ],
+            "cta": { "label": "See all industries", "href": "/industries" }
+          }
+        },
+        {
+          "id": "home-process",
+          "type": "process",
+          "layout": "Horizontal 5-step timeline with numbered red circles, connected by a line. Vertical on mobile.",
+          "content": {
+            "eyebrow": "How we work",
+            "headline": "From first inquiry to ongoing support",
+            "steps": [
+              { "title": "Consult & survey", "text": "We understand your water source, quality and requirement on site." },
+              { "title": "Design & sizing", "text": "Our engineers select and size the right system." },
+              { "title": "Supply", "text": "Equipment and parts from our wide brand network, with global logistics." },
+              { "title": "Install & commission", "text": "Installation, testing and handover." },
+              { "title": "Support & spares", "text": "Troubleshooting, consumables and replacement reminders." }
+            ]
+          }
+        },
+        {
+          "id": "home-brands",
+          "type": "brand_marquee",
+          "content": {
+            "eyebrow": "Brands we supply",
+            "headline": "Trusted names in water treatment",
+            "brands": ["Puran", "Filtran", "Aqualin", "Cubelite", "Toray", "Hydranautics", "DuPont", "Toshio", "Purocarb", "Micbac", "Water Carb", "Puromangan", "Tharmex", "Lewatit"],
+            "note": "Show uploaded logo if the brand has one in CMS > Brands, else the name in Oswald 600 as a wordmark card.",
+            "cta": { "label": "View all brands", "href": "/brands" }
+          }
+        },
+        {
+          "id": "home-projects",
+          "type": "project_cards",
+          "content": {
+            "eyebrow": "Projects",
+            "headline": "Recent work",
+            "source": "cms_projects where featured = true, max 3",
+            "cta": { "label": "All projects", "href": "/projects" }
+          }
+        },
+        {
+          "id": "home-cta",
+          "type": "cta_band",
+          "layout": "Blue gradient band, white text left, white button right.",
+          "content": {
+            "headline": "Tell us your water quality requirement",
+            "text": "Share your source water and target quality. Our technical sales team will recommend the right system.",
+            "button": { "label": "Request a Quote", "href": "/request-quote" },
+            "secondary": { "label": "Call +880 1865562283", "href": "tel:+8801865562283" }
+          }
+        }
+      ]
+    },
+
+    {
+      "slug": "/about",
+      "id": "about",
+      "title": "About Smart Water & Technologies",
+      "sections": [
+        { "id": "about-hero", "type": "page_hero", "content": { "eyebrow": "About us", "headline": "Today's Technology For Tomorrow's Environment", "text": "A team of engineers delivering cost-efficient water treatment and filtration for every application." }, "images": [{ "slot": "about_hero_bg", "aspect": "21:9", "alt": "Water treatment plant skyline", "image_prompt": "Wide panoramic view of an industrial water treatment facility at golden hour, tanks and piping, photorealistic" }] },
+        { "id": "about-overview", "type": "rich_text_split", "content": { "headline": "Company overview", "paragraphs": [
+          "Smart Water & Technologies is a vibrant company with a lot of experience in the water treatment industry. With an experienced team of sales, environment, chemical, mechanical and electrical engineers we are able to provide a wide variety of solutions for industries that require a specific water quality.",
+          "Our wide range of technologies and extended know-how in all water-related sectors guarantees our clients a water treatment and filtration solution for all types of applications that is cost-efficient and that will meet their company's water quality requirements.",
+          "In our dedicated technical sales department, we support our clients with the best service by delivering all water treatment components, spare parts and consumables from all main manufacturers. During the last years, our team served directly or through its partners' network, positioning Smart Water & Technologies as an international reference for water purification."
+        ] }, "images": [{ "slot": "about_overview", "aspect": "4:3", "alt": "Smart Water & Technologies engineers at a client site", "image_prompt": "Team of engineers in helmets reviewing drawings next to a water treatment plant, professional, bright" }] },
+        { "id": "about-disciplines", "type": "icon_grid", "content": { "headline": "Our engineering team", "items": [ { "icon": "badge-dollar-sign", "title": "Sales engineers" }, { "icon": "leaf", "title": "Environment engineers" }, { "icon": "flask-conical", "title": "Chemical engineers" }, { "icon": "wrench", "title": "Mechanical engineers" }, { "icon": "zap", "title": "Electrical engineers" } ] } },
+        { "id": "about-why", "type": "pillars", "content": { "headline": "Why partner with us", "reuse": "home-why" } },
+        { "id": "about-defence", "type": "highlight_band", "content": { "text": "We are also authorized for defence & aviation support." } },
+        { "id": "about-offices", "type": "offices", "content": { "headline": "Our offices", "source": "site.offices" } },
+        { "id": "about-cta", "type": "cta_band", "content": { "reuse": "home-cta" } }
+      ]
+    },
+
+    {
+      "slug": "/products",
+      "id": "products",
+      "title": "Products & Services",
+      "sections": [
+        { "id": "prod-hero", "type": "page_hero", "content": { "eyebrow": "Products & Services", "headline": "Systems, media, membranes and spares", "text": "Everything for water treatment, from plant design to the last fitting." }, "images": [{ "slot": "products_hero_bg", "aspect": "21:9", "alt": "Water treatment products", "image_prompt": "Banner image of RO membranes, FRP vessels and filter housings arranged in a bright warehouse, photorealistic" }] },
+        { "id": "prod-categories", "type": "category_grid", "content": { "source": "cms_product_categories", "categories": ["Systems & Plants", "Filtration Media & Chemicals", "Membranes", "Components & Spare Parts"] } },
+        { "id": "prod-services", "type": "icon_grid", "content": { "headline": "Services", "items": [
+          { "icon": "compass", "title": "Planning advisory" },
+          { "icon": "ruler", "title": "Selection and sizing" },
+          { "icon": "hard-hat", "title": "Project implementation" },
+          { "icon": "life-buoy", "title": "Troubleshooting assistance" },
+          { "icon": "truck", "title": "Global logistics support" },
+          { "icon": "package", "title": "Consumables and spare parts supply" }
+        ] } },
+        { "id": "prod-cta", "type": "cta_band", "content": { "reuse": "home-cta" } }
+      ]
+    },
+
+    {
+      "slug": "/products/:category",
+      "id": "product-category",
+      "template": true,
+      "title": "Category page (dynamic)",
+      "description": "Lists items of one category from cms_catalog_items. Has page hero (category image), intro text, item cards (image, name, short text), spec chips and a 'Request a Quote' button on each item. Detail route: /products/:category/:item.",
+      "seed_categories": [
+        {
+          "slug": "systems-and-plants",
+          "title": "Systems & Plants",
+          "intro": "Commercial and industrial water and wastewater treatment systems, designed and supplied by Smart Water & Technologies.",
+          "items": [
+            {
+              "slug": "commercial-and-industrial-water-treatment-plant",
+              "title": "Commercial & Industrial Water Treatment Plant (IRP & RO)",
+              "summary": "Smart Water & Technologies is a leading edge commercial and industrial water treatment equipment designer and supplier.",
+              "body": "We design and supply commercial and industrial water treatment systems for schools, hotels, apartments, health care facilities, manufacturers and other higher volume water users needing high quality water. We continually invest in research and development to provide our customers the most efficient, innovative and environmentally friendly products and technology on the market.",
+              "extra": [
+                { "title": "Iron Removal Plant (IRP)", "text": "Iron removal is a technique used to remove excessive iron and manganese from water. It is normally done by mixing the water with air followed by sand filtration. Complex-bound iron and manganese, for example bound with humic acids, can be very difficult to remove. In this case oxidation with ozone can be a solution." }
+              ],
+              "applications": ["Schools", "Hotels", "Apartments", "Health care facilities", "Manufacturers"],
+              "image_slot": "item_ro", "image_prompt": "Commercial RO plant with control panel and vessels in a clean plant room, photorealistic"
+            },
+            {
+              "slug": "sea-water-desalination-system",
+              "title": "Sea Water Desalination System",
+              "summary": "Containerized seawater desalination for drinking and process water.",
+              "specs": [
+                { "label": "Raw water", "value": "Seawater" },
+                { "label": "Seawater TDS range", "value": "Deep sea" },
+                { "label": "System salt rejection rate", "value": "98% minimum" },
+                { "label": "Product water TDS", "value": "200-300 ppm" },
+                { "label": "Containerized", "value": "Available" }
+              ],
+              "applications": ["Ship and yacht drinking water", "Citizen drinking water", "Steel factory production water", "Power plant boiler water"],
+              "image_slot": "item_sea", "image_prompt": "Containerized seawater desalination plant near the sea, photorealistic"
+            },
+            {
+              "slug": "containerized-and-movable-water-treatment-system",
+              "title": "Containerized & Movable Water Treatment System",
+              "summary": "Mobile water filtration for surface water, up to 520 GPM.",
+              "body": "Our mobile water filtration systems are one of the best methods of purifying surface water on the market. With rates up to 520 GPM, potable drinking water can be made for construction sites, temporary military camps and industrial use with ease. We have taken all the benefits of a mobile water filtration system and made them portable, so they can be moved to a new location when necessary or become a permanent installation. All our containerized systems are designed from the ground up with your needs and specifications in mind.",
+              "applications": ["Construction sites", "Temporary camps", "Industrial use"],
+              "image_slot": "item_container", "image_prompt": "Containerized movable water treatment unit at a construction site"
+            },
+            {
+              "slug": "wastewater-treatment-etp-stp",
+              "title": "Wastewater Treatment Systems (ETP, STP) & Recycling",
+              "summary": "Effluent and sewage treatment plants, and wastewater recycling.",
+              "body": "Smart Water & Technologies has completed many wastewater projects successfully in different industries, including notable projects involving industrial parks, to meet required standards. Industries covered include paper, textiles, food and beverage, oil and gas, pharmaceutical and many others.",
+              "extra": [
+                { "title": "ETP", "text": "Effluent treatment is the process of removing contaminants from wastewater. It includes physical, biological and chemical processes. The aim is to release safe water to the environment so that it cannot harm it." },
+                { "title": "STP", "text": "Sewage treatment plants run wastewater through multiple treatment stages. After preliminary filtration there are three main stages (primary, secondary and tertiary), with the third stage reserved for polishing." }
+              ],
+              "accessories": ["Chlorination", "Dosing system", "Bar screen chamber", "Equalization and aeration tanks", "Settling tanks", "Sludge drying beds", "Dual media filters"],
+              "image_slot": "item_etp", "image_prompt": "Sewage treatment plant aerial view with aeration tank and settling tanks"
+            },
+            {
+              "slug": "pharmaceutical-water-filtration-systems",
+              "title": "Pharmaceutical Water Filtration Systems",
+              "summary": "Water filtration systems for pharmaceutical manufacturing.",
+              "image_slot": "item_pharma", "image_prompt": "Pharmaceutical water system with sanitary stainless piping in a clean room"
+            },
+            {
+              "slug": "food-and-beverage-water-treatment-systems",
+              "title": "Food & Beverage Water Treatment Systems",
+              "summary": "Fruit juice and bottle factory complete solution.",
+              "extra": [{ "title": "Related equipment", "text": "Small bottle automatic washing, rinsing, filling and capping machine." }],
+              "image_slot": "item_food", "image_prompt": "Bottled water factory line with filling and capping machine"
+            },
+            {
+              "slug": "ultra-pure-water-filtration-systems",
+              "title": "Ultra-pure Water Filtration Systems (Softener, DM, EDI, MBR & MBBR)",
+              "summary": "Customized ultra-pure water systems for high-tech production.",
+              "body": "Smart Water & Technologies, as a professional water treatment company, provides customers the best water solution and engineering, as well as producing customized water treatment systems. Ultra-pure water is a very important part of industrial production of electronics, semiconductor, liquid-crystal display and photovoltaic. If the pure water quality is not stable or does not match the process water standard, it will affect the production process and its life.",
+              "applications": ["Semiconductor material, PCB, IC", "Chemical dilution water", "Labs and pilot shops", "Surface polishing of cars and electronics", "Photoelectron products", "Other high-tech products"],
+              "image_slot": "item_upw", "image_prompt": "Ultra pure water treatment system with softener tanks and EDI unit"
+            },
+            {
+              "slug": "rainwater-harvesting-systems",
+              "title": "Rainwater Harvesting Systems",
+              "summary": "Collection, filtration and reuse of rainwater.",
+              "image_slot": "item_rain", "image_prompt": "Rainwater harvesting tank and filter at a building"
+            },
+            {
+              "slug": "zero-liquid-discharge-plant",
+              "title": "Zero Liquid Discharge Plant (ZLD)",
+              "summary": "Remove all liquid waste from a system and reuse clean water.",
+              "body": "Zero Liquid Discharge (ZLD) is a treatment process whose goal is to remove all the liquid waste from a system. The focus of ZLD is to economically reduce wastewater and produce clean water that is suitable for reuse.",
+              "applications": ["Cooling tower blowdown in heavy industry and power plants", "Ion exchange regenerative streams, particularly in food and beverage processing", "Flue gas desulfurization wet wastewater stream", "Municipal potable water and wastewater streams", "Process water reuse from agricultural, industrial and municipal streams", "Industrial wastewater from textile, coal-to-chemical, food, dairy or battery industries"],
+              "image_slot": "item_zld", "image_prompt": "Zero liquid discharge plant with evaporator and RO units"
+            },
+            {
+              "slug": "swimming-pool-systems",
+              "title": "Swimming Pool Water Systems",
+              "summary": "Filtration and disinfection for indoor and outdoor pools.",
+              "body": "There are various types of swimming pools. They differ in function (tropical swimming pool, sauna), size and conditions such as water temperature, cleaning system and water disinfection mechanism. A division can be made into indoor and outdoor pools, and between pools with a water recirculation system and pools with constant water refreshment. In circulation pools the water is recycled from a water purification system.",
+              "image_slot": "item_pool", "image_prompt": "Hotel swimming pool with equipment room filtration system visible"
+            }
+          ]
+        },
+        {
+          "slug": "filtration-media-and-chemicals",
+          "title": "Filtration Media & Chemicals",
+          "intro": "Smart Water & Technologies has a diverse portfolio of filter media and adsorbents for multimedia filters (MMF): anthracite, sand, gravel, activated carbon, and special media for remineralization such as calcite, or specialty adsorbents such as arsenic removal. Consult our technical sales team to select the most efficient media for your filtration system.",
+          "items": [
+            { "slug": "activated-carbon-and-anthracite", "title": "Activated Carbon & Anthracite", "brands": ["Purocarb", "Micbac", "Water Carb"], "image_slot": "item_carbon", "image_prompt": "Activated carbon granules in a scoop, dark texture, studio" },
+            { "slug": "manganese-sand", "title": "Manganese Sand", "brands": ["Puromangan", "Micbac", "Water Carb"], "image_slot": "item_mnsand", "image_prompt": "Manganese greensand filter media in a bowl, dark brown granules" },
+            { "slug": "ion-exchange-resin", "title": "Ion Exchange Resin (Cation, Anion & Mixed Bed)", "brands": ["Tharmex", "Lewatit", "Cubelite", "Aqualin"], "image_slot": "item_resin", "image_prompt": "Ion exchange resin beads, amber and golden spheres in a clear dish" },
+            { "slug": "ro-antiscalant-and-cleaner", "title": "RO Antiscalant & Cleaner", "brands": ["Cubelite", "Aqualin"], "image_slot": "item_antiscalant", "image_prompt": "Blue chemical drums and canisters for RO antiscalant, warehouse" },
+            { "slug": "other-media", "title": "Other media: zeolite, sand, gravel, calcite", "image_slot": "item_media_other", "image_prompt": "Display of filter sand, gravel, zeolite and calcite in clear containers" }
+          ]
+        },
+        {
+          "slug": "membranes",
+          "title": "Membranes",
+          "intro": "We provide Reverse Osmosis (RO) and Nano-filtration (NF) elements from 1.8 inch to 8 inch diameter for any water source (brackish water, sea water, tap water) and for industrial applications, municipal desalination, water re-use and residential drinking water devices. Our technical sales team provides the technical support to identify the best membrane solution for each application.",
+          "brands": ["Puran", "Toray", "Hydranautics", "DuPont", "Toshio"],
+          "items": [
+            { "slug": "brackish-water-ro-membrane", "title": "High / Low Brackish Water RO Membrane", "image_slot": "item_m_brackish", "image_prompt": "Single 8 inch RO membrane element, white wrap, studio lighting" },
+            { "slug": "seawater-ro-membrane", "title": "Seawater RO Membrane", "image_slot": "item_m_sea", "image_prompt": "Seawater RO membrane elements stacked, studio" },
+            { "slug": "nanofiltration-membrane", "title": "Nano-Filtration Membrane", "image_slot": "item_m_nf", "image_prompt": "Nanofiltration membrane element close-up" },
+            { "slug": "fouling-resistant-membrane", "title": "Fouling Resistant / Low Fouling Membrane", "image_slot": "item_m_fouling", "image_prompt": "RO membrane element cutaway showing spiral layers" },
+            { "slug": "low-energy-membrane", "title": "Low & Eco Low Energy Membrane", "image_slot": "item_m_lowenergy", "image_prompt": "Pair of RO membrane elements with green accent label, studio" },
+            { "slug": "uf-and-other-membranes", "title": "UF, Wastewater, Heat Sanitization, Flat Sheet & Domestic Membranes", "image_slot": "item_m_other", "image_prompt": "Assorted membrane products: UF module, flat sheet roll and domestic RO membrane" }
+          ]
+        },
+        {
+          "slug": "components-and-spare-parts",
+          "title": "Components & Spare Parts",
+          "intro": "Water treatment plant spares, accessories and consumables from all main manufacturers.",
+          "items": [
+            { "slug": "membrane-housing", "title": "Membrane Housing", "image_slot": "item_c_mhousing", "image_prompt": "Stainless steel RO membrane housing with end caps, studio" },
+            { "slug": "cartridge-filters-and-housing", "title": "Cartridge Filters & Security Filter Housing", "summary": "Micron cartridges including 0.22 micron filters.", "image_slot": "item_c_cartridge", "image_prompt": "Cartridge filters and a stainless security filter housing, studio" },
+            { "slug": "frp-vessels-and-tanks", "title": "FRP Vessels & Tanks", "image_slot": "item_c_frp", "image_prompt": "Blue FRP pressure vessels in a row, factory floor" },
+            { "slug": "pumps", "title": "Pumps", "image_slot": "item_c_pump", "image_prompt": "Stainless steel multistage booster pump on a plinth, studio" },
+            { "slug": "valves-and-fittings", "title": "Valves, Multi-Port Valves, Top & Bottom Filters", "image_slot": "item_c_valve", "image_prompt": "Multiport valve, ball valves and PVC fittings arranged on white" },
+            { "slug": "instruments", "title": "Instruments", "image_slot": "item_c_instr", "image_prompt": "Pressure gauge, flow meter and TDS meter on white background" },
+            { "slug": "household-purifier-accessories", "title": "Household Water Purifier Accessories", "image_slot": "item_c_house", "image_prompt": "Household RO purifier parts: membranes, pre-filters, tubing, fittings" }
+          ]
+        }
+      ]
+    },
+
+    {
+      "slug": "/industries",
+      "id": "industries",
+      "title": "Industries We Serve",
+      "sections": [
+        { "id": "ind-hero", "type": "page_hero", "content": { "eyebrow": "Industries", "headline": "Solutions for industries that need a specific water quality" }, "images": [{ "slot": "industries_hero_bg", "aspect": "21:9", "alt": "Industrial facility", "image_prompt": "Wide shot of industrial factory complex with water tanks, blue hour" }] },
+        {
+          "id": "ind-list", "type": "industry_cards", "content": { "source": "cms_industries", "items": [
+            { "title": "Pharmaceutical", "text": "Pharmaceutical water filtration systems and wastewater treatment.", "image_slot": "ind_pharma", "image_prompt": "Pharmaceutical manufacturing clean room with stainless piping" },
+            { "title": "Food & Beverage", "text": "Complete solutions for fruit juice and bottle factories, plus effluent treatment.", "image_slot": "ind_food", "image_prompt": "Food and beverage factory with bottling line" },
+            { "title": "Textile & Paper", "text": "Effluent treatment and recycling to meet discharge standards.", "image_slot": "ind_textile", "image_prompt": "Textile factory dyeing hall with effluent treatment plant outside" },
+            { "title": "Hotels, Resorts & Apartments", "text": "RO plants, softeners, pool water systems and sewage treatment.", "image_slot": "ind_hotel", "image_prompt": "Luxury resort with swimming pool, bright daytime" },
+            { "title": "Health Care", "text": "High quality water for hospitals and clinics.", "image_slot": "ind_health", "image_prompt": "Modern hospital building exterior and plant room with water system" },
+            { "title": "Schools & Institutions", "text": "Safe drinking water systems for campuses.", "image_slot": "ind_school", "image_prompt": "School campus with a water purification unit in the courtyard" },
+            { "title": "Steel, Power & Oil and Gas", "text": "Boiler water, process water, ZLD and cooling tower treatment.", "image_slot": "ind_power", "image_prompt": "Power plant with cooling towers and water treatment skids" },
+            { "title": "Electronics & High-tech", "text": "Ultra-pure water for semiconductor, PCB, IC, labs and photovoltaic production.", "image_slot": "ind_electronics", "image_prompt": "Semiconductor clean room, bright, stylised" },
+            { "title": "Marine, Construction & Defence", "text": "Seawater desalination for ships and yachts, movable plants for sites and camps. Authorized for defence and aviation support.", "image_slot": "ind_marine", "image_prompt": "Yacht at sea and a containerized water plant at a construction site, split composition" }
+          ] }
+        },
+        { "id": "ind-cta", "type": "cta_band", "content": { "reuse": "home-cta" } }
+      ]
+    },
+
+    {
+      "slug": "/brands",
+      "id": "brands",
+      "title": "Brands We Supply",
+      "sections": [
+        { "id": "brands-hero", "type": "page_hero", "content": { "eyebrow": "Brands", "headline": "More than 100 brands, one trusted supplier", "text": "We provide competitive alternative options for pricing, availability and shipment to meet your business priorities." } },
+        { "id": "brands-groups", "type": "brand_groups", "content": { "groups": [
+          { "title": "Membranes", "brands": ["Puran", "Toray", "Hydranautics", "DuPont", "Toshio"] },
+          { "title": "Filtration media", "brands": ["Purocarb", "Micbac", "Water Carb", "Puromangan"] },
+          { "title": "Resins and chemicals", "brands": ["Tharmex", "Lewatit", "Cubelite", "Aqualin"] },
+          { "title": "Filters and components", "brands": ["Filtran"] }
+        ], "note": "Verify spelling and add logos in CMS > Brands. Admin can add unlimited brands and group them." } },
+        { "id": "brands-cta", "type": "cta_band", "content": { "reuse": "home-cta" } }
+      ]
+    },
+
+    {
+      "slug": "/projects",
+      "id": "projects",
+      "title": "Projects",
+      "sections": [
+        { "id": "proj-hero", "type": "page_hero", "content": { "eyebrow": "Projects", "headline": "Water and wastewater projects delivered" } },
+        { "id": "proj-list", "type": "project_grid", "content": { "source": "cms_projects", "filter_chips": ["All", "RO & IRP", "ETP & STP", "Industrial", "Hospitality"], "sample": true, "items": [
+          { "title": "Effluent Treatment Plant, textile factory (sample)", "category": "ETP & STP", "location": "Gazipur", "capacity": "[capacity]", "summary": "Sample project. Replace with a real project from CMS.", "image_slot": "proj_1", "image_prompt": "Effluent treatment plant at a textile factory, aerial view" },
+          { "title": "RO plant, pharmaceutical (sample)", "category": "RO & IRP", "location": "Dhaka", "capacity": "[capacity]", "summary": "Sample project. Replace with a real project from CMS.", "image_slot": "proj_2", "image_prompt": "Pharmaceutical RO plant skid inside a clean plant room" },
+          { "title": "Sewage Treatment Plant, resort (sample)", "category": "Hospitality", "location": "Cox's Bazar", "capacity": "[capacity]", "summary": "Sample project. Replace with a real project from CMS.", "image_slot": "proj_3", "image_prompt": "Compact sewage treatment plant at a seaside resort" },
+          { "title": "DM plant, steel works (sample)", "category": "Industrial", "location": "Chattogram", "capacity": "[capacity]", "summary": "Sample project. Replace with a real project from CMS.", "image_slot": "proj_4", "image_prompt": "Demineralization plant with resin columns at a steel plant" }
+        ] } },
+        { "id": "proj-cta", "type": "cta_band", "content": { "reuse": "home-cta" } }
+      ]
+    },
+
+    {
+      "slug": "/contact",
+      "id": "contact",
+      "title": "Contact Us",
+      "sections": [
+        { "id": "contact-hero", "type": "page_hero", "content": { "eyebrow": "Contact", "headline": "Talk to our technical sales team" } },
+        {
+          "id": "contact-main",
+          "type": "contact_split",
+          "layout": "Left: form card. Right: two office cards with address, phone, email, map embed placeholder.",
+          "content": {
+            "form": {
+              "title": "Send an inquiry",
+              "fields": [
+                { "name": "full_name", "label": "Full name", "type": "text", "required": true },
+                { "name": "company", "label": "Company", "type": "text" },
+                { "name": "phone", "label": "Phone / WhatsApp", "type": "tel", "required": true },
+                { "name": "email", "label": "Email", "type": "email" },
+                { "name": "interest", "label": "Product or service interest", "type": "select", "options": ["RO / IRP plant", "ETP / STP", "Pharmaceutical water", "Food and beverage water", "Ultra-pure / DM", "ZLD", "Membranes", "Media and chemicals", "Spare parts", "Other"] },
+                { "name": "city", "label": "Branch preference", "type": "select", "options": ["Dhaka", "Chattogram"] },
+                { "name": "message", "label": "Message", "type": "textarea", "required": true }
+              ],
+              "submit_label": "Send inquiry",
+              "success_message": "Thank you. Our team will contact you shortly.",
+              "on_submit": "insert into website_inquiries and create a lead in crm_leads with source = 'Website' (see PRD section integration).",
+              "spam_protection": "Honeypot field + simple rate limit per phone or email inside api.inquiries.submit()."
+            },
+            "contact_blocks": [
+              { "icon": "phone", "label": "Phone", "value": "+880 1865562283", "href": "tel:+8801865562283" },
+              { "icon": "mail", "label": "Email", "value": "info@smartwater.example", "href": "mailto:info@smartwater.example" },
+              { "icon": "globe", "label": "Website", "value": "www.smartwater.example", "href": "https://www.smartwater.example" }
+            ],
+            "map": "Embed Google Maps iframe per office. Admin can paste an embed URL per office in CMS > Site settings."
+          }
+        }
+      ]
+    },
+
+    {
+      "slug": "/request-quote",
+      "id": "request-quote",
+      "title": "Request a Quote",
+      "sections": [
+        {
+          "id": "rq-form",
+          "type": "quote_form",
+          "content": {
+            "headline": "Request a quotation",
+            "intro": "Tell us about your water and your requirement. We will recommend a system and send a detailed quotation.",
+            "steps": [
+              { "title": "About you", "fields": ["full_name", "company", "phone", "email", "city"] },
+              { "title": "Your water", "fields": [
+                { "name": "water_source", "label": "Water source", "type": "select", "options": ["Deep tube-well", "Surface water", "Seawater", "Municipal supply", "Wastewater / effluent", "Other"] },
+                { "name": "tds_ppm", "label": "TDS (ppm), if known", "type": "number" },
+                { "name": "iron_ppm", "label": "Iron (ppm), if known", "type": "number" }
+              ] },
+              { "title": "Your requirement", "fields": [
+                { "name": "interest", "label": "System or product", "type": "select", "options": ["RO / IRP plant", "ETP / STP", "Pharmaceutical water", "Food and beverage water", "Ultra-pure / DM", "ZLD", "Membranes", "Media and chemicals", "Spare parts", "Other"] },
+                { "name": "capacity", "label": "Required capacity", "type": "text", "placeholder": "e.g. 10 m3/hr" },
+                { "name": "target_date", "label": "Target date", "type": "date" },
+                { "name": "message", "label": "Notes", "type": "textarea" },
+                { "name": "attachment", "label": "Attach water test report (optional)", "type": "file", "accept": "pdf,jpg,png", "max_mb": 10 }
+              ] }
+            ],
+            "on_submit": "Create website_inquiries row (type = 'quote') + crm_leads row with source 'Website' and the survey data in notes. Store the attachment with api.media.upload (bucket name inquiry-files, kept in IndexedDB).",
+            "success_message": "Request received. We will contact you within one working day."
+          }
+        }
+      ]
+    }
+  ],
+
+  "seo": {
+    "per_page": "Each page has title, meta description, OG image fields in CMS.",
+    "structured_data": ["Organization JSON-LD in layout", "LocalBusiness JSON-LD for both offices on /contact", "BreadcrumbList on detail pages"],
+    "technical": ["Semantic h1 per page", "Sitemap at /sitemap.xml (generated from published pages and catalog items)", "robots.txt allows site, blocks /admin", "Lazy-load below-the-fold images, width/height attributes set", "Prefer WebP, max 2400px"]
+  },
+
+  "responsive_rules": [
+    "Header collapses to hamburger drawer under 1024px, CTA stays visible in the drawer.",
+    "Hero collage goes below the text on mobile and shows 3 diamonds.",
+    "Card grids: 3 / 2 / 1 columns.",
+    "Tables and spec lists stack into key-value cards under 640px.",
+    "Sticky bottom bar on mobile with Call and WhatsApp buttons."
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "/demo/about_hero_bg.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 61684,
+    "mime_type": "image/webp",
+    "filename": "about_hero_bg.webp"
+  },
+  "/demo/about_main.webp": {
+    "width": 1024,
+    "height": 1024,
+    "size_bytes": 163138,
+    "mime_type": "image/webp",
+    "filename": "about_main.webp"
+  },
+  "/demo/hero_diamond_1.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 16542,
+    "mime_type": "image/webp",
+    "filename": "hero_diamond_1.webp"
+  },
+  "/demo/hero_diamond_2.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 86840,
+    "mime_type": "image/webp",
+    "filename": "hero_diamond_2.webp"
+  },
+  "/demo/hero_diamond_3.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 63128,
+    "mime_type": "image/webp",
+    "filename": "hero_diamond_3.webp"
+  },
+  "/demo/hero_main.webp": {
+    "width": 1536,
+    "height": 1024,
+    "size_bytes": 319490,
+    "mime_type": "image/webp",
+    "filename": "hero_main.webp"
+  },
+  "/demo/ind_electronics.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 48780,
+    "mime_type": "image/webp",
+    "filename": "ind_electronics.webp"
+  },
+  "/demo/ind_food.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 64486,
+    "mime_type": "image/webp",
+    "filename": "ind_food.webp"
+  },
+  "/demo/ind_health.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 70770,
+    "mime_type": "image/webp",
+    "filename": "ind_health.webp"
+  },
+  "/demo/ind_hotel.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 60076,
+    "mime_type": "image/webp",
+    "filename": "ind_hotel.webp"
+  },
+  "/demo/ind_marine.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 62644,
+    "mime_type": "image/webp",
+    "filename": "ind_marine.webp"
+  },
+  "/demo/ind_pharma.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 64684,
+    "mime_type": "image/webp",
+    "filename": "ind_pharma.webp"
+  },
+  "/demo/ind_power.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 58098,
+    "mime_type": "image/webp",
+    "filename": "ind_power.webp"
+  },
+  "/demo/ind_school.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 58782,
+    "mime_type": "image/webp",
+    "filename": "ind_school.webp"
+  },
+  "/demo/ind_textile.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 75650,
+    "mime_type": "image/webp",
+    "filename": "ind_textile.webp"
+  },
+  "/demo/item_antiscalant.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 39526,
+    "mime_type": "image/webp",
+    "filename": "item_antiscalant.webp"
+  },
+  "/demo/item_c_cartridge.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 41494,
+    "mime_type": "image/webp",
+    "filename": "item_c_cartridge.webp"
+  },
+  "/demo/item_c_frp.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 56210,
+    "mime_type": "image/webp",
+    "filename": "item_c_frp.webp"
+  },
+  "/demo/item_c_house.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 31594,
+    "mime_type": "image/webp",
+    "filename": "item_c_house.webp"
+  },
+  "/demo/item_c_instr.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 28580,
+    "mime_type": "image/webp",
+    "filename": "item_c_instr.webp"
+  },
+  "/demo/item_c_mhousing.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 47882,
+    "mime_type": "image/webp",
+    "filename": "item_c_mhousing.webp"
+  },
+  "/demo/item_c_pump.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 13836,
+    "mime_type": "image/webp",
+    "filename": "item_c_pump.webp"
+  },
+  "/demo/item_c_valve.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 32996,
+    "mime_type": "image/webp",
+    "filename": "item_c_valve.webp"
+  },
+  "/demo/item_carbon.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 50270,
+    "mime_type": "image/webp",
+    "filename": "item_carbon.webp"
+  },
+  "/demo/item_container.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 71134,
+    "mime_type": "image/webp",
+    "filename": "item_container.webp"
+  },
+  "/demo/item_etp.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 103856,
+    "mime_type": "image/webp",
+    "filename": "item_etp.webp"
+  },
+  "/demo/item_food.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 75114,
+    "mime_type": "image/webp",
+    "filename": "item_food.webp"
+  },
+  "/demo/item_m_brackish.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 10938,
+    "mime_type": "image/webp",
+    "filename": "item_m_brackish.webp"
+  },
+  "/demo/item_m_fouling.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 36508,
+    "mime_type": "image/webp",
+    "filename": "item_m_fouling.webp"
+  },
+  "/demo/item_m_lowenergy.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 15132,
+    "mime_type": "image/webp",
+    "filename": "item_m_lowenergy.webp"
+  },
+  "/demo/item_m_nf.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 23586,
+    "mime_type": "image/webp",
+    "filename": "item_m_nf.webp"
+  },
+  "/demo/item_m_other.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 15028,
+    "mime_type": "image/webp",
+    "filename": "item_m_other.webp"
+  },
+  "/demo/item_m_sea.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 27992,
+    "mime_type": "image/webp",
+    "filename": "item_m_sea.webp"
+  },
+  "/demo/item_media_other.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 55686,
+    "mime_type": "image/webp",
+    "filename": "item_media_other.webp"
+  },
+  "/demo/item_mnsand.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 52466,
+    "mime_type": "image/webp",
+    "filename": "item_mnsand.webp"
+  },
+  "/demo/item_pharma.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 52936,
+    "mime_type": "image/webp",
+    "filename": "item_pharma.webp"
+  },
+  "/demo/item_pool.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 80652,
+    "mime_type": "image/webp",
+    "filename": "item_pool.webp"
+  },
+  "/demo/item_rain.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 69118,
+    "mime_type": "image/webp",
+    "filename": "item_rain.webp"
+  },
+  "/demo/item_resin.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 41422,
+    "mime_type": "image/webp",
+    "filename": "item_resin.webp"
+  },
+  "/demo/item_ro.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 47944,
+    "mime_type": "image/webp",
+    "filename": "item_ro.webp"
+  },
+  "/demo/item_sea.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 61002,
+    "mime_type": "image/webp",
+    "filename": "item_sea.webp"
+  },
+  "/demo/item_upw.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 44094,
+    "mime_type": "image/webp",
+    "filename": "item_upw.webp"
+  },
+  "/demo/item_zld.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 62086,
+    "mime_type": "image/webp",
+    "filename": "item_zld.webp"
+  },
+  "/demo/proj_1.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 98002,
+    "mime_type": "image/webp",
+    "filename": "proj_1.webp"
+  },
+  "/demo/proj_2.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 57106,
+    "mime_type": "image/webp",
+    "filename": "proj_2.webp"
+  },
+  "/demo/proj_3.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 104820,
+    "mime_type": "image/webp",
+    "filename": "proj_3.webp"
+  },
+  "/demo/proj_4.webp": {
+    "width": 504,
+    "height": 504,
+    "size_bytes": 76776,
+    "mime_type": "image/webp",
+    "filename": "proj_4.webp"
+  },
+  "/demo/sys_container.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 60280,
+    "mime_type": "image/webp",
+    "filename": "sys_container.webp"
+  },
+  "/demo/sys_etp.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 104236,
+    "mime_type": "image/webp",
+    "filename": "sys_etp.webp"
+  },
+  "/demo/sys_food.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 57886,
+    "mime_type": "image/webp",
+    "filename": "sys_food.webp"
+  },
+  "/demo/sys_pharma.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 51176,
+    "mime_type": "image/webp",
+    "filename": "sys_pharma.webp"
+  },
+  "/demo/sys_rain.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 51160,
+    "mime_type": "image/webp",
+    "filename": "sys_rain.webp"
+  },
+  "/demo/sys_ro.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 40190,
+    "mime_type": "image/webp",
+    "filename": "sys_ro.webp"
+  },
+  "/demo/sys_sea.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 61986,
+    "mime_type": "image/webp",
+    "filename": "sys_sea.webp"
+  },
+  "/demo/sys_upw.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 36006,
+    "mime_type": "image/webp",
+    "filename": "sys_upw.webp"
+  },
+  "/demo/sys_zld.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 70680,
+    "mime_type": "image/webp",
+    "filename": "sys_zld.webp"
+  },
+  "/demo/tile_media.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 71420,
+    "mime_type": "image/webp",
+    "filename": "tile_media.webp"
+  },
+  "/demo/tile_membrane.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 21526,
+    "mime_type": "image/webp",
+    "filename": "tile_membrane.webp"
+  },
+  "/demo/tile_spares.webp": {
+    "width": 506,
+    "height": 506,
+    "size_bytes": 33500,
+    "mime_type": "image/webp",
+    "filename": "tile_spares.webp"
+  }
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Stock and Warehouses</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search product, SKU, batch, serial…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">06 · Stock and Warehouses</div>
+<h1>Stock control</h1>
+<p>Live quantity for Dhaka and Chattogram. Move stock between cities, correct counts, and see every movement in the ledger.</p>
+</div>
+<div class="acts"><button class="btn" type="button">Stock count</button><button class="btn" type="button">Adjust stock</button><button class="btn pri" type="button">+ Transfer</button></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Stock value at cost<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span></div><div class="v" style="font-size:30px">BDT 48.6 L</div><div class="d">Dhaka 32.1 L · Chattogram 16.5 L</div></div>
+<div class="card kpi"><div class="l">Stock value at sale price<span class="ico t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></div><div class="v" style="font-size:30px">BDT 61.2 L</div><div class="d">Potential profit 12.6 L</div></div>
+<div class="card kpi"><div class="l">Transfers in transit<span class="ico t-teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></span></div><div class="v">2</div><div class="d">Dhaka to Chattogram</div></div>
+<div class="card kpi"><div class="l">Lots expiring in 60 days<span class="ico t-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="v">5</div><div class="d">Chemicals and media</div></div>
+</section>
+
+<div class="tabs"><span class="tab on">All warehouses</span><span class="tab">Dhaka</span><span class="tab">Chattogram</span><span class="tab">Low stock</span><span class="tab">Expiring</span></div>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Stock by warehouse</h3><span class="muted">Sample data</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:680px">
+<thead><tr><th>Product</th><th class="num">Dhaka</th><th class="num">Chattogram</th><th class="num">Total</th><th class="num">Reorder at</th><th class="num">Value at cost</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>8" RO membrane</b><div class="muted">RO-MEM-8040</div></td><td class="num">16</td><td class="num">8</td><td class="num"><b>24</b></td><td class="num">8</td><td class="num">9,24,000</td><td><span class="b b-ok">Healthy</span></td></tr>
+<tr><td><b>4" RO membrane</b><div class="muted">RO-MEM-4040</div></td><td class="num">26</td><td class="num">14</td><td class="num"><b>40</b></td><td class="num">12</td><td class="num">4,48,000</td><td><span class="b b-ok">Healthy</span></td></tr>
+<tr><td><b>5 micron cartridge 20"</b><div class="muted">CART-5M-20</div></td><td class="num">210</td><td class="num">110</td><td class="num"><b>320</b></td><td class="num">100</td><td class="num">57,600</td><td><span class="b b-ok">Healthy</span></td></tr>
+<tr><td><b>Cation resin 25 L</b><div class="muted">RESIN-CAT-25</div></td><td class="num">38</td><td class="num">20</td><td class="num"><b>58</b></td><td class="num">20</td><td class="num">3,59,600</td><td><span class="b b-ok">Healthy</span></td></tr>
+<tr><td><b>Anion resin 25 L</b><div class="muted">RESIN-AN-25</div></td><td class="num">4</td><td class="num">3</td><td class="num"><b>7</b></td><td class="num">20</td><td class="num">51,800</td><td><span class="b b-red">Reorder now</span></td></tr>
+<tr><td><b>PAC 25 kg</b><div class="muted">PAC-25</div></td><td class="num">6</td><td class="num">3</td><td class="num"><b>9</b></td><td class="num">15</td><td class="num">21,600</td><td><span class="b b-warn">Low</span></td></tr>
+<tr><td><b>Antiscalant 20 kg</b><div class="muted">ANTISC-20</div></td><td class="num">3</td><td class="num">1</td><td class="num"><b>4</b></td><td class="num">10</td><td class="num">31,200</td><td><span class="b b-red">Reorder now</span></td></tr>
+<tr><td><b>FRP housing 4"</b><div class="muted">FRP-H-4040</div></td><td class="num">5</td><td class="num">3</td><td class="num"><b>8</b></td><td class="num">10</td><td class="num">1,12,000</td><td><span class="b b-warn">Low</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Transfer stock</h3></div>
+<div class="stack" style="gap:12px">
+<div class="row"><div class="fld" style="flex:1 1 130px"><label for="t1">From</label><select class="in" id="t1"><option>Dhaka</option><option>Chattogram</option></select></div><div class="fld" style="flex:1 1 130px"><label for="t2">To</label><select class="in" id="t2"><option>Chattogram</option><option>Dhaka</option></select></div></div>
+<div class="fld"><label for="t3">Product</label><select class="in" id="t3"><option>Anion resin 25 L</option><option>Antiscalant 20 kg</option></select></div>
+<div class="fld"><label for="t4">Quantity</label><input class="in" id="t4" value="10"></div>
+<button class="btn nv" type="button">Send transfer</button>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>In transit</h3></div>
+<ul class="rows">
+<li><div class="g"><b>TR-0087 · PAC 25 kg ×10</b><small>Dhaka to Chattogram · sent today</small></div><span class="b b-teal">On the way</span></li>
+<li><div class="g"><b>TR-0086 · RO-MEM-4040 ×6</b><small>Dhaka to Chattogram · 2 days ago</small></div><span class="b b-teal">On the way</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Stock ledger</h3><span class="muted">Every movement, with user and reference</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:640px">
+<thead><tr><th>When</th><th>Product</th><th>Type</th><th class="num">Qty</th><th>Warehouse</th><th>Reference</th></tr></thead>
+<tbody>
+<tr><td>01 Nov 11:42</td><td>5 micron cartridge 20"</td><td><span class="b b-red">Sale</span></td><td class="num">− 20</td><td>Dhaka</td><td>INV-2026-0412</td></tr>
+<tr><td>01 Nov 11:42</td><td>Cation resin 25 L</td><td><span class="b b-red">Sale</span></td><td class="num">− 4</td><td>Dhaka</td><td>INV-2026-0412</td></tr>
+<tr><td>01 Nov 09:15</td><td>PAC 25 kg</td><td><span class="b b-teal">Transfer out</span></td><td class="num">− 10</td><td>Dhaka</td><td>TR-0087</td></tr>
+<tr><td>31 Oct 16:30</td><td>8" RO membrane</td><td><span class="b b-ok">Purchase</span></td><td class="num">+ 20</td><td>Dhaka</td><td>GRN-0031</td></tr>
+<tr><td>30 Oct 12:05</td><td>UV lamp 40W</td><td><span class="b b-warn">Adjustment</span></td><td class="num">− 1</td><td>Chattogram</td><td>Damaged in store</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card narrow">
+<div class="ch"><h3>Lots near expiry</h3></div>
+<ul class="rows">
+<li><div class="g"><b>PAC 25 kg · Lot B-2410</b><small>Dhaka · 6 bags · expires 15 Dec</small></div><span class="b b-warn">44 days</span></li>
+<li><div class="g"><b>Antiscalant · Lot A-2409</b><small>Dhaka · 3 cans · expires 28 Dec</small></div><span class="b b-warn">57 days</span></li>
+<li><div class="g"><b>Sodium bisulfite · Lot S-2408</b><small>Chattogram · 5 bags · expires 10 Jan</small></div><span class="b b-gray">70 days</span></li>
+</ul>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Always know what is on which shelf</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Two warehouses, one view</b><span>Dhaka and Chattogram stock side by side.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Controlled transfers</b><span>Sent, in transit and received, with a challan.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Less waste</b><span>Expiry alerts for chemicals and media before they spoil.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Audit trail</b><span>Every change is recorded, so loss is easy to trace.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

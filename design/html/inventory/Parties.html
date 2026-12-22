@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Customers and Suppliers</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search customer, supplier, phone…" aria-label="Search"></label>
+<button class="sel" type="button">All branches <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">09 · Customers and Suppliers</div>
+<h1>Who owes you, whom you owe</h1>
+<p>One profile for every customer, dealer and supplier, with ledger, credit limit and payment history.</p>
+</div>
+<div class="acts"><button class="btn" type="button">+ Supplier</button><button class="btn pri" type="button">+ Customer</button></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Customers<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg></span></div><div class="v">342</div><div class="d">28 dealers</div></div>
+<div class="card kpi"><div class="l">Suppliers<span class="ico t-teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></span></div><div class="v">47</div><div class="d">12 overseas</div></div>
+<div class="card kpi"><div class="l">To collect<span class="ico t-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="v" style="font-size:30px">BDT 14.2 L</div></div>
+<div class="card kpi"><div class="l">To pay<span class="ico t-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg></span></div><div class="v" style="font-size:30px">BDT 9.8 L</div></div>
+</section>
+
+<div class="tabs"><span class="tab on">Customers</span><span class="tab">Suppliers</span><span class="tab">Dealers</span><span class="tab">With dues</span></div>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Customers</h3><span class="muted">Sample data</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:640px">
+<thead><tr><th>Name</th><th>Type</th><th>City</th><th class="num">Total sales</th><th class="num">Due</th><th class="num">Credit limit</th></tr></thead>
+<tbody>
+<tr><td><div class="who"><div class="av r">GP</div><div><b>Greenfield Pharma Ltd.</b><small>Last bill 01 Nov</small></div></div></td><td><span class="b b-navy">Corporate</span></td><td>Dhaka</td><td class="num">12.4 L</td><td class="num">0</td><td class="num">5.0 L</td></tr>
+<tr><td><div class="who"><div class="av">AT</div><div><b>Apex Textile</b><small>Last bill 31 Oct</small></div></div></td><td><span class="b b-navy">Corporate</span></td><td>Narayanganj</td><td class="num">9.8 L</td><td class="num"><span class="b b-warn">50,000</span></td><td class="num">3.0 L</td></tr>
+<tr><td><div class="who"><div class="av t">HH</div><div><b>Hillview Hotel</b><small>Last bill 31 Oct</small></div></div></td><td><span class="b b-navy">Corporate</span></td><td>Chattogram</td><td class="num">4.1 L</td><td class="num"><span class="b b-red">38,600</span></td><td class="num">1.0 L</td></tr>
+<tr><td><div class="who"><div class="av t">RW</div><div><b>Riverside Water Dealers</b><small>Last bill 29 Oct</small></div></div></td><td><span class="b b-teal">Dealer</span></td><td>Chattogram</td><td class="num">7.2 L</td><td class="num">1.1 L</td><td class="num">2.0 L</td></tr>
+<tr><td><div class="who"><div class="av">WI</div><div><b>Walk-in customers</b><small>Cash counter</small></div></div></td><td><span class="b b-gray">Cash</span></td><td>Dhaka</td><td class="num">3.6 L</td><td class="num">0</td><td class="num">None</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Greenfield Pharma · ledger</h3><span class="b b-ok">Clear</span></div>
+<div class="kv">
+<div><small>Total billed</small><b>12.4 L</b></div>
+<div><small>Total paid</small><b>12.4 L</b></div>
+</div>
+<ul class="rows" style="margin-top:14px">
+<li><div class="g"><b>INV-2026-0412</b><small>01 Nov · invoice</small></div><b>62,100</b></li>
+<li><div class="g"><b>Payment, cash and bKash</b><small>01 Nov · receipt</small></div><b>− 62,100</b></li>
+<li><div class="g"><b>INV-2026-0388</b><small>18 Oct · invoice</small></div><b>1,48,000</b></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Receive payment</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label for="rp1">Customer</label><input class="in" id="rp1" value="Apex Textile"></div>
+<div class="fld"><label for="rp2">Amount</label><input class="in" id="rp2" value="50,000"></div>
+<div class="fld"><label for="rp3">Method</label><select class="in" id="rp3"><option>Bank transfer</option><option>Cash</option><option>bKash</option><option>Cheque</option></select></div>
+<button class="btn nv" type="button">Save receipt</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="g2">
+<div class="card">
+<div class="ch"><h3>Customer dues by age</h3><span class="b b-gray">BDT lakh</span></div>
+<div class="fn">
+<div class="r"><span>0 to 30 days</span><div class="tr"><i style="width:100%"></i></div><b class="num">8.1</b></div>
+<div class="r"><span>31 to 60 days</span><div class="tr"><i style="width:48%"></i></div><b class="num">3.9</b></div>
+<div class="r"><span>61 to 90 days</span><div class="tr"><i class="rd" style="width:17%"></i></div><b class="num">1.4</b></div>
+<div class="r"><span>Over 90 days</span><div class="tr"><i class="rd" style="width:10%"></i></div><b class="num">0.8</b></div>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Suppliers to pay</h3></div>
+<ul class="rows">
+<li><div class="g"><b>Overseas supplier A</b><small>Import · due 20 Nov</small></div><b>5.2 L</b></li>
+<li><div class="g"><b>Overseas supplier B</b><small>Import · due 05 Dec</small></div><b>2.7 L</b></li>
+<li><div class="g"><b>Local chemical supplier</b><small>Local · due 07 Nov</small></div><b>1.9 L</b></li>
+</ul>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Collect faster and keep good supplier terms</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>One profile, full history</b><span>Every invoice, payment and return for each party.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Credit limit control</b><span>Warn or block a sale when the limit is crossed.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Aging view</b><span>See which dues are 30, 60 and 90 days old.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Shared with CRM</b><span>Same customer in sales team and store team records.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

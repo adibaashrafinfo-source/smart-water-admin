@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Purchases and Landed Cost</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search PO, supplier, product…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">07 · Purchases and Landed Cost</div>
+<h1>Buy, receive, and know the true cost</h1>
+<p>Raise purchase orders, receive goods into a warehouse, and spread freight, customs and C&amp;F over every item so the purchase price is real.</p>
+</div>
+<div class="acts"><button class="btn" type="button">Pay supplier</button><button class="btn pri" type="button">+ New purchase order</button></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Open purchase orders<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span></div><div class="v">4</div><div class="d">2 import, 2 local</div></div>
+<div class="card kpi"><div class="l">Goods in transit<span class="ico t-teal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg></span></div><div class="v">2</div><div class="d">1 at customs</div></div>
+<div class="card kpi"><div class="l">Purchases, 30 days<span class="ico t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></div><div class="v" style="font-size:30px">BDT 21.4 L</div></div>
+<div class="card kpi"><div class="l">Payable to suppliers<span class="ico t-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="v" style="font-size:30px">BDT 9.8 L</div><div class="d">Next due in 6 days</div></div>
+</section>
+
+<section class="card">
+<div class="ch"><h3>PO-0044 · Overseas supplier A · 8" RO membranes</h3><span class="b b-warn">At customs</span></div>
+<div class="steps">
+<div class="st done">PO raised<small>20 Oct</small></div>
+<div class="st done">Shipped<small>24 Oct</small></div>
+<div class="st now">Customs<small>Today</small></div>
+<div class="st">Goods received<small>Dhaka</small></div>
+<div class="st">Bill paid<small>Pending</small></div>
+</div>
+</section>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Landed cost calculation</h3><span class="b b-teal">Spread by value</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:560px">
+<thead><tr><th>Item</th><th class="num">Qty</th><th class="num">Supplier price</th><th class="num">Landed add-on</th><th class="num">Purchase price</th><th class="num">Total</th></tr></thead>
+<tbody>
+<tr><td><b>8" RO membrane</b><div class="muted">RO-MEM-8040</div></td><td class="num">20</td><td class="num">36,000</td><td class="num">+ 2,500</td><td class="num"><b>38,500</b></td><td class="num">7,70,000</td></tr>
+</tbody>
+</table>
+</div>
+<div class="eq" style="margin-top:18px">
+<div><span>Goods value (20 × 36,000)</span><b class="num">7,20,000</b></div>
+<div><span>Sea and air freight</span><b class="num">+ 20,000</b></div>
+<div><span>Customs duty and taxes</span><b class="num">+ 22,000</b></div>
+<div><span>C&amp;F agent and port charges</span><b class="num">+ 8,000</b></div>
+<div class="tt"><span>Total landed cost</span><b class="num">7,70,000</b></div>
+</div>
+<div class="link-card" style="margin-top:16px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>On receipt, the new purchase price of BDT 38,500 is saved on the product and the margin updates everywhere.</div>
+</div>
+
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Receive goods (GRN)</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label for="g1">Receive into</label><select class="in" id="g1"><option>Dhaka warehouse</option><option>Chattogram warehouse</option></select></div>
+<div class="fld"><label for="g2">Quantity received</label><input class="in" id="g2" value="20 of 20"></div>
+<div class="fld"><label for="g3">Serial numbers</label><input class="in" id="g3" value="Scan or paste 20 serials"></div>
+<button class="btn nv" type="button">Confirm receipt</button>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Payable to suppliers</h3></div>
+<ul class="rows">
+<li><div class="g"><b>Overseas supplier A</b><small>PO-0044 · due 20 Nov</small></div><b>5.2 L</b></li>
+<li><div class="g"><b>Overseas supplier B</b><small>PO-0041 · due 05 Dec</small></div><b>2.7 L</b></li>
+<li><div class="g"><b>Local chemical supplier</b><small>PO-0043 · due 07 Nov</small></div><b>1.9 L</b></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div class="ch"><h3>Purchase orders</h3><div class="tabs"><span class="tab on">All</span><span class="tab">Import</span><span class="tab">Local</span><span class="tab">Unpaid</span></div></div>
+<div class="scroll">
+<table class="tbl tight">
+<thead><tr><th>PO</th><th>Supplier</th><th>Type</th><th>Date</th><th class="num">Amount</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>PO-0044</b></td><td>Overseas supplier A</td><td>Import</td><td>20 Oct</td><td class="num">7,20,000</td><td><span class="b b-warn">At customs</span></td></tr>
+<tr><td><b>PO-0043</b></td><td>Local chemical supplier</td><td>Local</td><td>28 Oct</td><td class="num">1,90,000</td><td><span class="b b-teal">Part received</span></td></tr>
+<tr><td><b>PO-0042</b></td><td>Local filter supplier</td><td>Local</td><td>22 Oct</td><td class="num">64,000</td><td><span class="b b-ok">Received, paid</span></td></tr>
+<tr><td><b>PO-0041</b></td><td>Overseas supplier B</td><td>Import</td><td>12 Oct</td><td class="num">2,70,000</td><td><span class="b b-navy">Shipped</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Never sell below your real cost again</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>True cost per item</b><span>Freight, duty and C&amp;F spread over each product.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Import tracking</b><span>See which orders are shipped, at customs or received.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Checked receipts</b><span>Compare what arrived with what was ordered.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Supplier dues in order</b><span>Pay on time and keep good terms with suppliers.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

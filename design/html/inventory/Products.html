@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Products and Prices</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search product, SKU, brand, barcode…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">04 · Products and Prices</div>
+<h1>Product catalogue</h1>
+<p>Every item with its purchase price, sale price and margin. Import from Excel, print barcode labels, update prices in bulk.</p>
+</div>
+<div class="acts"><button class="btn" type="button">Import Excel</button><button class="btn" type="button">Print barcodes</button><a class="btn pri" href="ProductForm.html">+ Add product</a></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Active products<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span></div><div class="v">1,286</div><div class="d">From 112 brands, 14 categories</div></div>
+<div class="card kpi"><div class="l">Average margin<span class="ico t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></div><div class="v">24.3%</div><div class="d">On retail price list</div></div>
+<div class="card kpi"><div class="l">Below 15% margin<span class="ico t-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.5"/></svg></span></div><div class="v">17</div><div class="d">Check the price</div></div>
+<div class="card kpi"><div class="l">Out of stock<span class="ico t-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg></span></div><div class="v">23</div><div class="d">Active items with zero stock</div></div>
+</section>
+
+<div class="tabs"><span class="tab on">All</span><span class="tab">Membranes</span><span class="tab">Cartridges</span><span class="tab">Media, resin</span><span class="tab">Chemicals</span><span class="tab">Pumps, parts</span><span class="tab">Pool</span><span class="tab">Low stock</span></div>
+
+<section class="card">
+<div class="ch"><h3>Products</h3><span class="muted">Prices in BDT · sample data</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:760px">
+<thead><tr><th>Product</th><th>Category</th><th class="num">Purchase price</th><th class="num">Sale price</th><th class="num">Margin</th><th class="num">Stock</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><b>8" RO membrane</b><div class="muted">RO-MEM-8040 · Toray</div></td><td>Membranes</td><td class="num">38,500</td><td class="num">48,000</td><td class="num"><span class="b b-warn">19.8%</span></td><td class="num">24</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>4" RO membrane</b><div class="muted">RO-MEM-4040 · Hydranautics</div></td><td>Membranes</td><td class="num">11,200</td><td class="num">14,500</td><td class="num"><span class="b b-ok">22.8%</span></td><td class="num">40</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>5 micron cartridge 20"</b><div class="muted">CART-5M-20 · Local</div></td><td>Cartridges</td><td class="num">180</td><td class="num">260</td><td class="num"><span class="b b-ok">30.8%</span></td><td class="num">320</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>Cation resin 25 L</b><div class="muted">RESIN-CAT-25 · Imported</div></td><td>Media, resin</td><td class="num">6,200</td><td class="num">8,200</td><td class="num"><span class="b b-ok">24.4%</span></td><td class="num">58</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>Anion resin 25 L</b><div class="muted">RESIN-AN-25 · Imported</div></td><td>Media, resin</td><td class="num">7,400</td><td class="num">9,600</td><td class="num"><span class="b b-ok">22.9%</span></td><td class="num">7</td><td><span class="b b-red">Low</span></td></tr>
+<tr><td><b>UV lamp 40W</b><div class="muted">UV-LAMP-40W · Imported</div></td><td>Components</td><td class="num">2,800</td><td class="num">3,900</td><td class="num"><span class="b b-ok">28.2%</span></td><td class="num">17</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>Dosing pump 0–10 L/h</b><div class="muted">DOS-PUMP · Imported</div></td><td>Pumps, parts</td><td class="num">15,500</td><td class="num">21,000</td><td class="num"><span class="b b-ok">26.2%</span></td><td class="num">6</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>PAC 25 kg</b><div class="muted">PAC-25 · Local</div></td><td>Chemicals</td><td class="num">2,400</td><td class="num">3,200</td><td class="num"><span class="b b-ok">25.0%</span></td><td class="num">9</td><td><span class="b b-warn">Low</span></td></tr>
+<tr><td><b>Antiscalant 20 kg</b><div class="muted">ANTISC-20 · Imported</div></td><td>Chemicals</td><td class="num">7,800</td><td class="num">10,200</td><td class="num"><span class="b b-ok">23.5%</span></td><td class="num">4</td><td><span class="b b-red">Low</span></td></tr>
+<tr><td><b>Silica sand 25 kg</b><div class="muted">SAND-25 · Local</div></td><td>Media, resin</td><td class="num">650</td><td class="num">950</td><td class="num"><span class="b b-ok">31.6%</span></td><td class="num">120</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>Pressure gauge 0–16 bar</b><div class="muted">PRESS-GAUGE · Local</div></td><td>Components</td><td class="num">450</td><td class="num">750</td><td class="num"><span class="b b-ok">40.0%</span></td><td class="num">85</td><td><span class="b b-ok">In stock</span></td></tr>
+<tr><td><b>FRP housing 4"</b><div class="muted">FRP-H-4040 · Local</div></td><td>Pumps, parts</td><td class="num">14,000</td><td class="num">18,500</td><td class="num"><span class="b b-ok">24.3%</span></td><td class="num">8</td><td><span class="b b-warn">Low</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="g3">
+<div class="card">
+<div class="ch"><h3>Price lists</h3><a class="lnk" href="Settings.html">Manage</a></div>
+<ul class="rows">
+<li><div class="g"><b>Retail</b><small>Counter and walk-in customers</small></div><span class="b b-ok">Default</span></li>
+<li><div class="g"><b>Dealer</b><small>Resellers, bulk buyers</small></div><span class="b b-gray">8 to 15% lower</span></li>
+<li><div class="g"><b>Project</b><small>Plant and installation jobs</small></div><span class="b b-gray">10 to 20% lower</span></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Margin watch</h3></div>
+<ul class="rows">
+<li><div class="g"><b>8" RO membrane, project</b><small>Sale 43,500 · cost 38,500</small></div><span class="b b-warn">11.5%</span></li>
+<li><div class="g"><b>8" RO membrane, dealer</b><small>Sale 45,000 · cost 38,500</small></div><span class="b b-warn">14.4%</span></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Bulk price update</h3></div>
+<div class="stack" style="gap:12px">
+<div class="fld"><label for="bp1">Category</label><select class="in" id="bp1"><option>Chemicals</option><option>Membranes</option><option>Media, resin</option></select></div>
+<div class="fld"><label for="bp2">Raise sale price by</label><input class="in" id="bp2" value="5 %"></div>
+<button class="btn nv" type="button">Preview changes</button>
+</div>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>One clean catalogue with honest margins</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Cost and price together</b><span>Purchase price, sale price and margin on one line.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Three price lists</b><span>Retail, dealer and project prices for the same item.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Quick price changes</b><span>Update a whole category when supplier rates move.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Easy start</b><span>Import the existing product list from Excel.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

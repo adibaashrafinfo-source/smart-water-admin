@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Inventory Reports</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search reports…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">10 · Reports</div>
+<h1>Profit, stock and tax reports</h1>
+<p>Decision-ready numbers by product, category, warehouse and cashier. Filter by date, then export to Excel or PDF.</p>
+</div>
+<div class="acts"><button class="sel" type="button">Last 30 days</button><button class="btn" type="button">Export Excel</button><button class="btn pri" type="button">Export PDF</button></div>
+</div>
+
+<section class="g4">
+<div class="card kpi"><div class="l">Sales<span class="ico t-red"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg></span></div><div class="v" style="font-size:30px">BDT 38.4 L</div><div class="d">Before VAT</div></div>
+<div class="card kpi"><div class="l">Cost of goods sold<span class="ico t-navy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span></div><div class="v" style="font-size:30px">BDT 30.5 L</div><div class="d">At landed purchase price</div></div>
+<div class="card kpi"><div class="l">Gross profit<span class="ico t-ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span></div><div class="v" style="font-size:30px">BDT 7.9 L</div><div class="d">20.6% margin</div></div>
+<div class="card kpi"><div class="l">VAT collected<span class="ico t-warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span></div><div class="v" style="font-size:30px">BDT 5.8 L</div><div class="d">15% on sales</div></div>
+</section>
+
+<section class="g2">
+<div class="card">
+<div class="ch"><h3>Sales by category</h3><span class="b b-gray">BDT lakh</span></div>
+<div class="fn">
+<div class="r"><span>Membranes</span><div class="tr"><i style="width:100%"></i></div><b class="num">15.6</b></div>
+<div class="r"><span>Media, resin</span><div class="tr"><i style="width:58%"></i></div><b class="num">9.1</b></div>
+<div class="r"><span>Chemicals</span><div class="tr"><i style="width:40%"></i></div><b class="num">6.2</b></div>
+<div class="r"><span>Pumps, parts</span><div class="tr"><i style="width:28%"></i></div><b class="num">4.4</b></div>
+<div class="r"><span>Cartridges</span><div class="tr"><i style="width:20%"></i></div><b class="num">3.1</b></div>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Profit by category</h3><span class="b b-gray">BDT lakh</span></div>
+<div class="fn">
+<div class="r"><span>Membranes</span><div class="tr"><i class="rd" style="width:100%"></i></div><b class="num">2.6</b></div>
+<div class="r"><span>Media, resin</span><div class="tr"><i class="rd" style="width:85%"></i></div><b class="num">2.2</b></div>
+<div class="r"><span>Chemicals</span><div class="tr"><i class="rd" style="width:54%"></i></div><b class="num">1.4</b></div>
+<div class="r"><span>Cartridges</span><div class="tr"><i class="rd" style="width:35%"></i></div><b class="num">0.9</b></div>
+<div class="r"><span>Pumps, parts</span><div class="tr"><i class="rd" style="width:31%"></i></div><b class="num">0.8</b></div>
+</div>
+</div>
+</section>
+
+<section class="split">
+<div class="card wide">
+<div class="ch"><h3>Top 5 products by sales</h3><span class="muted">Last 30 days</span></div>
+<div class="scroll">
+<table class="tbl tight" style="min-width:600px">
+<thead><tr><th>Product</th><th class="num">Qty sold</th><th class="num">Sales</th><th class="num">Cost</th><th class="num">Profit</th><th class="num">Margin</th></tr></thead>
+<tbody>
+<tr><td><b>8" RO membrane</b></td><td class="num">11</td><td class="num">5,20,000</td><td class="num">4,23,500</td><td class="num">96,500</td><td class="num">18.6%</td></tr>
+<tr><td><b>Cation resin 25 L</b></td><td class="num">50</td><td class="num">4,10,000</td><td class="num">3,10,000</td><td class="num">1,00,000</td><td class="num">24.4%</td></tr>
+<tr><td><b>5 micron cartridge 20"</b></td><td class="num">1,080</td><td class="num">2,80,800</td><td class="num">1,94,400</td><td class="num">86,400</td><td class="num">30.8%</td></tr>
+<tr><td><b>Antiscalant 20 kg</b></td><td class="num">22</td><td class="num">2,24,400</td><td class="num">1,71,600</td><td class="num">52,800</td><td class="num">23.5%</td></tr>
+<tr><td><b>UV lamp 40W</b></td><td class="num">49</td><td class="num">1,91,100</td><td class="num">1,37,200</td><td class="num">53,900</td><td class="num">28.2%</td></tr>
+</tbody>
+<tfoot><tr><td>Total, top 5</td><td class="num"></td><td class="num">16,26,300</td><td class="num">12,36,700</td><td class="num">3,89,600</td><td class="num">24.0%</td></tr></tfoot>
+</table>
+</div>
+</div>
+
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Available reports</h3></div>
+<ul class="rows">
+<li><div class="g"><b>Sales and purchase register</b></div><a class="lnk" href="Reports.html">Open</a></li>
+<li><div class="g"><b>Stock valuation by warehouse</b></div><a class="lnk" href="Reports.html">Open</a></li>
+<li><div class="g"><b>Low stock and expiry</b></div><a class="lnk" href="Reports.html">Open</a></li>
+<li><div class="g"><b>Dues aging, customers and suppliers</b></div><a class="lnk" href="Reports.html">Open</a></li>
+<li><div class="g"><b>VAT summary (monthly)</b></div><a class="lnk" href="Reports.html">Open</a></li>
+<li><div class="g"><b>Cashier-wise sales</b></div><a class="lnk" href="Reports.html">Open</a></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Dead stock</h3></div>
+<ul class="rows">
+<li><div class="g"><b>No sale in 90 days</b><small>14 items · BDT 2.1 L tied up</small></div><a class="lnk" href="Reports.html">View</a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Know which products really make money</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Real profit, not guesses</b><span>Sales minus landed cost, per product and category.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Buy smarter</b><span>Fast movers and dead stock guide the next purchase order.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>VAT ready</b><span>Monthly VAT summary for your accountant.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Meeting-ready exports</b><span>Excel or PDF for owners, banks and auditors.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>

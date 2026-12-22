@@ -1,0 +1,3923 @@
+{
+ "note": "Entity list for the mock data layer (Phase 1) and the MySQL schema (Phase 2). Source: reference/postgres/schema.sql. Money = DECIMAL(14,2). Ids = CHAR(36) UUID. jsonb becomes JSON.",
+ "roles": [
+  "admin",
+  "sales_manager",
+  "sales_executive",
+  "engineer",
+  "accounts",
+  "store_manager",
+  "cashier",
+  "content_editor"
+ ],
+ "cost_secret_entities": [
+  "product_costs",
+  "sale_item_costs"
+ ],
+ "entities": {
+  "branches": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "code",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "address",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "warehouses": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "branch_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "branches"
+   },
+   {
+    "name": "code",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "kind",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "store",
+     "site",
+     "damaged"
+    ]
+   },
+   {
+    "name": "is_default",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "profiles": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "full_name",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "avatar_url",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "branch_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "branches"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "warehouses"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "last_active_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "user_roles": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "user_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "role",
+    "sql_type": "public.app_role",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "role_permissions": [
+   {
+    "name": "role",
+    "sql_type": "public.app_role",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "resource",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "level",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "union": [
+     "full",
+     "own",
+     "view",
+     "hidden",
+     "none"
+    ]
+   }
+  ],
+  "company_settings": [
+   {
+    "name": "id",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "legal_name",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "trade_name",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "tagline",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "Our",
+    "sql_type": "mission'",
+    "ts": "string"
+   },
+   {
+    "name": "bin_number",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "address",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "website",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "logo_url",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "currency",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "vat_rate",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "vat_mode",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "exclusive",
+     "inclusive"
+    ]
+   },
+   {
+    "name": "cost_method",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "weighted_average",
+     "last_cost"
+    ]
+   },
+   {
+    "name": "allow_negative_stock",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "block_over_credit",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "quotation_discount_limit_pct",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "cashier_discount_limit_pct",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "invoice_footer",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "invoice_terms",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "show_amount_in_words",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "week_start_day",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "number_sequences": [
+   {
+    "name": "code",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "year",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "last_value",
+    "sql_type": "bigint",
+    "ts": "number"
+   }
+  ],
+  "audit_log": [
+   {
+    "name": "id",
+    "sql_type": "bigint",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "user_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "table_name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "row_id",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "action",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "old_data",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "new_data",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   }
+  ],
+  "master_data": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "kind",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "meta",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   }
+  ],
+  "cms_media": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "bucket",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "path",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "url",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "filename",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "mime_type",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "size_bytes",
+    "sql_type": "bigint",
+    "ts": "number"
+   },
+   {
+    "name": "width",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "height",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "alt",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "tags",
+    "sql_type": "text[]",
+    "ts": "string[]"
+   },
+   {
+    "name": "folder",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "uploaded_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_pages": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "slug",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "template",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "draft",
+     "published"
+    ]
+   },
+   {
+    "name": "is_core",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "seo",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "published_version_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "published_snapshot",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "has_unpublished_changes",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "published_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_sections": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "page_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "cms_pages"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "type",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "content",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "style",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_page_versions": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "page_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "cms_pages"
+   },
+   {
+    "name": "version_no",
+    "sql_type": "int",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "snapshot",
+    "sql_type": "jsonb",
+    "ts": "unknown",
+    "required": true
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "published_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "published_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_settings": [
+   {
+    "name": "key",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "draft",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "published",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "has_unpublished_changes",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "updated_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "published_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_catalog_categories": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "slug",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "intro",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "image",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "seo",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_catalog_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "category_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "cms_catalog_categories"
+   },
+   {
+    "name": "slug",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "summary",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "body",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "extra_blocks",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "specs",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "applications",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "brands",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "image",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "gallery",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "seo",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "featured",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_industries": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "text",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "icon",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "image",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_brands": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "grp",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "logo",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "url",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "cms_projects": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "slug",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "category",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "location",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "capacity",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "year",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "client_name",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "summary",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "body",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "cover_image",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "gallery",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "seo",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "featured",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "is_sample",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "visible",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "customers": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "customer_type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Corporate",
+     "Dealer",
+     "Cash",
+     "Individual"
+    ]
+   },
+   {
+    "name": "industry",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "address",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "city",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "branch_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "branches"
+   },
+   {
+    "name": "tax_id",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "credit_limit",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "default_price_list",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "owner_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "is_walk_in",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "active",
+     "inactive"
+    ]
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "deleted_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "contacts": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "customers"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "designation",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_primary",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "website_inquiries": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "kind",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "contact",
+     "quote"
+    ]
+   },
+   {
+    "name": "full_name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "company",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "interest",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "city",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "message",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "water_source",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "tds_ppm",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "iron_ppm",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "capacity",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "target_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "attachment_path",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "source_page",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "new",
+     "in_progress",
+     "converted",
+     "spam"
+    ]
+   },
+   {
+    "name": "assigned_to",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "lead_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "crm_leads": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "company",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "contact_person",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "source",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "product_interest",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "branch_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "branches"
+   },
+   {
+    "name": "expected_capacity",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "expected_value",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "stage",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "New",
+     "Contacted",
+     "Site survey",
+     "Quotation sent",
+     "Negotiation",
+     "Won",
+     "Lost"
+    ]
+   },
+   {
+    "name": "lost_reason",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "owner_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "inquiry_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "website_inquiries"
+   },
+   {
+    "name": "next_followup_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "stage_changed_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "crm_activities": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "lead_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_leads"
+   },
+   {
+    "name": "entity_type",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "entity_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "call",
+     "visit",
+     "email",
+     "whatsapp",
+     "meeting",
+     "note",
+     "system"
+    ]
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "body",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "outcome",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "occurred_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "user_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "site_surveys": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "lead_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_leads"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "site_address",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "visit_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "engineer_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "water_source",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "tds_ppm",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "iron_ppm",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "ph",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "hardness_ppm",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "turbidity",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "application",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "required_capacity",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "hours_per_day",
+    "sql_type": "numeric",
+    "ts": "number"
+   },
+   {
+    "name": "space_available",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "power_supply",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "target_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "photos",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "recommended",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "draft",
+     "submitted"
+    ]
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "quotations": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "version",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "parent_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "quotations"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "contact_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "contacts"
+   },
+   {
+    "name": "lead_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_leads"
+   },
+   {
+    "name": "survey_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "site_surveys"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Draft",
+     "Awaiting approval",
+     "Sent",
+     "Approved",
+     "Rejected",
+     "Expired"
+    ]
+   },
+   {
+    "name": "valid_until",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "subtotal",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "discount_pct",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "discount_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "vat_rate",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "vat_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "terms",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "needs_approval",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "approved_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "approved_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "sent_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "opened_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "view_token",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "owner_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "quotation_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "quotation_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "quotations"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "description",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "sub_description",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "brand",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number"
+   },
+   {
+    "name": "unit",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "unit_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "line_total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "is_optional",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   }
+  ],
+  "quotation_brand_options": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "item_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "quotation_items"
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "brand",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_selected",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   }
+  ],
+  "crm_projects": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "quotation_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "quotations"
+   },
+   {
+    "name": "engineer_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "stage",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Order confirmed",
+     "Design",
+     "Procurement",
+     "Delivery",
+     "Installation",
+     "Commissioning",
+     "Handover"
+    ]
+   },
+   {
+    "name": "progress_pct",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "delivery_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "On track",
+     "Delayed",
+     "Completed"
+    ]
+   },
+   {
+    "name": "contract_value",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "project_stages": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "project_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "crm_projects"
+   },
+   {
+    "name": "stage",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Pending",
+     "In progress",
+     "Done"
+    ]
+   },
+   {
+    "name": "done_at",
+    "sql_type": "date",
+    "ts": "string"
+   }
+  ],
+  "project_milestones": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "project_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "crm_projects"
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "pct",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "due_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Received",
+     "Pending",
+     "Later"
+    ]
+   },
+   {
+    "name": "received_at",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   }
+  ],
+  "customer_equipment": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "customers"
+   },
+   {
+    "name": "project_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_projects"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "parent_system",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number"
+   },
+   {
+    "name": "commissioned_on",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "warranty_until",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "replace_every_months",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "last_changed_on",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "next_due_on",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "service_contracts": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "customers"
+   },
+   {
+    "name": "equipment_summary",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "start_date",
+    "sql_type": "date",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "end_date",
+    "sql_type": "date",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "visits_per_year",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "terms_file",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "renew_reminder_days",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Active",
+     "Expired",
+     "Cancelled"
+    ]
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "service_tickets": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "customers"
+   },
+   {
+    "name": "equipment_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customer_equipment"
+   },
+   {
+    "name": "issue",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "priority",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "High",
+     "Normal",
+     "Low"
+    ]
+   },
+   {
+    "name": "engineer_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Open",
+     "In progress",
+     "Waiting parts",
+     "Resolved",
+     "Closed"
+    ]
+   },
+   {
+    "name": "photos",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "resolution",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "parts_used",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "resolved_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "crm_tasks": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Call",
+     "Visit",
+     "Email",
+     "Meeting",
+     "Renewal",
+     "Other"
+    ]
+   },
+   {
+    "name": "due_at",
+    "sql_type": "timestamptz",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "assignee_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "lead_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_leads"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "quotation_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "quotations"
+   },
+   {
+    "name": "project_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_projects"
+   },
+   {
+    "name": "equipment_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customer_equipment"
+   },
+   {
+    "name": "contract_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "service_contracts"
+   },
+   {
+    "name": "remind_before_minutes",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Open",
+     "Done"
+    ]
+   },
+   {
+    "name": "done_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "auto_key",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "notifications": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "user_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "body",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "link",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_read",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "product_categories": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   }
+  ],
+  "brands": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   }
+  ],
+  "price_lists": [
+   {
+    "name": "code",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "description",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "is_default",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   }
+  ],
+  "suppliers": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "supplier_type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Local",
+     "Overseas"
+    ]
+   },
+   {
+    "name": "country",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "contact_person",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "phone",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "email",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "address",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "payment_terms_days",
+    "sql_type": "int",
+    "ts": "number"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "deleted_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "products": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "sku",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "name",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "category_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "product_categories"
+   },
+   {
+    "name": "brand_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "brands"
+   },
+   {
+    "name": "unit",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "barcode",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "tracking",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "none",
+     "serial",
+     "batch_expiry"
+    ]
+   },
+   {
+    "name": "supplier_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "suppliers"
+   },
+   {
+    "name": "description",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "vat_rate",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "min_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "reorder_level",
+    "sql_type": "numeric(14,3)",
+    "ts": "number"
+   },
+   {
+    "name": "max_stock",
+    "sql_type": "numeric(14,3)",
+    "ts": "number"
+   },
+   {
+    "name": "shelf_location",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "image_url",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "datasheet_url",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "show_on_website",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "website_title",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "website_text",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_active",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "deleted_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "product_costs": [
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "products"
+   },
+   {
+    "name": "supplier_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "landed_addon",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "purchase_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "product_prices": [
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "products"
+   },
+   {
+    "name": "price_list",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "ref": "price_lists"
+   },
+   {
+    "name": "price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "purchases": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "supplier_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "suppliers"
+   },
+   {
+    "name": "purchase_type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Local",
+     "Import"
+    ]
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "Draft",
+     "PO raised",
+     "Shipped",
+     "At customs",
+     "Part received",
+     "Received",
+     "Cancelled"
+    ]
+   },
+   {
+    "name": "po_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "shipped_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "customs_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "expected_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "alloc_mode",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "value",
+     "quantity"
+    ]
+   },
+   {
+    "name": "goods_value",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "extra_costs_total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "total_landed",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "paid_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "due_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "exchange_rate_note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "attachments",
+    "sql_type": "jsonb",
+    "ts": "unknown"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "purchase_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "purchase_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "purchases"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "products"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "received_qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number"
+   },
+   {
+    "name": "supplier_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "landed_addon",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "landed_unit_cost",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "goods_total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "landed_total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   }
+  ],
+  "purchase_costs": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "purchase_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "purchases"
+   },
+   {
+    "name": "kind",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "union": [
+     "freight",
+     "customs",
+     "cnf",
+     "other"
+    ]
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "required": true
+   }
+  ],
+  "warehouse_receipts": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "purchase_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "purchases"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "received_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "received_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "warehouse_receipt_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "receipt_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouse_receipts"
+   },
+   {
+    "name": "purchase_item_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "purchase_items"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "products"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "batch_no",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "expiry_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "serials",
+    "sql_type": "text[]",
+    "ts": "string[]"
+   }
+  ],
+  "supplier_payments": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "supplier_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "suppliers"
+   },
+   {
+    "name": "purchase_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "purchases"
+   },
+   {
+    "name": "amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "method",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "reference",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "paid_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "paid_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   }
+  ],
+  "stock_movements": [
+   {
+    "name": "id",
+    "sql_type": "bigint",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "products"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "move_type",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "union": [
+     "opening",
+     "purchase",
+     "sale",
+     "sale_return",
+     "transfer_out",
+     "transfer_in",
+     "adjustment",
+     "project_issue",
+     "damaged"
+    ]
+   },
+   {
+    "name": "ref_type",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "ref_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "ref_label",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "batch_no",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "expiry_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "serials",
+    "sql_type": "text[]",
+    "ts": "string[]"
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "stock_transfers": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "from_warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "to_warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "In transit",
+     "Received",
+     "Cancelled"
+    ]
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "sent_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "sent_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "received_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "received_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "stock_transfer_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "transfer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "stock_transfers"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "products"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   }
+  ],
+  "sales": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "doc_type",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "invoice",
+     "order"
+    ]
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "channel",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "POS",
+     "Order",
+     "Project"
+    ]
+   },
+   {
+    "name": "price_list",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "quotation_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "quotations"
+   },
+   {
+    "name": "project_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "crm_projects"
+   },
+   {
+    "name": "subtotal",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "discount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "taxable",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "vat_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "paid_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "credited_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "due_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "status",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "paid",
+     "partial",
+     "due",
+     "void",
+     "open"
+    ]
+   },
+   {
+    "name": "sold_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "sold_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "due_date",
+    "sql_type": "date",
+    "ts": "string"
+   },
+   {
+    "name": "notes",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "share_token",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "share_expires_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "is_demo",
+    "sql_type": "boolean",
+    "ts": "boolean"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "updated_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "sale_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "sale_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "sales"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "products"
+   },
+   {
+    "name": "sku",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "description",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "unit",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "unit_price",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "line_discount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "vat_rate",
+    "sql_type": "numeric(5,2)",
+    "ts": "number"
+   },
+   {
+    "name": "line_total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "generated": true
+   },
+   {
+    "name": "sort",
+    "sql_type": "int",
+    "ts": "number"
+   }
+  ],
+  "sale_item_costs": [
+   {
+    "name": "sale_item_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "sale_items"
+   },
+   {
+    "name": "unit_cost",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   }
+  ],
+  "payments": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "sale_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "sales"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "kind",
+    "sql_type": "text",
+    "ts": "string",
+    "union": [
+     "receipt",
+     "refund"
+    ]
+   },
+   {
+    "name": "amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "method",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "union": [
+     "Cash",
+     "bKash",
+     "Nagad",
+     "Card",
+     "Bank transfer",
+     "Cheque"
+    ]
+   },
+   {
+    "name": "reference",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "paid_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   },
+   {
+    "name": "received_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   }
+  ],
+  "sale_returns": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "sale_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "sales"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "warehouses"
+   },
+   {
+    "name": "outcome",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true,
+    "union": [
+     "credit_note",
+     "refund",
+     "replacement"
+    ]
+   },
+   {
+    "name": "total",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "sale_return_items": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "return_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "sale_returns"
+   },
+   {
+    "name": "sale_item_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "sale_items"
+   },
+   {
+    "name": "product_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "products"
+   },
+   {
+    "name": "qty",
+    "sql_type": "numeric(14,3)",
+    "ts": "number",
+    "required": true
+   },
+   {
+    "name": "credit_amount",
+    "sql_type": "numeric(14,2)",
+    "ts": "number"
+   }
+  ],
+  "held_bills": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "user_id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "warehouse_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "warehouses"
+   },
+   {
+    "name": "customer_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "ref": "customers"
+   },
+   {
+    "name": "label",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "payload",
+    "sql_type": "jsonb",
+    "ts": "unknown",
+    "required": true
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ],
+  "delivery_challans": [
+   {
+    "name": "id",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "number",
+    "sql_type": "text",
+    "ts": "string",
+    "required": true
+   },
+   {
+    "name": "sale_id",
+    "sql_type": "uuid",
+    "ts": "string",
+    "required": true,
+    "ref": "sales"
+   },
+   {
+    "name": "note",
+    "sql_type": "text",
+    "ts": "string"
+   },
+   {
+    "name": "created_by",
+    "sql_type": "uuid",
+    "ts": "string"
+   },
+   {
+    "name": "created_at",
+    "sql_type": "timestamptz",
+    "ts": "string"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+/* Smart Water & Technologies PUBLIC WEBSITE tokens. Sampled from the approved reference designs and the logo.
+   Admin screens keep uh.css / inv.css. Use these tokens only on the public website. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root{
+  /* brand */
+  --uh-red:#DD1720;          /* buttons, accents, highlighted words (logo red is #ED1C24) */
+  --uh-red-hover:#B8101A;
+  --uh-red-logo:#ED1C24;
+  --uh-teal:#006C97;         /* logo ring */
+  --uh-blue:#1788D5;         /* water blue, CTA gradient mid */
+  --uh-sky:#2DA5ED;          /* CTA gradient light */
+  --uh-navy:#0A305C;         /* hero trust band, dark panels */
+  --uh-navy-deep:#001E43;    /* footer */
+  --uh-stats-1:#003362;      /* stats band gradient start */
+  --uh-stats-2:#064C7A;      /* stats band gradient end */
+  /* text */
+  --uh-ink:#061237;          /* headlines (very dark navy, never pure black) */
+  --uh-text:#2E323E;         /* body */
+  --uh-muted:#595B63;        /* small captions */
+  /* surfaces */
+  --uh-white:#FFFFFF;
+  --uh-sky-bg:#ECF6FD;       /* light blue sections */
+  --uh-sky-bg-2:#F1F8FD;
+  --uh-hero-1:#9BDFFC;       /* hero water wash */
+  --uh-hero-2:#DAF2FD;
+  --uh-pink:#FDF0F0;         /* CEO message section */
+  --uh-line:#E3E7EE;         /* card borders, dividers */
+  --uh-icon-bg:#F1F5F9;      /* round icon holder */
+  --uh-navy-icon:#042359;    /* filled navy icon circle (industries) */
+  /* gradients */
+  --uh-grad-stats:linear-gradient(90deg,#003362 0%,#064C7A 50%,#014675 100%);
+  --uh-grad-cta:linear-gradient(90deg,#1C376B 0%,#1788D5 55%,#2DA5ED 100%);
+  --uh-grad-hero:linear-gradient(90deg,#DAF2FD 0%,#EAF7FD 45%,rgba(255,255,255,0) 100%);
+  /* shape */
+  --uh-radius-card:14px;
+  --uh-radius-btn:999px;
+  --uh-radius-input:10px;
+  --uh-shadow-card:0 6px 22px rgba(10,48,92,.08);
+  --uh-shadow-float:0 12px 34px rgba(10,48,92,.14);
+  --uh-container:1200px;
+  --uh-font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.uh-site{font-family:var(--uh-font);color:var(--uh-text);background:var(--uh-white)}
+.uh-site h1,.uh-site h2,.uh-site h3{color:var(--uh-ink);font-weight:700;letter-spacing:-.01em;line-height:1.12}
+.uh-hl{color:var(--uh-red)}                       /* highlighted words inside headlines */
+.uh-eyebrow{display:flex;align-items:center;gap:12px;color:var(--uh-red);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.uh-eyebrow::before{content:"";width:34px;height:2px;background:var(--uh-red)}
+.uh-btn{display:inline-flex;align-items:center;gap:8px;border-radius:var(--uh-radius-btn);font-weight:600;font-size:14px;padding:12px 26px;transition:.2s}
+.uh-btn-red{background:var(--uh-red);color:#fff;box-shadow:0 6px 16px rgba(221,23,32,.28)}
+.uh-btn-red:hover{background:var(--uh-red-hover)}
+.uh-btn-outline{background:#fff;color:var(--uh-ink);border:1.5px solid var(--uh-line)}
+.uh-card{background:#fff;border:1px solid var(--uh-line);border-radius:var(--uh-radius-card);box-shadow:var(--uh-shadow-card)}
+.uh-arrow{width:30px;height:30px;border-radius:50%;background:var(--uh-red);color:#fff;display:inline-grid;place-items:center}

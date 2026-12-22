@@ -1,0 +1,38 @@
+name: Build cPanel release
+
+# Builds smart-water-cpanel.zip (server + website) so it can be downloaded from the Actions page.
+# Run it by hand: Actions > Build cPanel release > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "server/**"
+      - "src/**"
+      - "scripts/**"
+      - "package.json"
+      - "vite.cpanel.config.ts"
+      - ".github/workflows/build-cpanel.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: npx tsc --noEmit -p . && npx tsc --noEmit -p server
+      - run: npx vitest run
+      - run: node scripts/build-cpanel.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smart-water-cpanel
+          path: smart-water-cpanel.zip
+          if-no-files-found: error
+          retention-days: 30

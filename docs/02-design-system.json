@@ -1,0 +1,216 @@
+{
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$schema_note": "Design system for Smart Water & Technologies: public website + admin (CMS, CRM, Inventory, POS). Values are copied from the approved PDF designs and from design/css/uh.css and design/css/inv.css. If any value here disagrees with those CSS files, the CSS files win.",
+  "brand": {
+    "name": "Smart Water & Technologies",
+    "tagline": "Your Readiness, Our Mission",
+    "descriptor": "Water Treatment Solutions",
+    "logo": {
+      "description": "Circular globe ring in blue (meridian lines), white inside, red wordmark 'Smart Water & Technologies' with italic tagline 'YOUR READINESS, OUR MISSION'.",
+      "file_slots": {
+        "logo_full_color": "Uploaded by admin in CMS > Site settings. Used on white backgrounds.",
+        "logo_white": "Uploaded by admin. Used on dark sidebar and red hero.",
+        "favicon": "Uploaded by admin."
+      },
+      "placeholder_until_uploaded": "Square rounded 'UH' monogram: 44px, radius 12px, background linear-gradient(135deg, #4FA83F, #0A3D6B), text white, Oswald 600 19px, letter-spacing .5px. Next to it, 'Smart Water & Technologies' in Oswald 600 17px."
+    },
+    "motif": [
+      "Overlapping triangles (red, dark charcoal, light gray) in the corner of hero blocks. CSS: clip-path polygon(0 0,100% 50%,0 100%) and polygon(0 0,100% 100%,0 100%).",
+      "Photos cropped into rotated diamonds (45 degree rounded squares) in the website hero, as on the company profile cover.",
+      "Red to maroon diagonal gradient blocks, as on the profile cover and back page.",
+      "Quarter-circle red gradient shapes at page corners (optional decoration on website hero and footer)."
+    ]
+  },
+  "colors": {
+    "red": "#4FA83F",
+    "red_dark": "#2F7D32",
+    "maroon": "#0A3D6B",
+    "red_light": "#E6F4E1",
+    "teal": "#0A6E9B",
+    "teal_light": "#E2F1F8",
+    "navy": "#0F5BA8",
+    "navy_light": "#E6EFFA",
+    "ink": "#0A2540",
+    "background": "#F1F6FB",
+    "surface": "#FFFFFF",
+    "line": "#E0E8F1",
+    "muted": "#566175",
+    "success": "#10704A",
+    "success_light": "#E2F4EB",
+    "warning": "#8F5600",
+    "warning_light": "#FFEFCF",
+    "gray_badge_bg": "#EAEFF5",
+    "gray_badge_text": "#3B4659",
+    "sidebar_gradient": "linear-gradient(180deg, #0A2540 0%, #0C2F52 62%, #0B3A63 100%)",
+    "sidebar_text": "#C9D2E3",
+    "sidebar_label": "#8E9BB4",
+    "hero_gradient": "linear-gradient(120deg, #4FA83F 0%, #2F7D32 100%)",
+    "login_gradient": "linear-gradient(135deg, #4FA83F 0%, #2F7D32 70%, #0A3D6B 100%)",
+    "benefit_gradient": "linear-gradient(120deg, #0A6E9B 0%, #222C86 100%)",
+    "primary_button_gradient": "linear-gradient(135deg, #4FA83F, #2F7D32)",
+    "login_right_gradient": "linear-gradient(180deg, #DCEEFA 0%, #FFFFFF 70%)"
+  },
+  "tailwind_hint": {
+    "extend_colors": {
+      "uh-red": "#4FA83F",
+      "uh-red-dark": "#2F7D32",
+      "uh-maroon": "#0A3D6B",
+      "uh-teal": "#0A6E9B",
+      "uh-navy": "#0F5BA8",
+      "uh-ink": "#0A2540",
+      "uh-bg": "#F1F6FB",
+      "uh-line": "#E0E8F1",
+      "uh-muted": "#566175"
+    },
+    "shadcn_css_variables": "Map shadcn --primary to red #4FA83F, --secondary to navy #0F5BA8, --accent to teal #0A6E9B, --background to #F1F6FB (admin) and #FFFFFF (website), --foreground to #0A2540, --border to #E0E8F1, --muted-foreground to #566175, --ring to #0F5BA8, --radius to 0.75rem."
+  },
+  "typography": {
+    "families": {
+      "body": "Inter, system-ui, sans-serif",
+      "display": "Oswald, sans-serif"
+    },
+    "google_fonts_link": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap",
+    "scale_admin": {
+      "body": "Inter 400 14px / 1.5",
+      "page_title_h1": "Oswald 600 34px / 1.15, color navy",
+      "eyebrow": "Oswald 500 12.5px, uppercase, letter-spacing .16em, color red_dark",
+      "card_title_h3": "Inter 600 17px",
+      "kpi_value": "Oswald 600 34px / 1, color ink",
+      "kpi_label": "Inter 500 14px, color muted",
+      "table_header": "Inter 600 12px, color muted",
+      "section_title_in_form": "Inter 600 15px, color navy",
+      "button": "Inter 600 14px",
+      "badge": "Inter 600 12px"
+    },
+    "scale_website": {
+      "hero_h1": "Oswald 600, clamp(40px, 6vw, 72px) / 1.05, color white on red hero",
+      "section_h2": "Oswald 600, clamp(30px, 4vw, 44px) / 1.15, color navy",
+      "section_eyebrow": "Oswald 500 14px, uppercase, letter-spacing .16em, color red_dark",
+      "card_title": "Oswald 600 22px, color navy",
+      "body": "Inter 400 17px / 1.65, color #2A3346",
+      "nav_link": "Inter 600 15px",
+      "stat_value": "Oswald 600 clamp(36px, 5vw, 56px)"
+    }
+  },
+  "radius": {
+    "card": "18px",
+    "hero": "22px",
+    "button_input_select": "12px",
+    "badge": "999px",
+    "logo_mark": "12px",
+    "avatar": "50%",
+    "kanban_column": "16px",
+    "deal_card": "14px",
+    "icon_tile": "11px"
+  },
+  "shadow": {
+    "card": "0 1px 2px rgba(20,26,40,.05), 0 10px 28px rgba(20,26,40,.06)",
+    "primary_button": "0 8px 20px rgba(79,168,63,.25)",
+    "active_nav": "0 8px 20px rgba(79,168,63,.28)"
+  },
+  "spacing_layout": {
+    "touch_target_min": "44px",
+    "admin_content_padding": "28px 32px 44px",
+    "admin_topbar_padding": "16px 32px",
+    "sidebar_flex_basis": "252px",
+    "sidebar_padding": "24px 16px",
+    "card_padding": "22px",
+    "grid_gap": "20px",
+    "website_container_max": "1280px",
+    "website_section_padding": "88px 24px (desktop), 56px 16px (mobile)",
+    "breakpoints": { "mobile": "<= 640px", "tablet": "641-1024px", "desktop": ">= 1025px" },
+    "responsive_rule": "Admin sidebar stacks above content on phone width. Tables sit in an overflow-x auto box. Toolbars wrap. No horizontal page scroll."
+  },
+  "admin_shell": {
+    "layout": "Flex row. Left dark sidebar (252px, gradient). Right column: sticky white topbar, then content on #F1F6FB.",
+    "sidebar": {
+      "top": "Logo block (mark + name + module subtitle). Below it a module switcher with 4 pill buttons: CRM, Inventory, CMS, Settings. Active pill uses the red gradient.",
+      "groups_by_module": {
+        "crm": [
+          { "label": "Sales", "items": ["Dashboard", "Leads & Inquiries", "Customers", "Quotations"] },
+          { "label": "Delivery", "items": ["Site Surveys", "Projects", "Service & AMC"] },
+          { "label": "Manage", "items": ["Tasks & Follow-ups", "Reports", "Users & Settings"] }
+        ],
+        "inventory": [
+          { "label": "Sell", "items": ["Dashboard", "POS Sale", "Invoices", "Sales & Returns"] },
+          { "label": "Stock", "items": ["Products", "Stock & Warehouses", "Purchases"] },
+          { "label": "Manage", "items": ["Customers & Suppliers", "Reports", "Settings"] }
+        ],
+        "cms": [
+          { "label": "Website", "items": ["Pages", "Navigation", "Footer", "Site Settings"] },
+          { "label": "Content", "items": ["Products & Services", "Industries", "Brands", "Projects", "Media Library"] },
+          { "label": "Inbox", "items": ["Website Inquiries"] }
+        ],
+        "settings": [
+          { "label": "Access", "items": ["Users", "Roles & Permissions", "Branches & Warehouses"] },
+          { "label": "System", "items": ["Master Data", "Notifications", "Activity Log"] }
+        ]
+      },
+      "item_style": "min-height 44px, radius 12px, icon 20px stroke 1.8 + label, active = red gradient + white text + red glow",
+      "group_label_style": "11px uppercase, letter-spacing .12em, color #8E9BB4",
+      "footer_card": "rgba(255,255,255,.06) card with branch info text, margin-top auto"
+    },
+    "topbar": ["Search input (44px, radius 12)", "Branch or warehouse selector button", "Notification icon button with red dot", "User chip: avatar + name + role or branch"],
+    "page_header": "Eyebrow (number + name), H1 in Oswald navy, one-line description in muted, right-aligned action buttons.",
+    "benefit_panel": "Every screen ends with a blue gradient panel: small label 'What this screen gives your business', H2, 4 benefits with round check icons. Keep it as a collapsible 'Why this matters' panel, default open for first login only.",
+    "login": "Split screen. Left: red gradient with triangles, big Oswald headline. Right: light blue gradient with white form card. Use for the single /admin/login."
+  },
+  "components": {
+    "button": {
+      "default": "min-height 44px, padding 0 18px, radius 12, border 1px line, white bg, Inter 600 14",
+      "primary": "red gradient, white text, red shadow",
+      "navy": "navy background, white text",
+      "small": "min-height 44px, padding 0 14px, font 13px",
+      "xl": "min-height 54px, 16px, full width (POS 'Complete sale')"
+    },
+    "badge_variants": {
+      "red": "bg #E6F4E1 text #2F7D32",
+      "teal": "bg #E2F1F8 text #0B4F70",
+      "ok": "bg #E2F4EB text #10704A",
+      "warn": "bg #FFEFCF text #8F5600",
+      "navy": "bg #E6EFFA text #0F5BA8",
+      "gray": "bg #EAEFF5 text #3B4659"
+    },
+    "card": "white, 1px line border, radius 18, card shadow, padding 22",
+    "kpi_card": "Label row (muted label + 38px icon tile), big Oswald value, small muted delta line",
+    "icon_tile_tones": ["red", "teal", "navy", "ok", "warn"],
+    "table": "Header 12px muted, row padding 13px 12px, hairline #EEF2F7, numbers right aligned tabular-nums, in a scroll box",
+    "tabs": "Pill buttons 44px high, active = navy fill white text",
+    "kanban": "Columns 215px min, background #E7EEF6, radius 16, deal cards white radius 14",
+    "timeline": "Round 36px point + title + small muted line",
+    "steps": "Grid of rounded step chips: done = green, now = navy, pending = gray",
+    "progress_bar": "8px high pill, teal to navy gradient",
+    "horizontal_bar_chart": "28px tall bars on #EEF3F9, gradient teal to navy, or red to red_dark for negative/loss",
+    "form_field": "Label 12.5px 600 above, 44px input radius 12, textarea min-height 88",
+    "pos_tile": "Product tile with colored image area (76px), stock chip top right, name, SKU, price in Oswald navy",
+    "invoice_paper": "White paper with red gradient header, meta grid, items table, totals box, PAID stamp, footer strip"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "stroke 1.8, rounded caps and joins, 18px inline and 20px in sidebar. No emoji anywhere."
+  },
+  "charts": {
+    "library": "recharts",
+    "palette": ["#0A6E9B", "#0F5BA8", "#4FA83F", "#2F7D32", "#10704A", "#8F5600"],
+    "rules": "Rounded bars, no heavy gridlines, tooltip with white card and shadow, always label units (BDT, Lakh, Crore)."
+  },
+  "number_formats": {
+    "currency": "BDT with Indian-style grouping, e.g. 1,86,400. Lakh = L, Crore = Cr in KPI shorthand (BDT 48.6 L, BDT 1.24 Cr).",
+    "date": "DD MMM YYYY, e.g. 01 Nov 2026",
+    "quantity": "plain integers with grouping"
+  },
+  "website_style": {
+    "header": "White sticky header, thin red top bar with phone and email, logo left, nav center, red gradient 'Request a Quote' button right. Mobile: hamburger drawer.",
+    "hero": "Full-width red gradient block with overlapping triangle motif, headline in white Oswald, four diamond-cropped photos on the right, two CTA buttons (white primary, outlined secondary).",
+    "section_rhythm": "Alternate white and #F1F6FB backgrounds. Section eyebrow (red_dark), H2 (navy), intro paragraph (muted, max 680px).",
+    "cards": "White, radius 18, card shadow, image on top with 16:10 ratio, 4px red top accent on hover.",
+    "cta_band": "Blue benefit gradient with white text and white button.",
+    "footer": "Dark ink to maroon gradient (same as sidebar), 4 columns: brand, quick links, offices, contact. White text.",
+    "motion": "Subtle only: fade-up on scroll 8px, card hover lift 2px, respect prefers-reduced-motion."
+  },
+  "accessibility": {
+    "contrast": "Text at least 4.5:1. Do not put muted gray text on tinted backgrounds below that.",
+    "focus": "Visible 2px navy focus ring on every interactive element.",
+    "semantics": "Real button and a elements, labels tied to inputs, alt text for every image (required field in CMS)."
+  }
+}

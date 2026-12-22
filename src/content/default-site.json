@@ -1,0 +1,3178 @@
+{
+  "$backend": "BUILD MODE: frontend first, mock data in src/api, no Supabase and no Lovable Cloud. Read docs/00-ARCHITECTURE.md. Words like table, RPC, view, trigger, RLS, Edge Function, bucket and SQL in this file mean the matching mock api function described in its section 4. Screens, fields, rules and numbers stay exactly as written.",
+  "$note": "Public website spec for Smart Water & Technologies. Content comes from the company's corporate profile. Copy this file to src/content/default-site.json and seed the mock CMS data from it on first run. Every text and every image below must be editable from the admin CMS (see 04-cms.json). Items marked sample:true are demo content the client replaces later.",
+  "site": {
+    "name": "Smart Water & Technologies",
+    "tagline": "Your Readiness, Our Mission",
+    "descriptor": "Water Treatment Solutions",
+    "domain": "www.smartwater.example",
+    "language": "en",
+    "phone": "+880 1865562283",
+    "email": "info@smartwater.example",
+    "offices": [
+      {
+        "id": "dhaka",
+        "label": "Dhaka Office",
+        "address": "Pritom Zaman Tower, Level-10 (10th floor), 37/2 Box Culvert Road, Purana Paltan, Dhaka-1000"
+      },
+      {
+        "id": "chattogram",
+        "label": "Chattogram Office",
+        "address": "1742, Agrabad Shopping Complex (2nd Floor), S.K. Mujib Road, Agrabad, Chattogram"
+      }
+    ],
+    "special_note": "We are also authorized for defence & aviation support",
+    "social": {
+      "facebook": "",
+      "linkedin": "",
+      "youtube": "",
+      "whatsapp": "8801865562283"
+    },
+    "seo_defaults": {
+      "title_suffix": " | Smart Water & Technologies - Water Treatment Solutions Bangladesh",
+      "description": "Smart Water & Technologies designs and supplies RO, ETP, STP, IRP, DM and ZLD water treatment plants, membranes, filter media, chemicals and spare parts in Bangladesh. Offices in Dhaka and Chattogram."
+    }
+  },
+  "navigation": {
+    "top_bar": {
+      "show": false,
+      "left": "Water Treatment Solutions",
+      "right": [
+        "+880 1865562283",
+        "info@smartwater.example"
+      ]
+    },
+    "header": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Products & Services",
+        "href": "/products",
+        "children": [
+          {
+            "label": "Systems & Plants",
+            "href": "/products/systems-and-plants"
+          },
+          {
+            "label": "Filtration Media & Chemicals",
+            "href": "/products/filtration-media-and-chemicals"
+          },
+          {
+            "label": "Membranes",
+            "href": "/products/membranes"
+          },
+          {
+            "label": "Components & Spare Parts",
+            "href": "/products/components-and-spare-parts"
+          }
+        ]
+      },
+      {
+        "label": "Brands",
+        "href": "/brands"
+      },
+      {
+        "label": "Industries",
+        "href": "/industries"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "header_cta": {
+      "label": "Get a Quote",
+      "href": "/request-quote"
+    },
+    "footer_groups": [
+      {
+        "title": "Quick Links",
+        "links": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About Us",
+            "href": "/about"
+          },
+          {
+            "label": "Products & Services",
+            "href": "/products"
+          },
+          {
+            "label": "Brands",
+            "href": "/brands"
+          },
+          {
+            "label": "Industries",
+            "href": "/industries"
+          },
+          {
+            "label": "Projects",
+            "href": "/projects"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        ]
+      },
+      {
+        "title": "Our Products",
+        "links": [
+          {
+            "label": "Water Treatment Plant",
+            "href": "/products/systems-and-plants"
+          },
+          {
+            "label": "Filtration Media & Chemicals",
+            "href": "/products/filtration-media-and-chemicals"
+          },
+          {
+            "label": "Membranes & Spare Parts",
+            "href": "/products/membranes"
+          },
+          {
+            "label": "Cartridge Filters & Housing",
+            "href": "/products/components-and-spare-parts"
+          },
+          {
+            "label": "Pumps, Valves & Fittings",
+            "href": "/products/components-and-spare-parts"
+          },
+          {
+            "label": "Instruments",
+            "href": "/products/components-and-spare-parts"
+          }
+        ]
+      }
+    ],
+    "footer_bottom": {
+      "copyright": "© 2026 Smart Water & Technologies. All rights reserved.",
+      "extra": "We are also authorized for defence & aviation support"
+    },
+    "ui": {
+      "menu": "Open menu",
+      "close_menu": "Close menu",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "learn_more": "Learn more",
+      "view_all": "View all",
+      "coming_soon": "More details coming soon.",
+      "contact_team": "Contact our team",
+      "request_quote": "Request a Quote",
+      "next": "Continue",
+      "back": "Back",
+      "submit_quote": "Submit request",
+      "select_option": "Select an option",
+      "specifications": "Specifications",
+      "applications": "Applications",
+      "accessories": "Accessories",
+      "gallery": "Gallery",
+      "overview": "Overview",
+      "all_projects": "All projects",
+      "no_projects": "No projects in this category.",
+      "selected_product": "Selected product",
+      "reference": "Reference",
+      "another_inquiry": "Send another inquiry",
+      "attachment_hint": "PDF, JPG or PNG · Up to 10 MB",
+      "open_map": "View on map",
+      "home": "Home",
+      "products": "Products & Services",
+      "projects": "Projects",
+      "contact_us": "Contact Us",
+      "skip": "Skip to content",
+      "search": "Search the website",
+      "search_placeholder": "Search pages and products…",
+      "no_results": "No matching pages.",
+      "back_to_top": "Back to top"
+    },
+    "footer_about": "Smart Water & Technologies provides complete water treatment solutions, products and services with trusted global brands."
+  },
+  "image_policy": {
+    "rule": "Every image slot has an image_prompt. On first build, generate each image with Lovable's image generation (photorealistic, bright, clean industrial look, no text, no logos, no people's faces in close-up) and save the image file into public/demo/ and register it in the cms_media seed with alt text. If generation is not possible, render the <DemoImage> component: a brand gradient (teal to navy) block with a line icon and the slot name, same aspect ratio. Admin can replace any image from the CMS at any time.",
+    "demo_image_component": "DemoImage({ aspect, label, icon }) renders linear-gradient(135deg,#E2F1F8,#E6EFFA) with a centered 48px stroke icon (lucide) in #0A6E9B and a small caption. Never leave an empty gray box.",
+    "default_alt_rule": "alt is required in the CMS image field. Default to the slot's alt below."
+  },
+  "pages": [
+    {
+      "slug": "/",
+      "id": "home",
+      "title": "Water Treatment Solutions in Bangladesh",
+      "seo": {
+        "description": "Design, supply and support of RO, ETP, STP, IRP, DM and ZLD plants, membranes, media, chemicals and spare parts from 100+ brands."
+      },
+      "sections": [
+        {
+          "id": "home-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": false,
+            "headline": "Complete [[Water Treatment]] Solutions",
+            "subtitle": "For a Cleaner, Safer and Healthier Tomorrow",
+            "text": "Smart Water & Technologies provides complete water treatment and filtration solutions for industries, commercial projects and communities with trusted global brands and expert support.",
+            "photo": {
+              "url": "/demo/premium-ro.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "hero_main"
+            },
+            "show_wave": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": [
+              {
+                "icon": "droplet",
+                "text": "Pure Water Better Health"
+              },
+              {
+                "icon": "cog",
+                "text": "Advanced Technology"
+              },
+              {
+                "icon": "leaf",
+                "text": "Sustainable Future"
+              }
+            ],
+            "primary": {
+              "label": "Explore Our Solutions",
+              "href": "/products"
+            },
+            "secondary": {
+              "label": "Contact Us",
+              "href": "/contact"
+            },
+            "slides": [
+              {
+                "photo": {
+                  "url": "/demo/premium-ro.jpg",
+                  "alt": "Industrial ro water treatment equipment in a dark showroom",
+                  "slot": "hero_slide_1"
+                },
+                "headline": "Complete [[Water Treatment]] Solutions",
+                "subtitle": "For a Cleaner, Safer and Healthier Tomorrow",
+                "text": "Smart Water & Technologies provides complete water treatment and filtration solutions for industries, commercial projects and communities with trusted global brands and expert support."
+              },
+              {
+                "photo": {
+                  "url": "/demo/premium-filtration.jpg",
+                  "alt": "Industrial filtration water treatment equipment in a dark showroom",
+                  "slot": "hero_slide_2"
+                },
+                "headline": "Precision [[Filtration]] Systems",
+                "subtitle": "Engineered for Reliable Process Water",
+                "text": "Filtration systems and treatment vessels selected to match your raw water quality and operating requirements."
+              },
+              {
+                "photo": {
+                  "url": "/demo/premium-desalination.jpg",
+                  "alt": "Industrial desalination water treatment equipment in a dark showroom",
+                  "slot": "hero_slide_3"
+                },
+                "headline": "Sea Water [[Desalination]] Systems",
+                "subtitle": "Fresh Water From Sea and Brackish Sources",
+                "text": "Desalination plants for coastal industries, ships and communities with energy recovery and corrosion-resistant materials."
+              },
+              {
+                "photo": {
+                  "url": "/demo/premium-treatment.jpg",
+                  "alt": "Industrial treatment water treatment equipment in a dark showroom",
+                  "slot": "hero_slide_4"
+                },
+                "headline": "Advanced [[Water Treatment]] Systems",
+                "subtitle": "Process Water, Purification and Reuse",
+                "text": "Integrated treatment equipment and technical support for industrial and commercial water applications."
+              },
+              {
+                "photo": {
+                  "url": "/demo/premium-components.jpg",
+                  "alt": "Industrial components water treatment equipment in a dark showroom",
+                  "slot": "hero_slide_5"
+                },
+                "headline": "Membranes, Media & [[Spare Parts]]",
+                "subtitle": "100+ Global Brands, Ready Stock",
+                "text": "Genuine membranes, filter media, chemicals, pumps and valves delivered fast from our Dhaka and Chattogram warehouses."
+              }
+            ]
+          }
+        },
+        {
+          "id": "home-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "static",
+            "style": "circle",
+            "items": [
+              {
+                "icon": "settings",
+                "title": "Industrial Solutions",
+                "caption": "Custom water treatment plants for every industry"
+              },
+              {
+                "icon": "droplet",
+                "title": "Wide Product Range",
+                "caption": "Systems, components and consumables"
+              },
+              {
+                "icon": "users",
+                "title": "Global Brands",
+                "caption": "Trusted international product lines"
+              },
+              {
+                "icon": "headset",
+                "title": "Expert Support",
+                "caption": "Technical advice and after-sales service"
+              },
+              {
+                "icon": "leaf",
+                "title": "Sustainable Water",
+                "caption": "Innovative solutions for a better environment"
+              }
+            ]
+          }
+        },
+        {
+          "id": "home-about",
+          "type": "about_diamond",
+          "content": {
+            "eyebrow": "About Smart Water & Technologies",
+            "headline": "A Trusted Partner in Water Treatment Industry",
+            "body_1": "Smart Water & Technologies is a vibrant company with extensive experience in the water treatment industry. With an experienced team of sales, environment, chemical, mechanical and electrical engineers, we provide a wide variety of solutions for industries that require specific water quality.",
+            "body_2": "Our technologies and know-how in all water-related sectors guarantee our clients a cost-efficient and reliable water treatment & filtration solution. We support our clients with the best service by delivering all water treatment components, spare parts and consumables from global manufacturers.",
+            "button": {
+              "label": "Learn More About Us",
+              "href": "/about"
+            },
+            "photo_1": {
+              "url": "/demo/hero_diamond_2.webp",
+              "alt": "Aerial view of round treatment tanks",
+              "slot": "about_diamond_1"
+            },
+            "photo_2": {
+              "url": "/demo/sys_ro.webp",
+              "alt": "RO skids with blue frames",
+              "slot": "about_diamond_2"
+            },
+            "photo_3": {
+              "url": "/demo/hero_diamond_3.webp",
+              "alt": "White membrane vessels in a plant room",
+              "slot": "about_diamond_3"
+            },
+            "accent": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            }
+          }
+        },
+        {
+          "id": "home-ceo",
+          "type": "ceo_message",
+          "content": {
+            "eyebrow": "CEO Profile",
+            "title": "Message from the CEO",
+            "message": "At Smart Water & Technologies, our mission is to deliver reliable, innovative and sustainable water treatment solutions that create real value for our clients and communities. We are committed to quality, technology and long-term partnerships to ensure clean and safe water for a healthier future.",
+            "name": "Managing Director",
+            "role": "Managing Director & CEO",
+            "company": "Smart Water & Technologies",
+            "photo": {
+              "url": "",
+              "alt": "CEO photo placeholder",
+              "slot": "ceo_photo"
+            },
+            "signature": null,
+            "quote": "Your Readiness, Our Mission"
+          }
+        },
+        {
+          "id": "home-products",
+          "type": "card_grid_photo",
+          "content": {
+            "eyebrow": "Our Products & Services",
+            "headline": "Complete Range of Water Treatment Solutions",
+            "intro": "From complete plants to individual components, we provide reliable and cost-effective solutions for all your water treatment needs.",
+            "columns": "4+5",
+            "cards": [
+              {
+                "title": "Industrial & Commercial Water Treatment Plant",
+                "image": {
+                  "url": "/demo/sys_ro.webp",
+                  "alt": "Industrial & Commercial Water Treatment Plant",
+                  "slot": "sys_ro"
+                },
+                "href": "/products/systems-and-plants/commercial-and-industrial-water-treatment-plant"
+              },
+              {
+                "title": "Sea Water Desalination System",
+                "image": {
+                  "url": "/demo/sys_sea.webp",
+                  "alt": "Sea Water Desalination System",
+                  "slot": "sys_sea"
+                },
+                "href": "/products/systems-and-plants/sea-water-desalination-system"
+              },
+              {
+                "title": "Containerized & Movable Water Treatment System",
+                "image": {
+                  "url": "/demo/sys_container.webp",
+                  "alt": "Containerized & Movable Water Treatment System",
+                  "slot": "sys_container"
+                },
+                "href": "/products/systems-and-plants/containerized-and-movable-water-treatment-system"
+              },
+              {
+                "title": "Wastewater Treatment & Recycling Plant",
+                "image": {
+                  "url": "/demo/sys_etp.webp",
+                  "alt": "Wastewater Treatment & Recycling Plant",
+                  "slot": "sys_etp"
+                },
+                "href": "/products/systems-and-plants/wastewater-treatment-etp-stp"
+              },
+              {
+                "title": "Pharmaceutical Water Filtration System",
+                "image": {
+                  "url": "/demo/sys_pharma.webp",
+                  "alt": "Pharmaceutical Water Filtration System",
+                  "slot": "sys_pharma"
+                },
+                "href": "/products/systems-and-plants/pharmaceutical-water-filtration-systems"
+              },
+              {
+                "title": "Food & Beverage Water Treatment System",
+                "image": {
+                  "url": "/demo/sys_food.webp",
+                  "alt": "Food & Beverage Water Treatment System",
+                  "slot": "sys_food"
+                },
+                "href": "/products/systems-and-plants/food-and-beverage-water-treatment-systems"
+              },
+              {
+                "title": "Ultra-pure Water Filtration Systems",
+                "image": {
+                  "url": "/demo/sys_upw.webp",
+                  "alt": "Ultra-pure Water Filtration Systems",
+                  "slot": "sys_upw"
+                },
+                "href": "/products/systems-and-plants/ultra-pure-water-filtration-systems"
+              },
+              {
+                "title": "Rainwater Harvesting System",
+                "image": {
+                  "url": "/demo/sys_rain.webp",
+                  "alt": "Rainwater Harvesting System",
+                  "slot": "sys_rain"
+                },
+                "href": "/products/systems-and-plants/rainwater-harvesting-systems"
+              },
+              {
+                "title": "Zero Liquid Discharge Plant (ZLD)",
+                "image": {
+                  "url": "/demo/sys_zld.webp",
+                  "alt": "Zero Liquid Discharge Plant (ZLD)",
+                  "slot": "sys_zld"
+                },
+                "href": "/products/systems-and-plants/zero-liquid-discharge-plant"
+              }
+            ]
+          }
+        },
+        {
+          "id": "home-brands",
+          "type": "brand_wall",
+          "content": {
+            "eyebrow": "Global Brands We Supply",
+            "line": "We represent more than 100 international brands, providing genuine products with reliable support.",
+            "brands": [
+              {
+                "name": "DuPont",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Toray",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Toshiho",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Hydranautics",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Puran",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Purocarb",
+                "category": "Activated Carbon",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Puromangan",
+                "category": "Manganese Sand",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Micbac",
+                "category": "Filtration Media",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Water Carb",
+                "category": "Activated Carbon",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Thermex",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Lewatit",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Cubelite",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Aqualin",
+                "category": "RO Antiscalant & Cleaner",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-blue)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "home-stats",
+          "type": "stats_band",
+          "content": {
+            "items": [
+              {
+                "icon": "trophy",
+                "value": "5+",
+                "label": "Years of Experience"
+              },
+              {
+                "icon": "cog",
+                "value": "100+",
+                "label": "Global Brands"
+              },
+              {
+                "icon": "users",
+                "value": "500+",
+                "label": "Satisfied Clients"
+              },
+              {
+                "icon": "factory",
+                "value": "Multiple",
+                "label": "Industries Served"
+              }
+            ]
+          }
+        },
+        {
+          "id": "home-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Let's Build a Cleaner, Safer and Healthier Future Together",
+            "text": "Contact our team today to discuss your water treatment requirements.",
+            "button": {
+              "label": "Get a Free Consultation",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          },
+          "visible": false
+        }
+      ]
+    },
+    {
+      "slug": "/about",
+      "id": "about",
+      "title": "About Us",
+      "sections": [
+        {
+          "id": "about-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": true,
+            "headline": "About [[Us]]",
+            "subtitle": "Trusted Partner in Water Treatment Solutions",
+            "text": "Smart Water & Technologies delivers complete water treatment solutions, products and services with an experienced engineering team and trusted global brands.",
+            "photo": {
+              "url": "/demo/premium-filtration.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "about_hero"
+            },
+            "show_wave": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": []
+          }
+        },
+        {
+          "id": "about-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "static",
+            "style": "red-first",
+            "items": [
+              {
+                "icon": "gem",
+                "title": "Experienced Team",
+                "caption": "Engineers in sales, chemical, mechanical and electrical"
+              },
+              {
+                "icon": "settings",
+                "title": "Complete Solutions",
+                "caption": "From design to installation and service"
+              },
+              {
+                "icon": "globe",
+                "title": "Global Brands",
+                "caption": "100+ trusted international brands"
+              },
+              {
+                "icon": "handshake",
+                "title": "Customer Focus",
+                "caption": "Reliable support for every project"
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-company",
+          "type": "about_company",
+          "content": {
+            "eyebrow": "Our Company",
+            "headline": "A Reliable Partner for a [[Better Water Future]]",
+            "body_1": "Smart Water & Technologies is a vibrant company with extensive experience in the water treatment industry, serving industries, commercial buildings and communities across Bangladesh.",
+            "body_2": "With an experienced team of sales, environment, chemical, mechanical and electrical engineers, we provide a wide variety of solutions for industries that require specific water quality.",
+            "body_3": "Our technologies and know-how guarantee a cost-efficient and reliable solution, supported by genuine components, spare parts and consumables from global manufacturers.",
+            "button": {
+              "label": "Learn More About Us",
+              "href": "/contact"
+            },
+            "photo_1": {
+              "url": "/demo/web_office_building.webp",
+              "alt": "Smart Water & Technologies office building",
+              "slot": "about_building"
+            },
+            "photo_2": {
+              "url": "/demo/hero_diamond_3.webp",
+              "alt": "White membrane tubes",
+              "slot": "about_photo_2"
+            },
+            "photo_3": {
+              "url": "/demo/sys_ro.webp",
+              "alt": "Blue rack RO skids",
+              "slot": "about_photo_3"
+            }
+          }
+        },
+        {
+          "id": "about-ceo",
+          "type": "ceo_message",
+          "content": {
+            "eyebrow": "CEO Profile",
+            "title": "Message from the CEO",
+            "message": "At Smart Water & Technologies, our mission is to deliver reliable, innovative and sustainable water treatment solutions that create real value for our clients and communities. We are committed to quality, technology and long-term partnerships to ensure clean and safe water for a healthier future.",
+            "name": "Managing Director",
+            "role": "Managing Director & CEO",
+            "company": "Smart Water & Technologies",
+            "photo": {
+              "url": "/demo/web_ceo.webp",
+              "alt": "Managing Director of Smart Water & Technologies at his desk",
+              "slot": "ceo_photo"
+            },
+            "signature": null,
+            "quote": "Your Readiness, Our Mission"
+          }
+        },
+        {
+          "id": "about-stats",
+          "type": "stats_band",
+          "content": {
+            "items": [
+              {
+                "icon": "trophy",
+                "value": "5+",
+                "label": "Years of Experience"
+              },
+              {
+                "icon": "users",
+                "value": "500+",
+                "label": "Satisfied Clients"
+              },
+              {
+                "icon": "cog",
+                "value": "100+",
+                "label": "Global Brands"
+              },
+              {
+                "icon": "factory",
+                "value": "Multiple",
+                "label": "Industries Served"
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-values",
+          "type": "values_cards",
+          "content": {
+            "eyebrow": "Our Core Values",
+            "headline": "Our Mission, Vision & [[Values]]",
+            "intro": "We are guided by clear goals and strong values that help us deliver dependable water solutions.",
+            "cards": [
+              {
+                "icon": "target",
+                "title": "Our Mission",
+                "text": "To deliver reliable, innovative and sustainable water treatment solutions that create real value for our clients and communities."
+              },
+              {
+                "icon": "eye",
+                "title": "Our Vision",
+                "text": "To be the most trusted water treatment partner in Bangladesh, known for quality, technology and long-term support."
+              },
+              {
+                "icon": "gem",
+                "title": "Our Values",
+                "checklist": [
+                  "Quality and Reliability",
+                  "Customer Satisfaction",
+                  "Innovation and Technology",
+                  "Integrity and Transparency",
+                  "Sustainable Environment"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "about-facilities",
+          "type": "facility_gallery",
+          "content": {
+            "eyebrow": "Our Facilities & Operations",
+            "headline": "Our Office & Technical Facilities",
+            "photos": [
+              {
+                "url": "/demo/about_main.webp",
+                "alt": "Office and engineering team",
+                "slot": "facility_1"
+              },
+              {
+                "url": "/demo/tile_membrane.webp",
+                "alt": "Membrane storage",
+                "slot": "facility_2"
+              },
+              {
+                "url": "/demo/sys_pharma.webp",
+                "alt": "Stainless steel skids",
+                "slot": "facility_3"
+              },
+              {
+                "url": "/demo/item_c_instr.webp",
+                "alt": "Control panels and instruments",
+                "slot": "facility_4"
+              }
+            ],
+            "caption": "Modern office, storage and technical facilities to support every project."
+          }
+        },
+        {
+          "id": "about-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Let's Build a Cleaner, Safer and Healthier Future Together",
+            "text": "Contact our team today to discuss your water treatment requirements.",
+            "button": {
+              "label": "Get a Free Consultation",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          }
+        }
+      ],
+      "seo": {
+        "description": "A team of engineers delivering cost-efficient water treatment and filtration for every application."
+      }
+    },
+    {
+      "slug": "/products",
+      "id": "products",
+      "title": "Products & Services",
+      "sections": [
+        {
+          "id": "prod-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": true,
+            "headline": "Our Products [[& Services]]",
+            "subtitle": "Complete Water Treatment Solutions for All Industries",
+            "text": "Systems, filtration media, chemicals, membranes and spare parts from trusted global brands, backed by expert service.",
+            "photo": {
+              "url": "/demo/premium-components.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "products_hero"
+            },
+            "show_wave": false,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": []
+          }
+        },
+        {
+          "id": "prod-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "tabs",
+            "style": "circle",
+            "items": [
+              {
+                "icon": "factory",
+                "title": "System & Plants",
+                "caption": "",
+                "href": "#prod-systems"
+              },
+              {
+                "icon": "flask",
+                "title": "Filtration Media & Chemicals",
+                "caption": "",
+                "href": "#prod-media"
+              },
+              {
+                "icon": "wrench",
+                "title": "Components & Spare Parts",
+                "caption": "",
+                "href": "#prod-parts"
+              },
+              {
+                "icon": "headset",
+                "title": "Service & Support",
+                "caption": "",
+                "href": "/contact"
+              },
+              {
+                "icon": "boxes",
+                "title": "All Products",
+                "caption": "",
+                "href": "/products/systems-and-plants"
+              }
+            ]
+          }
+        },
+        {
+          "id": "prod-systems",
+          "type": "card_grid_photo",
+          "content": {
+            "eyebrow": "System & Plants",
+            "headline": "Water Treatment Systems & Plants",
+            "intro": "Complete systems designed, supplied and supported for industrial, commercial and community use.",
+            "columns": "3",
+            "link_label": "Learn More",
+            "cards": [
+              {
+                "title": "Commercial & Industrial Water Treatment Plant (IRP & RO Plant)",
+                "image": {
+                  "url": "/demo/sys_ro.webp",
+                  "alt": "Commercial & Industrial Water Treatment Plant (IRP & RO Plant)",
+                  "slot": "sys_ro"
+                },
+                "href": "/products/systems-and-plants/commercial-and-industrial-water-treatment-plant",
+                "text": "High quality water for factories, hotels, hospitals and buildings."
+              },
+              {
+                "title": "Sea Water Desalination System",
+                "image": {
+                  "url": "/demo/sys_sea.webp",
+                  "alt": "Sea Water Desalination System",
+                  "slot": "sys_sea"
+                },
+                "href": "/products/systems-and-plants/sea-water-desalination-system",
+                "text": "Seawater to drinking and process water, 98% salt rejection."
+              },
+              {
+                "title": "Containerized & Movable Water Treatment System",
+                "image": {
+                  "url": "/demo/sys_container.webp",
+                  "alt": "Containerized & Movable Water Treatment System",
+                  "slot": "sys_container"
+                },
+                "href": "/products/systems-and-plants/containerized-and-movable-water-treatment-system",
+                "text": "Mobile plants for sites, camps and industry."
+              },
+              {
+                "title": "Wastewater Treatment System (ETP, STP)",
+                "image": {
+                  "url": "/demo/sys_etp.webp",
+                  "alt": "Wastewater Treatment System (ETP, STP)",
+                  "slot": "sys_etp"
+                },
+                "href": "/products/systems-and-plants/wastewater-treatment-etp-stp",
+                "text": "Treat and reuse industrial and sewage water."
+              },
+              {
+                "title": "Pharmaceutical Water Filtration System",
+                "image": {
+                  "url": "/demo/sys_pharma.webp",
+                  "alt": "Pharmaceutical Water Filtration System",
+                  "slot": "sys_pharma"
+                },
+                "href": "/products/systems-and-plants/pharmaceutical-water-filtration-systems",
+                "text": "Purified water systems to pharma standards."
+              },
+              {
+                "title": "Food & Beverage Water Treatment System",
+                "image": {
+                  "url": "/demo/sys_food.webp",
+                  "alt": "Food & Beverage Water Treatment System",
+                  "slot": "sys_food"
+                },
+                "href": "/products/systems-and-plants/food-and-beverage-water-treatment-systems",
+                "text": "Safe process water for food and drinks."
+              },
+              {
+                "title": "Ultra-pure Water Filtration System (Softener, DM, EDI, MBR & MBBR)",
+                "image": {
+                  "url": "/demo/sys_upw.webp",
+                  "alt": "Ultra-pure Water Filtration System (Softener, DM, EDI, MBR & MBBR)",
+                  "slot": "sys_upw"
+                },
+                "href": "/products/systems-and-plants/ultra-pure-water-filtration-systems",
+                "text": "Ultra-pure and demineralized water."
+              },
+              {
+                "title": "Rainwater Harvesting System",
+                "image": {
+                  "url": "/demo/sys_rain.webp",
+                  "alt": "Rainwater Harvesting System",
+                  "slot": "sys_rain"
+                },
+                "href": "/products/systems-and-plants/rainwater-harvesting-systems",
+                "text": "Collect, filter and store rainwater."
+              },
+              {
+                "title": "Zero Liquid Discharge Plant (ZLD)",
+                "image": {
+                  "url": "/demo/sys_zld.webp",
+                  "alt": "Zero Liquid Discharge Plant (ZLD)",
+                  "slot": "sys_zld"
+                },
+                "href": "/products/systems-and-plants/zero-liquid-discharge-plant",
+                "text": "Recover water and leave no liquid waste."
+              }
+            ]
+          }
+        },
+        {
+          "id": "prod-media",
+          "type": "media_cards",
+          "content": {
+            "eyebrow": "Filtration Media & Chemicals",
+            "headline": "High-Quality Filtration Media & Chemicals",
+            "link_label": "View Products",
+            "cards": [
+              {
+                "title": "Activated Carbon",
+                "brands": "PUROCARB, MICBAC, WATER CARB",
+                "image": {
+                  "url": "/demo/item_carbon.webp",
+                  "alt": "Activated carbon granules",
+                  "slot": "media_carbon"
+                },
+                "href": "/products/filtration-media-and-chemicals"
+              },
+              {
+                "title": "Manganese Sand",
+                "brands": "PUROMANGAN, MICBAC, WATER CARB",
+                "image": {
+                  "url": "/demo/item_mnsand.webp",
+                  "alt": "Manganese sand media",
+                  "slot": "media_sand"
+                },
+                "href": "/products/filtration-media-and-chemicals"
+              },
+              {
+                "title": "Ion Exchange Resin",
+                "brands": "THERMEX, LEWATIT, CUBELITE, AQUALIN",
+                "image": {
+                  "url": "/demo/item_resin.webp",
+                  "alt": "Ion exchange resin beads",
+                  "slot": "media_resin"
+                },
+                "href": "/products/filtration-media-and-chemicals"
+              },
+              {
+                "title": "RO Antiscalant & Chemicals",
+                "brands": "CUBELITE, AQUALIN",
+                "image": {
+                  "url": "/demo/item_antiscalant.webp",
+                  "alt": "White antiscalant powder",
+                  "slot": "media_antiscalant"
+                },
+                "href": "/products/filtration-media-and-chemicals"
+              }
+            ]
+          }
+        },
+        {
+          "id": "prod-parts",
+          "type": "parts_strip",
+          "content": {
+            "eyebrow": "Components & Spare Parts",
+            "headline": "Water Treatment Components & Spare Parts",
+            "tiles": [
+              {
+                "label": "Membranes",
+                "image": {
+                  "url": "/demo/item_m_brackish.webp",
+                  "alt": "RO membrane element",
+                  "slot": "part_membrane"
+                },
+                "href": "/products/membranes"
+              },
+              {
+                "label": "Cartridge Filters",
+                "image": {
+                  "url": "/demo/item_c_cartridge.webp",
+                  "alt": "Cartridge filters",
+                  "slot": "part_cartridge"
+                },
+                "href": "/products/components-and-spare-parts"
+              },
+              {
+                "label": "Filter Housing",
+                "image": {
+                  "url": "/demo/item_c_house.webp",
+                  "alt": "Filter housing",
+                  "slot": "part_housing"
+                },
+                "href": "/products/components-and-spare-parts"
+              },
+              {
+                "label": "Pumps",
+                "image": {
+                  "url": "/demo/item_c_pump.webp",
+                  "alt": "Water pump",
+                  "slot": "part_pump"
+                },
+                "href": "/products/components-and-spare-parts"
+              },
+              {
+                "label": "FRP Tanks",
+                "image": {
+                  "url": "/demo/item_c_frp.webp",
+                  "alt": "FRP pressure tank",
+                  "slot": "part_frp"
+                },
+                "href": "/products/components-and-spare-parts"
+              },
+              {
+                "label": "Valves & Fittings",
+                "image": {
+                  "url": "/demo/item_c_valve.webp",
+                  "alt": "Valves and fittings",
+                  "slot": "part_valves"
+                },
+                "href": "/products/components-and-spare-parts"
+              },
+              {
+                "label": "Instruments",
+                "image": {
+                  "url": "/demo/item_c_instr.webp",
+                  "alt": "Water quality instruments",
+                  "slot": "part_instruments"
+                },
+                "href": "/products/components-and-spare-parts"
+              }
+            ]
+          }
+        },
+        {
+          "id": "prod-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Need a Custom Solution for Your Water Treatment Project?",
+            "text": "Our engineers will design the right system for your water source and capacity.",
+            "button": {
+              "label": "Get a Free Consultation",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          }
+        }
+      ],
+      "seo": {
+        "description": "Everything for water treatment, from plant design to the last fitting."
+      }
+    },
+    {
+      "slug": "/products/:category",
+      "id": "product-category",
+      "template": true,
+      "title": "Category page (dynamic)",
+      "description": "Lists items of one category from cms_catalog_items. Has page hero (category image), intro text, item cards (image, name, short text), spec chips and a 'Request a Quote' button on each item. Detail route: /products/:category/:item.",
+      "seed_categories": [
+        {
+          "slug": "systems-and-plants",
+          "title": "Systems & Plants",
+          "intro": "Commercial and industrial water and wastewater treatment systems, designed and supplied by Smart Water & Technologies.",
+          "items": [
+            {
+              "slug": "commercial-and-industrial-water-treatment-plant",
+              "title": "Commercial & Industrial Water Treatment Plant (IRP & RO)",
+              "summary": "Smart Water & Technologies is a leading edge commercial and industrial water treatment equipment designer and supplier.",
+              "body": "We design and supply commercial and industrial water treatment systems for schools, hotels, apartments, health care facilities, manufacturers and other higher volume water users needing high quality water. We continually invest in research and development to provide our customers the most efficient, innovative and environmentally friendly products and technology on the market.",
+              "extra": [
+                {
+                  "title": "Iron Removal Plant (IRP)",
+                  "text": "Iron removal is a technique used to remove excessive iron and manganese from water. It is normally done by mixing the water with air followed by sand filtration. Complex-bound iron and manganese, for example bound with humic acids, can be very difficult to remove. In this case oxidation with ozone can be a solution."
+                }
+              ],
+              "applications": [
+                "Schools",
+                "Hotels",
+                "Apartments",
+                "Health care facilities",
+                "Manufacturers"
+              ],
+              "image_slot": "item_ro",
+              "image_prompt": "Commercial RO plant with control panel and vessels in a clean plant room, photorealistic",
+              "image": {
+                "url": "/demo/item_ro.webp",
+                "slot": "item_ro",
+                "alt": "Commercial & Industrial Water Treatment Plant (IRP & RO)"
+              }
+            },
+            {
+              "slug": "sea-water-desalination-system",
+              "title": "Sea Water Desalination System",
+              "summary": "Containerized seawater desalination for drinking and process water.",
+              "specs": [
+                {
+                  "label": "Raw water",
+                  "value": "Seawater"
+                },
+                {
+                  "label": "Seawater TDS range",
+                  "value": "Deep sea"
+                },
+                {
+                  "label": "System salt rejection rate",
+                  "value": "98% minimum"
+                },
+                {
+                  "label": "Product water TDS",
+                  "value": "200-300 ppm"
+                },
+                {
+                  "label": "Containerized",
+                  "value": "Available"
+                }
+              ],
+              "applications": [
+                "Ship and yacht drinking water",
+                "Citizen drinking water",
+                "Steel factory production water",
+                "Power plant boiler water"
+              ],
+              "image_slot": "item_sea",
+              "image_prompt": "Containerized seawater desalination plant near the sea, photorealistic",
+              "image": {
+                "url": "/demo/item_sea.webp",
+                "slot": "item_sea",
+                "alt": "Sea Water Desalination System"
+              }
+            },
+            {
+              "slug": "containerized-and-movable-water-treatment-system",
+              "title": "Containerized & Movable Water Treatment System",
+              "summary": "Mobile water filtration for surface water, up to 520 GPM.",
+              "body": "Our mobile water filtration systems are one of the best methods of purifying surface water on the market. With rates up to 520 GPM, potable drinking water can be made for construction sites, temporary military camps and industrial use with ease. We have taken all the benefits of a mobile water filtration system and made them portable, so they can be moved to a new location when necessary or become a permanent installation. All our containerized systems are designed from the ground up with your needs and specifications in mind.",
+              "applications": [
+                "Construction sites",
+                "Temporary camps",
+                "Industrial use"
+              ],
+              "image_slot": "item_container",
+              "image_prompt": "Containerized movable water treatment unit at a construction site",
+              "image": {
+                "url": "/demo/item_container.webp",
+                "slot": "item_container",
+                "alt": "Containerized & Movable Water Treatment System"
+              }
+            },
+            {
+              "slug": "wastewater-treatment-etp-stp",
+              "title": "Wastewater Treatment Systems (ETP, STP) & Recycling",
+              "summary": "Effluent and sewage treatment plants, and wastewater recycling.",
+              "body": "Smart Water & Technologies has completed many wastewater projects successfully in different industries, including notable projects involving industrial parks, to meet required standards. Industries covered include paper, textiles, food and beverage, oil and gas, pharmaceutical and many others.",
+              "extra": [
+                {
+                  "title": "ETP",
+                  "text": "Effluent treatment is the process of removing contaminants from wastewater. It includes physical, biological and chemical processes. The aim is to release safe water to the environment so that it cannot harm it."
+                },
+                {
+                  "title": "STP",
+                  "text": "Sewage treatment plants run wastewater through multiple treatment stages. After preliminary filtration there are three main stages (primary, secondary and tertiary), with the third stage reserved for polishing."
+                }
+              ],
+              "accessories": [
+                "Chlorination",
+                "Dosing system",
+                "Bar screen chamber",
+                "Equalization and aeration tanks",
+                "Settling tanks",
+                "Sludge drying beds",
+                "Dual media filters"
+              ],
+              "image_slot": "item_etp",
+              "image_prompt": "Sewage treatment plant aerial view with aeration tank and settling tanks",
+              "image": {
+                "url": "/demo/item_etp.webp",
+                "slot": "item_etp",
+                "alt": "Wastewater Treatment Systems (ETP, STP) & Recycling"
+              }
+            },
+            {
+              "slug": "pharmaceutical-water-filtration-systems",
+              "title": "Pharmaceutical Water Filtration Systems",
+              "summary": "Water filtration systems for pharmaceutical manufacturing.",
+              "image_slot": "item_pharma",
+              "image_prompt": "Pharmaceutical water system with sanitary stainless piping in a clean room",
+              "image": {
+                "url": "/demo/item_pharma.webp",
+                "slot": "item_pharma",
+                "alt": "Pharmaceutical Water Filtration Systems"
+              }
+            },
+            {
+              "slug": "food-and-beverage-water-treatment-systems",
+              "title": "Food & Beverage Water Treatment Systems",
+              "summary": "Fruit juice and bottle factory complete solution.",
+              "extra": [
+                {
+                  "title": "Related equipment",
+                  "text": "Small bottle automatic washing, rinsing, filling and capping machine."
+                }
+              ],
+              "image_slot": "item_food",
+              "image_prompt": "Bottled water factory line with filling and capping machine",
+              "image": {
+                "url": "/demo/item_food.webp",
+                "slot": "item_food",
+                "alt": "Food & Beverage Water Treatment Systems"
+              }
+            },
+            {
+              "slug": "ultra-pure-water-filtration-systems",
+              "title": "Ultra-pure Water Filtration Systems (Softener, DM, EDI, MBR & MBBR)",
+              "summary": "Customized ultra-pure water systems for high-tech production.",
+              "body": "Smart Water & Technologies, as a professional water treatment company, provides customers the best water solution and engineering, as well as producing customized water treatment systems. Ultra-pure water is a very important part of industrial production of electronics, semiconductor, liquid-crystal display and photovoltaic. If the pure water quality is not stable or does not match the process water standard, it will affect the production process and its life.",
+              "applications": [
+                "Semiconductor material, PCB, IC",
+                "Chemical dilution water",
+                "Labs and pilot shops",
+                "Surface polishing of cars and electronics",
+                "Photoelectron products",
+                "Other high-tech products"
+              ],
+              "image_slot": "item_upw",
+              "image_prompt": "Ultra pure water treatment system with softener tanks and EDI unit",
+              "image": {
+                "url": "/demo/item_upw.webp",
+                "slot": "item_upw",
+                "alt": "Ultra-pure Water Filtration Systems (Softener, DM, EDI, MBR & MBBR)"
+              }
+            },
+            {
+              "slug": "rainwater-harvesting-systems",
+              "title": "Rainwater Harvesting Systems",
+              "summary": "Collection, filtration and reuse of rainwater.",
+              "image_slot": "item_rain",
+              "image_prompt": "Rainwater harvesting tank and filter at a building",
+              "image": {
+                "url": "/demo/item_rain.webp",
+                "slot": "item_rain",
+                "alt": "Rainwater Harvesting Systems"
+              }
+            },
+            {
+              "slug": "zero-liquid-discharge-plant",
+              "title": "Zero Liquid Discharge Plant (ZLD)",
+              "summary": "Remove all liquid waste from a system and reuse clean water.",
+              "body": "Zero Liquid Discharge (ZLD) is a treatment process whose goal is to remove all the liquid waste from a system. The focus of ZLD is to economically reduce wastewater and produce clean water that is suitable for reuse.",
+              "applications": [
+                "Cooling tower blowdown in heavy industry and power plants",
+                "Ion exchange regenerative streams, particularly in food and beverage processing",
+                "Flue gas desulfurization wet wastewater stream",
+                "Municipal potable water and wastewater streams",
+                "Process water reuse from agricultural, industrial and municipal streams",
+                "Industrial wastewater from textile, coal-to-chemical, food, dairy or battery industries"
+              ],
+              "image_slot": "item_zld",
+              "image_prompt": "Zero liquid discharge plant with evaporator and RO units",
+              "image": {
+                "url": "/demo/item_zld.webp",
+                "slot": "item_zld",
+                "alt": "Zero Liquid Discharge Plant (ZLD)"
+              }
+            },
+            {
+              "slug": "swimming-pool-systems",
+              "title": "Swimming Pool Water Systems",
+              "summary": "Filtration and disinfection for indoor and outdoor pools.",
+              "body": "There are various types of swimming pools. They differ in function (tropical swimming pool, sauna), size and conditions such as water temperature, cleaning system and water disinfection mechanism. A division can be made into indoor and outdoor pools, and between pools with a water recirculation system and pools with constant water refreshment. In circulation pools the water is recycled from a water purification system.",
+              "image_slot": "item_pool",
+              "image_prompt": "Hotel swimming pool with equipment room filtration system visible",
+              "image": {
+                "url": "/demo/item_pool.webp",
+                "slot": "item_pool",
+                "alt": "Swimming Pool Water Systems"
+              }
+            }
+          ]
+        },
+        {
+          "slug": "filtration-media-and-chemicals",
+          "title": "Filtration Media & Chemicals",
+          "intro": "Smart Water & Technologies has a diverse portfolio of filter media and adsorbents for multimedia filters (MMF): anthracite, sand, gravel, activated carbon, and special media for remineralization such as calcite, or specialty adsorbents such as arsenic removal. Consult our technical sales team to select the most efficient media for your filtration system.",
+          "items": [
+            {
+              "slug": "activated-carbon-and-anthracite",
+              "title": "Activated Carbon & Anthracite",
+              "brands": [
+                "Purocarb",
+                "Micbac",
+                "Water Carb"
+              ],
+              "image_slot": "item_carbon",
+              "image_prompt": "Activated carbon granules in a scoop, dark texture, studio",
+              "image": {
+                "url": "/demo/item_carbon.webp",
+                "slot": "item_carbon",
+                "alt": "Activated Carbon & Anthracite"
+              }
+            },
+            {
+              "slug": "manganese-sand",
+              "title": "Manganese Sand",
+              "brands": [
+                "Puromangan",
+                "Micbac",
+                "Water Carb"
+              ],
+              "image_slot": "item_mnsand",
+              "image_prompt": "Manganese greensand filter media in a bowl, dark brown granules",
+              "image": {
+                "url": "/demo/item_mnsand.webp",
+                "slot": "item_mnsand",
+                "alt": "Manganese Sand"
+              }
+            },
+            {
+              "slug": "ion-exchange-resin",
+              "title": "Ion Exchange Resin (Cation, Anion & Mixed Bed)",
+              "brands": [
+                "Tharmex",
+                "Lewatit",
+                "Cubelite",
+                "Aqualin"
+              ],
+              "image_slot": "item_resin",
+              "image_prompt": "Ion exchange resin beads, amber and golden spheres in a clear dish",
+              "image": {
+                "url": "/demo/item_resin.webp",
+                "slot": "item_resin",
+                "alt": "Ion Exchange Resin (Cation, Anion & Mixed Bed)"
+              }
+            },
+            {
+              "slug": "ro-antiscalant-and-cleaner",
+              "title": "RO Antiscalant & Cleaner",
+              "brands": [
+                "Cubelite",
+                "Aqualin"
+              ],
+              "image_slot": "item_antiscalant",
+              "image_prompt": "Blue chemical drums and canisters for RO antiscalant, warehouse",
+              "image": {
+                "url": "/demo/item_antiscalant.webp",
+                "slot": "item_antiscalant",
+                "alt": "RO Antiscalant & Cleaner"
+              }
+            },
+            {
+              "slug": "other-media",
+              "title": "Other media: zeolite, sand, gravel, calcite",
+              "image_slot": "item_media_other",
+              "image_prompt": "Display of filter sand, gravel, zeolite and calcite in clear containers",
+              "image": {
+                "url": "/demo/item_media_other.webp",
+                "slot": "item_media_other",
+                "alt": "Other media: zeolite, sand, gravel, calcite"
+              }
+            }
+          ]
+        },
+        {
+          "slug": "membranes",
+          "title": "Membranes",
+          "intro": "We provide Reverse Osmosis (RO) and Nano-filtration (NF) elements from 1.8 inch to 8 inch diameter for any water source (brackish water, sea water, tap water) and for industrial applications, municipal desalination, water re-use and residential drinking water devices. Our technical sales team provides the technical support to identify the best membrane solution for each application.",
+          "brands": [
+            "Puran",
+            "Toray",
+            "Hydranautics",
+            "DuPont",
+            "Toshio"
+          ],
+          "items": [
+            {
+              "slug": "brackish-water-ro-membrane",
+              "title": "High / Low Brackish Water RO Membrane",
+              "image_slot": "item_m_brackish",
+              "image_prompt": "Single 8 inch RO membrane element, white wrap, studio lighting",
+              "image": {
+                "url": "/demo/item_m_brackish.webp",
+                "slot": "item_m_brackish",
+                "alt": "High / Low Brackish Water RO Membrane"
+              }
+            },
+            {
+              "slug": "seawater-ro-membrane",
+              "title": "Seawater RO Membrane",
+              "image_slot": "item_m_sea",
+              "image_prompt": "Seawater RO membrane elements stacked, studio",
+              "image": {
+                "url": "/demo/item_m_sea.webp",
+                "slot": "item_m_sea",
+                "alt": "Seawater RO Membrane"
+              }
+            },
+            {
+              "slug": "nanofiltration-membrane",
+              "title": "Nano-Filtration Membrane",
+              "image_slot": "item_m_nf",
+              "image_prompt": "Nanofiltration membrane element close-up",
+              "image": {
+                "url": "/demo/item_m_nf.webp",
+                "slot": "item_m_nf",
+                "alt": "Nano-Filtration Membrane"
+              }
+            },
+            {
+              "slug": "fouling-resistant-membrane",
+              "title": "Fouling Resistant / Low Fouling Membrane",
+              "image_slot": "item_m_fouling",
+              "image_prompt": "RO membrane element cutaway showing spiral layers",
+              "image": {
+                "url": "/demo/item_m_fouling.webp",
+                "slot": "item_m_fouling",
+                "alt": "Fouling Resistant / Low Fouling Membrane"
+              }
+            },
+            {
+              "slug": "low-energy-membrane",
+              "title": "Low & Eco Low Energy Membrane",
+              "image_slot": "item_m_lowenergy",
+              "image_prompt": "Pair of RO membrane elements with green accent label, studio",
+              "image": {
+                "url": "/demo/item_m_lowenergy.webp",
+                "slot": "item_m_lowenergy",
+                "alt": "Low & Eco Low Energy Membrane"
+              }
+            },
+            {
+              "slug": "uf-and-other-membranes",
+              "title": "UF, Wastewater, Heat Sanitization, Flat Sheet & Domestic Membranes",
+              "image_slot": "item_m_other",
+              "image_prompt": "Assorted membrane products: UF module, flat sheet roll and domestic RO membrane",
+              "image": {
+                "url": "/demo/item_m_other.webp",
+                "slot": "item_m_other",
+                "alt": "UF, Wastewater, Heat Sanitization, Flat Sheet & Domestic Membranes"
+              }
+            }
+          ]
+        },
+        {
+          "slug": "components-and-spare-parts",
+          "title": "Components & Spare Parts",
+          "intro": "Water treatment plant spares, accessories and consumables from all main manufacturers.",
+          "items": [
+            {
+              "slug": "membrane-housing",
+              "title": "Membrane Housing",
+              "image_slot": "item_c_mhousing",
+              "image_prompt": "Stainless steel RO membrane housing with end caps, studio",
+              "image": {
+                "url": "/demo/item_c_mhousing.webp",
+                "slot": "item_c_mhousing",
+                "alt": "Membrane Housing"
+              }
+            },
+            {
+              "slug": "cartridge-filters-and-housing",
+              "title": "Cartridge Filters & Security Filter Housing",
+              "summary": "Micron cartridges including 0.22 micron filters.",
+              "image_slot": "item_c_cartridge",
+              "image_prompt": "Cartridge filters and a stainless security filter housing, studio",
+              "image": {
+                "url": "/demo/item_c_cartridge.webp",
+                "slot": "item_c_cartridge",
+                "alt": "Cartridge Filters & Security Filter Housing"
+              }
+            },
+            {
+              "slug": "frp-vessels-and-tanks",
+              "title": "FRP Vessels & Tanks",
+              "image_slot": "item_c_frp",
+              "image_prompt": "Blue FRP pressure vessels in a row, factory floor",
+              "image": {
+                "url": "/demo/item_c_frp.webp",
+                "slot": "item_c_frp",
+                "alt": "FRP Vessels & Tanks"
+              }
+            },
+            {
+              "slug": "pumps",
+              "title": "Pumps",
+              "image_slot": "item_c_pump",
+              "image_prompt": "Stainless steel multistage booster pump on a plinth, studio",
+              "image": {
+                "url": "/demo/item_c_pump.webp",
+                "slot": "item_c_pump",
+                "alt": "Pumps"
+              }
+            },
+            {
+              "slug": "valves-and-fittings",
+              "title": "Valves, Multi-Port Valves, Top & Bottom Filters",
+              "image_slot": "item_c_valve",
+              "image_prompt": "Multiport valve, ball valves and PVC fittings arranged on white",
+              "image": {
+                "url": "/demo/item_c_valve.webp",
+                "slot": "item_c_valve",
+                "alt": "Valves, Multi-Port Valves, Top & Bottom Filters"
+              }
+            },
+            {
+              "slug": "instruments",
+              "title": "Instruments",
+              "image_slot": "item_c_instr",
+              "image_prompt": "Pressure gauge, flow meter and TDS meter on white background",
+              "image": {
+                "url": "/demo/item_c_instr.webp",
+                "slot": "item_c_instr",
+                "alt": "Instruments"
+              }
+            },
+            {
+              "slug": "household-purifier-accessories",
+              "title": "Household Water Purifier Accessories",
+              "image_slot": "item_c_house",
+              "image_prompt": "Household RO purifier parts: membranes, pre-filters, tubing, fittings",
+              "image": {
+                "url": "/demo/item_c_house.webp",
+                "slot": "item_c_house",
+                "alt": "Household Water Purifier Accessories"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/industries",
+      "id": "industries",
+      "title": "Industries We Serve",
+      "sections": [
+        {
+          "id": "ind-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": true,
+            "headline": "Industries [[We Serve]]",
+            "subtitle": "Customized Water Treatment Solutions for Every Industry",
+            "text": "From factories to farms, we design water solutions that match your process, quality and budget.",
+            "photo": {
+              "url": "/demo/premium-treatment.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "industries_hero"
+            },
+            "show_wave": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": []
+          }
+        },
+        {
+          "id": "ind-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "static",
+            "style": "circle",
+            "items": [
+              {
+                "icon": "factory",
+                "title": "Industry-Specific Solutions",
+                "caption": "Designed for your process"
+              },
+              {
+                "icon": "droplet",
+                "title": "Better Water Quality",
+                "caption": "And process efficiency"
+              },
+              {
+                "icon": "globe",
+                "title": "Global Products",
+                "caption": "Proven technology"
+              },
+              {
+                "icon": "headset",
+                "title": "Technical Support",
+                "caption": "And after-sales service"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ind-grid",
+          "type": "industry_grid",
+          "content": {
+            "eyebrow": "Our Industries",
+            "headline": "Delivering Clean Water Solutions Across [[Diverse Industries]]",
+            "intro": "Every industry has different water needs. We provide the right technology for each one.",
+            "cards": [
+              {
+                "image": {
+                  "url": "/demo/ind_textile.webp",
+                  "alt": "Industrial & Manufacturing",
+                  "slot": "industry_ind_textile"
+                },
+                "icon": "factory",
+                "title": "Industrial & Manufacturing",
+                "text": "Process, boiler and cooling water for textile, garments and manufacturing plants.",
+                "href": "/industries/industrial-manufacturing",
+                "slug": "industrial-manufacturing",
+                "body": "Process, boiler and cooling water for textile, garments and manufacturing plants. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Process, boiler and cooling water for textile, garments and manufacturing plants."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Industrial & Manufacturing — demonstration project",
+                "project_text": "Demonstration scope for a industrial & manufacturing application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_textile.webp",
+                  "alt": "Industrial & Manufacturing",
+                  "slot": "industry_ind_textile"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Industrial & Manufacturing"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_textile.webp",
+                    "alt": "Industrial & Manufacturing",
+                    "slot": "industry_ind_textile"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Industrial & Manufacturing Water Solutions | Smart Water & Technologies",
+                  "description": "Process, boiler and cooling water for textile, garments and manufacturing plants."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/ind_food.webp",
+                  "alt": "Food & Beverage",
+                  "slot": "industry_ind_food"
+                },
+                "icon": "utensils",
+                "title": "Food & Beverage",
+                "text": "Safe, consistent water for beverages, dairy and food processing.",
+                "href": "/industries/food-beverage",
+                "slug": "food-beverage",
+                "body": "Safe, consistent water for beverages, dairy and food processing. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Safe, consistent water for beverages, dairy and food processing."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Food & Beverage — demonstration project",
+                "project_text": "Demonstration scope for a food & beverage application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_food.webp",
+                  "alt": "Food & Beverage",
+                  "slot": "industry_ind_food"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Food & Beverage"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_food.webp",
+                    "alt": "Food & Beverage",
+                    "slot": "industry_ind_food"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Food & Beverage Water Solutions | Smart Water & Technologies",
+                  "description": "Safe, consistent water for beverages, dairy and food processing."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/ind_pharma.webp",
+                  "alt": "Pharmaceutical",
+                  "slot": "industry_ind_pharma"
+                },
+                "icon": "pill",
+                "title": "Pharmaceutical",
+                "text": "Purified and WFI-ready water systems that meet pharma standards.",
+                "href": "/industries/pharmaceutical",
+                "slug": "pharmaceutical",
+                "body": "Purified and WFI-ready water systems that meet pharma standards. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Purified and WFI-ready water systems that meet pharma standards."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Pharmaceutical — demonstration project",
+                "project_text": "Demonstration scope for a pharmaceutical application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_pharma.webp",
+                  "alt": "Pharmaceutical",
+                  "slot": "industry_ind_pharma"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Pharmaceutical"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_pharma.webp",
+                    "alt": "Pharmaceutical",
+                    "slot": "industry_ind_pharma"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Pharmaceutical Water Solutions | Smart Water & Technologies",
+                  "description": "Purified and WFI-ready water systems that meet pharma standards."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/ind_marine.webp",
+                  "alt": "Sea Water & Marine",
+                  "slot": "industry_ind_marine"
+                },
+                "icon": "waves",
+                "title": "Sea Water & Marine",
+                "text": "Desalination for ships, offshore sites and coastal facilities.",
+                "href": "/industries/sea-water-marine",
+                "slug": "sea-water-marine",
+                "body": "Desalination for ships, offshore sites and coastal facilities. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Desalination for ships, offshore sites and coastal facilities."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Sea Water & Marine — demonstration project",
+                "project_text": "Demonstration scope for a sea water & marine application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_marine.webp",
+                  "alt": "Sea Water & Marine",
+                  "slot": "industry_ind_marine"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Sea Water & Marine"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_marine.webp",
+                    "alt": "Sea Water & Marine",
+                    "slot": "industry_ind_marine"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Sea Water & Marine Water Solutions | Smart Water & Technologies",
+                  "description": "Desalination for ships, offshore sites and coastal facilities."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/sys_etp.webp",
+                  "alt": "Wastewater Treatment",
+                  "slot": "industry_sys_etp"
+                },
+                "icon": "droplet",
+                "title": "Wastewater Treatment",
+                "text": "ETP and STP plants to treat, reuse and safely discharge water.",
+                "href": "/industries/wastewater-treatment",
+                "slug": "wastewater-treatment",
+                "body": "ETP and STP plants to treat, reuse and safely discharge water. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "ETP and STP plants to treat, reuse and safely discharge water."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Wastewater Treatment — demonstration project",
+                "project_text": "Demonstration scope for a wastewater treatment application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/sys_etp.webp",
+                  "alt": "Wastewater Treatment",
+                  "slot": "industry_sys_etp"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Wastewater Treatment"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/sys_etp.webp",
+                    "alt": "Wastewater Treatment",
+                    "slot": "industry_sys_etp"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Wastewater Treatment Water Solutions | Smart Water & Technologies",
+                  "description": "ETP and STP plants to treat, reuse and safely discharge water."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/ind_power.webp",
+                  "alt": "Power & Energy",
+                  "slot": "industry_ind_power"
+                },
+                "icon": "zap",
+                "title": "Power & Energy",
+                "text": "Demineralized and ultra-pure water for boilers and turbines.",
+                "href": "/industries/power-energy",
+                "slug": "power-energy",
+                "body": "Demineralized and ultra-pure water for boilers and turbines. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Demineralized and ultra-pure water for boilers and turbines."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Power & Energy — demonstration project",
+                "project_text": "Demonstration scope for a power & energy application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_power.webp",
+                  "alt": "Power & Energy",
+                  "slot": "industry_ind_power"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Power & Energy"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_power.webp",
+                    "alt": "Power & Energy",
+                    "slot": "industry_ind_power"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Power & Energy Water Solutions | Smart Water & Technologies",
+                  "description": "Demineralized and ultra-pure water for boilers and turbines."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/ind_hotel.webp",
+                  "alt": "Commercial & Residential",
+                  "slot": "industry_ind_hotel"
+                },
+                "icon": "building",
+                "title": "Commercial & Residential",
+                "text": "Clean water for hotels, hospitals, apartments and offices.",
+                "href": "/industries/commercial-residential",
+                "slug": "commercial-residential",
+                "body": "Clean water for hotels, hospitals, apartments and offices. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Clean water for hotels, hospitals, apartments and offices."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Commercial & Residential — demonstration project",
+                "project_text": "Demonstration scope for a commercial & residential application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/ind_hotel.webp",
+                  "alt": "Commercial & Residential",
+                  "slot": "industry_ind_hotel"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Commercial & Residential"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/ind_hotel.webp",
+                    "alt": "Commercial & Residential",
+                    "slot": "industry_ind_hotel"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Commercial & Residential Water Solutions | Smart Water & Technologies",
+                  "description": "Clean water for hotels, hospitals, apartments and offices."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/sys_container.webp",
+                  "alt": "Containerized & Mobile Solutions",
+                  "slot": "industry_sys_container"
+                },
+                "icon": "container",
+                "title": "Containerized & Mobile Solutions",
+                "text": "Plug-and-play plants for remote sites and emergencies.",
+                "href": "/industries/containerized-mobile-solutions",
+                "slug": "containerized-mobile-solutions",
+                "body": "Plug-and-play plants for remote sites and emergencies. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Plug-and-play plants for remote sites and emergencies."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Containerized & Mobile Solutions — demonstration project",
+                "project_text": "Demonstration scope for a containerized & mobile solutions application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/sys_container.webp",
+                  "alt": "Containerized & Mobile Solutions",
+                  "slot": "industry_sys_container"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Containerized & Mobile Solutions"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/sys_container.webp",
+                    "alt": "Containerized & Mobile Solutions",
+                    "slot": "industry_sys_container"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Containerized & Mobile Solutions Water Solutions | Smart Water & Technologies",
+                  "description": "Plug-and-play plants for remote sites and emergencies."
+                }
+              },
+              {
+                "image": {
+                  "url": "/demo/sys_rain.webp",
+                  "alt": "Agriculture & Irrigation",
+                  "slot": "industry_sys_rain"
+                },
+                "icon": "sprout",
+                "title": "Agriculture & Irrigation",
+                "text": "Rainwater harvesting and filtration for farms and irrigation.",
+                "href": "/industries/agriculture-irrigation",
+                "slug": "agriculture-irrigation",
+                "body": "Rainwater harvesting and filtration for farms and irrigation. A suitable treatment train begins with the source-water analysis, required water quality and daily demand. Our team can review these requirements and prepare an equipment scope for the application.",
+                "requirements": [
+                  "Source-water analysis and seasonal variation",
+                  "Required capacity and operating schedule",
+                  "Target water quality and installation space"
+                ],
+                "solutions": [
+                  {
+                    "title": "Water assessment",
+                    "text": "Review source water, process requirements and the treatment objective."
+                  },
+                  {
+                    "title": "System selection",
+                    "text": "Rainwater harvesting and filtration for farms and irrigation."
+                  },
+                  {
+                    "title": "Operation & maintenance",
+                    "text": "Plan replacement consumables, monitoring and ongoing technical support."
+                  }
+                ],
+                "project_title": "Agriculture & Irrigation — demonstration project",
+                "project_text": "Demonstration scope for a agriculture & irrigation application. Water assessment, treatment selection, installation planning and commissioning are included as illustrative project stages; this is not a completed customer project.",
+                "project_image": {
+                  "url": "/demo/sys_rain.webp",
+                  "alt": "Agriculture & Irrigation",
+                  "slot": "industry_sys_rain"
+                },
+                "project_facts": [
+                  {
+                    "label": "Sector",
+                    "value": "Agriculture & Irrigation"
+                  },
+                  {
+                    "label": "Project status",
+                    "value": "Illustrative scope"
+                  },
+                  {
+                    "label": "Capacity",
+                    "value": "Subject to water analysis"
+                  }
+                ],
+                "gallery": [
+                  {
+                    "url": "/demo/sys_rain.webp",
+                    "alt": "Agriculture & Irrigation",
+                    "slot": "industry_sys_rain"
+                  }
+                ],
+                "is_sample": true,
+                "seo": {
+                  "title": "Agriculture & Irrigation Water Solutions | Smart Water & Technologies",
+                  "description": "Rainwater harvesting and filtration for farms and irrigation."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ind-why",
+          "type": "why_choose",
+          "content": {
+            "eyebrow": "Why Choose Us for Your Industry",
+            "headline": "Your Industry, [[Our Expertise]]",
+            "items": [
+              {
+                "icon": "settings",
+                "title": "Customized Solutions",
+                "text": "Designed for your needs"
+              },
+              {
+                "icon": "money",
+                "title": "Reliable & Cost-Effective",
+                "text": "Lower running costs"
+              },
+              {
+                "icon": "globe",
+                "title": "Global Brands",
+                "text": "Genuine products"
+              },
+              {
+                "icon": "headset",
+                "title": "Expert Support",
+                "text": "Before and after sale"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ind-process",
+          "type": "process_steps",
+          "content": {
+            "eyebrow": "Our Work Process",
+            "headline": "From Analysis to Long-Term Support",
+            "steps": [
+              {
+                "icon": "clipboard",
+                "title": "Need Assessment",
+                "text": "Water analysis and site study"
+              },
+              {
+                "icon": "lightbulb",
+                "title": "Solution Design",
+                "text": "Right system and sizing"
+              },
+              {
+                "icon": "truck",
+                "title": "Supply & Installation",
+                "text": "Delivery, installation and commissioning"
+              },
+              {
+                "icon": "headset",
+                "title": "After-Sales Support",
+                "text": "Service, spares and AMC"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ind-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Looking for a Water Treatment Solution for Your Industry?",
+            "text": "Let's discuss your requirements and find the right solution.",
+            "button": {
+              "label": "Get a Free Consultation",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          }
+        }
+      ],
+      "seo": {
+        "description": "Solutions for industries that need a specific water quality"
+      }
+    },
+    {
+      "slug": "/brands",
+      "id": "brands",
+      "title": "Our Brands",
+      "sections": [
+        {
+          "id": "brands-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": true,
+            "headline": "Our Global [[Brands]]",
+            "subtitle": "Trusted Products for Reliable Water Treatment Solutions",
+            "text": "We supply genuine products from more than 100 international brands with local technical support in Bangladesh.",
+            "photo": {
+              "url": "/demo/premium-components.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "brands_hero"
+            },
+            "show_wave": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": []
+          }
+        },
+        {
+          "id": "brands-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "static",
+            "style": "circle",
+            "items": [
+              {
+                "icon": "globe",
+                "title": "100+ Global Brands",
+                "caption": "Trusted international manufacturers"
+              },
+              {
+                "icon": "shield-check",
+                "title": "Genuine Products",
+                "caption": "Original products with warranty"
+              },
+              {
+                "icon": "headset",
+                "title": "Technical Support",
+                "caption": "Selection and after-sales help"
+              },
+              {
+                "icon": "boxes",
+                "title": "One Stop Supply",
+                "caption": "Systems, parts and consumables"
+              }
+            ]
+          }
+        },
+        {
+          "id": "brands-explorer",
+          "type": "brand_explorer",
+          "content": {
+            "show_search": true,
+            "search_placeholder": "Search brand name…",
+            "all_label": "All Brands",
+            "categories": [
+              {
+                "label": "Membranes",
+                "icon": "layers"
+              },
+              {
+                "label": "Filtration Media & Chemicals",
+                "icon": "flask"
+              },
+              {
+                "label": "Cartridge Filters & Housing",
+                "icon": "filter"
+              },
+              {
+                "label": "Pumps",
+                "icon": "cog"
+              },
+              {
+                "label": "FRP Tanks",
+                "icon": "container"
+              },
+              {
+                "label": "Valves & Fittings",
+                "icon": "wrench"
+              },
+              {
+                "label": "Instruments",
+                "icon": "gauge"
+              },
+              {
+                "label": "Spare Parts",
+                "icon": "package"
+              },
+              {
+                "label": "Others",
+                "icon": "boxes"
+              }
+            ],
+            "eyebrow": "Our Brands",
+            "headline": "100+ Trusted [[Global Brands]]",
+            "text": "We work with leading manufacturers to bring you genuine products for every water treatment need.",
+            "badge_title": "Global Brands",
+            "badge_text": "Local Support",
+            "brands": [
+              {
+                "name": "DuPont",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Toray",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Toshiho",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Hydranautics",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Puran",
+                "category": "Membranes",
+                "group": "Membranes",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Purocarb",
+                "category": "Activated Carbon",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Puromangan",
+                "category": "Manganese Sand",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Micbac",
+                "category": "Filtration Media",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Water Carb",
+                "category": "Activated Carbon",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Thermex",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "Lewatit",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Cubelite",
+                "category": "Ion Exchange Resin",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Aqualin",
+                "category": "RO Antiscalant & Cleaner",
+                "group": "Filtration Media & Chemicals",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Pentair",
+                "category": "Filter Housing & Cartridges",
+                "group": "Cartridge Filters & Housing",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Grundfos",
+                "category": "Pumps",
+                "group": "Pumps",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "DAB",
+                "category": "Pumps",
+                "group": "Pumps",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "CNP",
+                "category": "Pumps",
+                "group": "Pumps",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "Fleck",
+                "category": "Control Valves",
+                "group": "Valves & Fittings",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Autotrol",
+                "category": "Control Valves",
+                "group": "Valves & Fittings",
+                "color": "var(--uh-teal)"
+              },
+              {
+                "name": "Hayward",
+                "category": "Pool & Water Treatment",
+                "group": "Others",
+                "color": "var(--uh-blue)"
+              },
+              {
+                "name": "GF",
+                "category": "Piping Systems",
+                "group": "Valves & Fittings",
+                "color": "var(--uh-ink)"
+              },
+              {
+                "name": "Victaulic",
+                "category": "Piping & Fittings",
+                "group": "Valves & Fittings",
+                "color": "var(--uh-red)"
+              },
+              {
+                "name": "WIKA",
+                "category": "Instruments",
+                "group": "Instruments",
+                "color": "var(--uh-navy)"
+              },
+              {
+                "name": "Endress+Hauser",
+                "category": "Instruments",
+                "group": "Instruments",
+                "color": "var(--uh-blue)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "brands-stats",
+          "type": "stats_band",
+          "content": {
+            "items": [
+              {
+                "icon": "globe",
+                "value": "100+",
+                "label": "Global Brands"
+              },
+              {
+                "icon": "boxes",
+                "value": "10,000+",
+                "label": "Product Variants"
+              },
+              {
+                "icon": "users",
+                "value": "500+",
+                "label": "Satisfied Clients"
+              },
+              {
+                "icon": "truck",
+                "value": "Reliable",
+                "label": "Supply & Support"
+              }
+            ]
+          }
+        },
+        {
+          "id": "brands-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Looking for a Specific Brand or Product?",
+            "text": "Our team is ready to help you find the right product for your water treatment project.",
+            "button": {
+              "label": "Contact Our Team",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          }
+        }
+      ],
+      "seo": {
+        "description": "We provide competitive alternative options for pricing, availability and shipment to meet your business priorities."
+      }
+    },
+    {
+      "slug": "/projects",
+      "id": "projects",
+      "title": "Projects",
+      "sections": [
+        {
+          "id": "proj-hero",
+          "type": "page_hero",
+          "content": {
+            "eyebrow": "Projects",
+            "headline": "Water and wastewater projects delivered"
+          }
+        },
+        {
+          "id": "proj-list",
+          "type": "project_grid",
+          "content": {
+            "source": "cms_projects",
+            "filter_chips": [
+              "All",
+              "RO & IRP",
+              "ETP & STP",
+              "Industrial",
+              "Hospitality"
+            ],
+            "sample": true,
+            "items": [
+              {
+                "title": "Effluent Treatment Plant, textile factory (sample)",
+                "category": "ETP & STP",
+                "location": "Gazipur",
+                "capacity": "[capacity]",
+                "summary": "Sample project. Replace with a real project from CMS.",
+                "image_slot": "proj_1",
+                "image_prompt": "Effluent treatment plant at a textile factory, aerial view",
+                "image": {
+                  "url": "/demo/proj_1.webp",
+                  "alt": "Effluent Treatment Plant, textile factory (sample)",
+                  "slot": "proj_1"
+                },
+                "slug": "textile-effluent-treatment"
+              },
+              {
+                "title": "RO plant, pharmaceutical (sample)",
+                "category": "RO & IRP",
+                "location": "Dhaka",
+                "capacity": "[capacity]",
+                "summary": "Sample project. Replace with a real project from CMS.",
+                "image_slot": "proj_2",
+                "image_prompt": "Pharmaceutical RO plant skid inside a clean plant room",
+                "image": {
+                  "url": "/demo/proj_2.webp",
+                  "alt": "RO plant, pharmaceutical (sample)",
+                  "slot": "proj_2"
+                },
+                "slug": "pharmaceutical-ro-plant"
+              },
+              {
+                "title": "Sewage Treatment Plant, resort (sample)",
+                "category": "Hospitality",
+                "location": "Cox's Bazar",
+                "capacity": "[capacity]",
+                "summary": "Sample project. Replace with a real project from CMS.",
+                "image_slot": "proj_3",
+                "image_prompt": "Compact sewage treatment plant at a seaside resort",
+                "image": {
+                  "url": "/demo/proj_3.webp",
+                  "alt": "Sewage Treatment Plant, resort (sample)",
+                  "slot": "proj_3"
+                },
+                "slug": "resort-sewage-treatment"
+              },
+              {
+                "title": "DM plant, steel works (sample)",
+                "category": "Industrial",
+                "location": "Chattogram",
+                "capacity": "[capacity]",
+                "summary": "Sample project. Replace with a real project from CMS.",
+                "image_slot": "proj_4",
+                "image_prompt": "Demineralization plant with resin columns at a steel plant",
+                "image": {
+                  "url": "/demo/proj_4.webp",
+                  "slot": "proj_4",
+                  "alt": "DM plant, steel works (sample)"
+                },
+                "slug": "steel-demineralization-plant"
+              }
+            ]
+          }
+        },
+        {
+          "id": "proj-cta",
+          "type": "cta_band",
+          "content": {
+            "reuse": "home-cta"
+          }
+        }
+      ],
+      "seo": {
+        "description": "Water and wastewater projects delivered"
+      }
+    },
+    {
+      "slug": "/contact",
+      "id": "contact",
+      "title": "Contact Us",
+      "sections": [
+        {
+          "id": "contact-hero",
+          "type": "hero_photo",
+          "content": {
+            "breadcrumb": true,
+            "headline": "Get in [[Touch]]",
+            "subtitle": "We are here to support your Water Treatment Needs",
+            "text": "Call, email or send us a message. Our technical sales team will respond quickly.",
+            "photo": {
+              "url": "/demo/premium-desalination.jpg",
+              "alt": "Premium industrial water treatment equipment",
+              "slot": "contact_hero"
+            },
+            "show_wave": true,
+            "wave": {
+              "url": "/demo/web_wave.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "wave_decor"
+            },
+            "theme": "dark",
+            "items": []
+          }
+        },
+        {
+          "id": "contact-hero-strip",
+          "type": "feature_strip",
+          "content": {
+            "mode": "static",
+            "style": "circle",
+            "items": [
+              {
+                "icon": "headset",
+                "title": "Expert Support",
+                "caption": "Talk to our engineers"
+              },
+              {
+                "icon": "clipboard",
+                "title": "Quotation Assistance",
+                "caption": "Fast, clear quotations"
+              },
+              {
+                "icon": "settings",
+                "title": "Technical Consultation",
+                "caption": "Right system for your water"
+              },
+              {
+                "icon": "handshake",
+                "title": "Long-Term Partnership",
+                "caption": "Service and spares for years"
+              }
+            ]
+          }
+        },
+        {
+          "id": "contact-main",
+          "type": "contact_form",
+          "content": {
+            "eyebrow": "Send Us a Message",
+            "headline": "Request a Quotation or Ask a Question",
+            "form": {
+              "title": "Request a Quotation or Ask a Question",
+              "fields": [
+                {
+                  "name": "full_name",
+                  "label": "Your Name",
+                  "type": "text",
+                  "required": true,
+                  "placeholder": "Enter your name"
+                },
+                {
+                  "name": "company",
+                  "label": "Company Name",
+                  "type": "text",
+                  "placeholder": "Enter company name"
+                },
+                {
+                  "name": "email",
+                  "label": "Email Address",
+                  "type": "email",
+                  "required": true,
+                  "placeholder": "Enter email address"
+                },
+                {
+                  "name": "phone",
+                  "label": "Phone Number",
+                  "type": "tel",
+                  "required": true,
+                  "placeholder": "Enter phone number"
+                },
+                {
+                  "name": "industry",
+                  "label": "Industry",
+                  "type": "select",
+                  "options": [
+                    "Industrial & Manufacturing",
+                    "Food & Beverage",
+                    "Pharmaceutical",
+                    "Sea Water & Marine",
+                    "Wastewater Treatment",
+                    "Power & Energy",
+                    "Commercial & Residential",
+                    "Agriculture & Irrigation",
+                    "Other"
+                  ]
+                },
+                {
+                  "name": "interest",
+                  "label": "Subject",
+                  "type": "select",
+                  "required": true,
+                  "options": [
+                    "Request a quotation",
+                    "Water treatment plant",
+                    "Membranes and spare parts",
+                    "Filtration media and chemicals",
+                    "Service and maintenance",
+                    "General question"
+                  ]
+                },
+                {
+                  "name": "message",
+                  "label": "Your Message",
+                  "type": "textarea",
+                  "required": true,
+                  "placeholder": "Tell us about your requirements"
+                }
+              ],
+              "submit_label": "Send Message",
+              "success_message": "Thank you. Our team will contact you shortly.",
+              "on_submit": "insert into website_inquiries and create a lead in crm_leads with source = 'Website' (see PRD section integration).",
+              "spam_protection": "Honeypot field + simple rate limit per phone or email inside api.inquiries.submit()."
+            }
+          }
+        },
+        {
+          "id": "contact-offices",
+          "type": "office_cards",
+          "content": {
+            "eyebrow": "Our Locations",
+            "headline": "Our Offices in Bangladesh",
+            "intro": "Visit us or call. We serve clients across the country.",
+            "offices": [
+              {
+                "label": "Dhaka Office",
+                "address": "Pritom Zaman Tower, Level-10 (10th floor), 37/2 Box Culvert Road, Purana Paltan, Dhaka-1000",
+                "phone": "+880 1865562283",
+                "email": "info@smartwater.example",
+                "hours": "Sat - Thu: 9:00 AM - 6:00 PM (Friday Closed)",
+                "photo": {
+                  "url": "/demo/web_office_building.webp",
+                  "alt": "Dhaka office building",
+                  "slot": "office_dhaka"
+                }
+              },
+              {
+                "label": "Chattogram Office",
+                "address": "1742, Agrabad Shopping Complex (2nd Floor), S.K. Mujib Road, Agrabad, Chattogram",
+                "phone": "+880 1865562283",
+                "email": "info@smartwater.example",
+                "hours": "Sat - Thu: 9:00 AM - 6:00 PM (Friday Closed)",
+                "photo": {
+                  "url": "/demo/proj_2.webp",
+                  "alt": "Chattogram project site",
+                  "slot": "office_ctg"
+                }
+              }
+            ],
+            "map_image": {
+              "url": "/demo/web_map.webp",
+              "alt": "Map of Bangladesh showing Dhaka and Chattogram offices",
+              "slot": "map_image"
+            },
+            "pins": [
+              {
+                "label": "Dhaka Office",
+                "x": 47,
+                "y": 47
+              },
+              {
+                "label": "Chattogram Office",
+                "x": 62,
+                "y": 73
+              }
+            ]
+          }
+        },
+        {
+          "id": "contact-cta",
+          "type": "cta_band",
+          "content": {
+            "headline": "Need a Customized Water Treatment Solution for Your Project?",
+            "text": "Share your water report and capacity. We will suggest the right system.",
+            "button": {
+              "label": "Get a Free Consultation",
+              "href": "/contact"
+            },
+            "image": {
+              "url": "/demo/web_droplet.webp",
+              "alt": "",
+              "decorative": true,
+              "slot": "cta_droplet"
+            }
+          }
+        },
+        {
+          "id": "contact-info",
+          "type": "info_cards",
+          "content": {
+            "eyebrow": "Contact Information",
+            "headline": "Additional Contact Information",
+            "cards": [
+              {
+                "icon": "phone",
+                "title": "Call Us",
+                "lines": [
+                  "+880 1865562283"
+                ]
+              },
+              {
+                "icon": "mail",
+                "title": "Email Us",
+                "lines": [
+                  "info@smartwater.example"
+                ]
+              },
+              {
+                "icon": "clock",
+                "title": "Working Hours",
+                "lines": [
+                  "Sat - Thu: 9:00 AM - 6:00 PM",
+                  "Friday Closed"
+                ]
+              },
+              {
+                "icon": "headset",
+                "title": "Follow Us",
+                "lines": [
+                  "Stay updated with our latest news"
+                ],
+                "social": true
+              }
+            ]
+          }
+        }
+      ],
+      "seo": {
+        "description": "Talk to our technical sales team"
+      }
+    },
+    {
+      "slug": "/request-quote",
+      "id": "request-quote",
+      "title": "Request a Quote",
+      "sections": [
+        {
+          "id": "rq-form",
+          "type": "quote_form",
+          "content": {
+            "headline": "Request a quotation",
+            "intro": "Tell us about your water and your requirement. We will recommend a system and send a detailed quotation.",
+            "steps": [
+              {
+                "title": "About you",
+                "fields": [
+                  "full_name",
+                  "company",
+                  "phone",
+                  "email",
+                  "city"
+                ]
+              },
+              {
+                "title": "Your water",
+                "fields": [
+                  {
+                    "name": "water_source",
+                    "label": "Water source",
+                    "type": "select",
+                    "options": [
+                      "Deep tube-well",
+                      "Surface water",
+                      "Seawater",
+                      "Municipal supply",
+                      "Wastewater / effluent",
+                      "Other"
+                    ]
+                  },
+                  {
+                    "name": "tds_ppm",
+                    "label": "TDS (ppm), if known",
+                    "type": "number"
+                  },
+                  {
+                    "name": "iron_ppm",
+                    "label": "Iron (ppm), if known",
+                    "type": "number"
+                  }
+                ]
+              },
+              {
+                "title": "Your requirement",
+                "fields": [
+                  {
+                    "name": "interest",
+                    "label": "System or product",
+                    "type": "select",
+                    "options": [
+                      "RO / IRP plant",
+                      "ETP / STP",
+                      "Pharmaceutical water",
+                      "Food and beverage water",
+                      "Ultra-pure / DM",
+                      "ZLD",
+                      "Membranes",
+                      "Media and chemicals",
+                      "Spare parts",
+                      "Other"
+                    ]
+                  },
+                  {
+                    "name": "capacity",
+                    "label": "Required capacity",
+                    "type": "text",
+                    "placeholder": "e.g. 10 m3/hr"
+                  },
+                  {
+                    "name": "target_date",
+                    "label": "Target date",
+                    "type": "date"
+                  },
+                  {
+                    "name": "message",
+                    "label": "Notes",
+                    "type": "textarea"
+                  },
+                  {
+                    "name": "attachment",
+                    "label": "Attach water test report (optional)",
+                    "type": "file",
+                    "accept": "pdf,jpg,png",
+                    "max_mb": 10
+                  }
+                ]
+              }
+            ],
+            "on_submit": "Create website_inquiries row (type = 'quote') + crm_leads row with source 'Website' and the survey data in notes. Store the attachment with api.media.upload (bucket name inquiry-files, kept in IndexedDB).",
+            "success_message": "Request received. We will contact you within one working day."
+          }
+        }
+      ],
+      "seo": {
+        "description": "Smart Water & Technologies designs and supplies RO, ETP, STP, IRP, DM and ZLD water treatment plants, membranes, filter media, chemicals and spare parts in Bangladesh. Offices in Dhaka and Chattogram."
+      }
+    }
+  ],
+  "seo": {
+    "per_page": "Each page has title, meta description, OG image fields in CMS.",
+    "structured_data": [
+      "Organization JSON-LD in layout",
+      "LocalBusiness JSON-LD for both offices on /contact",
+      "BreadcrumbList on detail pages"
+    ],
+    "technical": [
+      "Semantic h1 per page",
+      "Sitemap at /sitemap.xml (generated from published pages and catalog items)",
+      "robots.txt allows site, blocks /admin",
+      "Lazy-load below-the-fold images, width/height attributes set",
+      "Prefer WebP, max 2400px"
+    ]
+  },
+  "responsive_rules": [
+    "Header collapses to hamburger drawer under 1024px, CTA stays visible in the drawer.",
+    "Hero collage goes below the text on mobile and shows 3 diamonds.",
+    "Card grids: 3 / 2 / 1 columns.",
+    "Tables and spec lists stack into key-value cards under 640px.",
+    "Sticky bottom bar on mobile with Call and WhatsApp buttons."
+  ]
+}

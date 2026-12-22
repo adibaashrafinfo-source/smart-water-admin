@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UH Inventory Users and Settings</title>
+
+<link rel="stylesheet" href="../../css/uh.css">
+<link rel="stylesheet" href="../../css/inv.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+<div class="logo"><div class="logo-mark">UH</div><div><b>Smart Water & Technologies</b><span>Inventory · POS</span></div></div>
+<nav class="nav" aria-label="Main">
+<div class="nav-l">Sell</div>
+<a href="Dashboard.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+<a href="POS.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 10.5h10.6L20.5 8H6.5"/></svg>POS Sale</a>
+<a href="Invoice.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Invoices</a>
+<a href="Sales.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>Sales &amp; Returns</a>
+<div class="nav-l">Stock</div>
+<a href="Products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</a>
+<a href="Stock.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M8 21v-7h8v7"/></svg>Stock &amp; Warehouses</a>
+<a href="Purchase.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>Purchases</a>
+<div class="nav-l">Manage</div>
+<a href="Parties.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5A6 6 0 0 1 21.5 20"/></svg>Customers &amp; Suppliers</a>
+<a href="Reports.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Reports</a>
+<a href="Settings.html" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+</nav>
+<div class="side-foot">Dhaka &amp; Chattogram warehouses<br>Stock updates in real time</div>
+</aside>
+
+<div class="main">
+<header class="top">
+<label class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Search users, settings…" aria-label="Search"></label>
+<button class="sel" type="button">All warehouses <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<button class="ibtn" type="button" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg><span class="dot"></span></button>
+<div class="me"><div class="av r">AD</div><div><b>Admin</b><small>Head office</small></div></div>
+</header>
+
+<main class="content">
+<div class="ph">
+<div>
+<div class="eyebrow">11 · Users and Settings</div>
+<h1>Access and system setup</h1>
+<p>Decide who can sell, see purchase prices or change stock. Set warehouses, VAT, price lists and the invoice layout.</p>
+</div>
+<div class="acts"><button class="btn pri" type="button">+ Invite user</button></div>
+</div>
+
+<div class="tabs"><span class="tab on">Users and roles</span><span class="tab">Warehouses</span><span class="tab">Price lists and VAT</span><span class="tab">Invoice template</span><span class="tab">Payment methods</span><span class="tab">Activity log</span></div>
+
+<section class="card">
+<div class="ch"><h3>Team members</h3><span class="muted">Sample users</span></div>
+<div class="scroll">
+<table class="tbl tight">
+<thead><tr><th>User</th><th>Role</th><th>Warehouse</th><th>Last active</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><div class="who"><div class="av r">AD</div><div><b>Admin</b><small>Owner account</small></div></div></td><td>Admin</td><td>All</td><td>Just now</td><td><span class="b b-ok">Active</span></td></tr>
+<tr><td><div class="who"><div class="av">SM</div><div><b>Store manager</b><small>Dhaka</small></div></div></td><td>Store manager</td><td>Dhaka</td><td>20 min ago</td><td><span class="b b-ok">Active</span></td></tr>
+<tr><td><div class="who"><div class="av t">C1</div><div><b>Cashier 1</b><small>Dhaka counter</small></div></div></td><td>Cashier</td><td>Dhaka</td><td>1 hour ago</td><td><span class="b b-ok">Active</span></td></tr>
+<tr><td><div class="who"><div class="av t">C2</div><div><b>Cashier 2</b><small>Chattogram counter</small></div></div></td><td>Cashier</td><td>Chattogram</td><td>Yesterday</td><td><span class="b b-ok">Active</span></td></tr>
+<tr><td><div class="who"><div class="av">AC</div><div><b>Accounts</b><small>Head office</small></div></div></td><td>Accounts</td><td>All</td><td>3 days ago</td><td><span class="b b-gray">Invited</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="split">
+<div class="stack wide">
+<div class="card">
+<div class="ch"><h3>Role permissions</h3><span class="muted">Full · View · None</span></div>
+<div class="scroll">
+<table class="tbl" style="min-width:560px">
+<thead><tr><th>Module</th><th>Admin</th><th>Store mgr</th><th>Cashier</th><th>Accounts</th></tr></thead>
+<tbody>
+<tr><td><b>POS sale</b></td><td>Full</td><td>Full</td><td>Full</td><td>View</td></tr>
+<tr><td><b>Sale price</b></td><td>Full</td><td>Full</td><td>View</td><td>View</td></tr>
+<tr><td><b>Purchase price</b></td><td>Full</td><td>View</td><td><span class="b b-red">Hidden</span></td><td>View</td></tr>
+<tr><td><b>Purchases</b></td><td>Full</td><td>Full</td><td>None</td><td>Full</td></tr>
+<tr><td><b>Stock adjust, transfer</b></td><td>Full</td><td>Full</td><td>None</td><td>View</td></tr>
+<tr><td><b>Reports</b></td><td>Full</td><td>Own warehouse</td><td>None</td><td>Full</td></tr>
+<tr><td><b>Users and settings</b></td><td>Full</td><td>None</td><td>None</td><td>None</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Recent activity</h3><a class="lnk" href="Settings.html">Full log</a></div>
+<ul class="rows">
+<li><div class="g"><b>Admin changed the sale price of RO-MEM-8040</b><small>46,000 to 48,000 · today 09:20</small></div></li>
+<li><div class="g"><b>Store manager adjusted stock of UV-LAMP-40W</b><small>− 1, reason: damaged · 30 Oct</small></div></li>
+<li><div class="g"><b>Cashier 1 gave a discount of 2,000 on INV-2026-0412</b><small>Within allowed limit · today 11:40</small></div></li>
+</ul>
+</div>
+</div>
+
+<div class="stack narrow">
+<div class="card">
+<div class="ch"><h3>Warehouses</h3><button class="btn sm" type="button">+ Add</button></div>
+<ul class="rows">
+<li><div class="g"><b>Dhaka (main)</b><small>Head office store · 3 users</small></div><span class="b b-ok">Active</span></li>
+<li><div class="g"><b>Chattogram</b><small>Branch store · 2 users</small></div><span class="b b-ok">Active</span></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Price lists and VAT</h3></div>
+<ul class="rows">
+<li><div class="g"><b>Price lists</b><small>Retail, Dealer, Project</small></div><a class="lnk" href="Settings.html">Edit</a></li>
+<li><div class="g"><b>VAT rate</b><small>15% standard</small></div><a class="lnk" href="Settings.html">Edit</a></li>
+<li><div class="g"><b>Units</b><small>Piece, bag, kg, litre, set</small></div><a class="lnk" href="Settings.html">Edit</a></li>
+</ul>
+</div>
+<div class="card">
+<div class="ch"><h3>Invoice template</h3></div>
+<div class="stack" style="gap:12px">
+<div class="row"><div class="fld" style="flex:1 1 100px"><label for="iv1">Prefix</label><input class="in" id="iv1" value="INV-2026-"></div><div class="fld" style="flex:1 1 100px"><label for="iv2">Next number</label><input class="in" id="iv2" value="0413"></div></div>
+<div class="fld"><label for="iv3">Footer note</label><textarea class="in" id="iv3">Thank you for your business.</textarea></div>
+<label class="tg"><input type="checkbox" checked> Show amount in words</label>
+</div>
+</div>
+<div class="card">
+<div class="ch"><h3>Payment methods</h3></div>
+<label class="tg"><input type="checkbox" checked> Cash</label>
+<label class="tg"><input type="checkbox" checked> bKash</label>
+<label class="tg"><input type="checkbox" checked> Nagad</label>
+<label class="tg"><input type="checkbox" checked> Card</label>
+<label class="tg"><input type="checkbox" checked> Bank transfer</label>
+</div>
+</div>
+</section>
+
+<section class="ben">
+<div class="t">What this screen gives your business</div>
+<h2>Safe by design, simple to maintain</h2>
+<ul>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Cost stays private</b><span>Cashiers sell without ever seeing purchase prices.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Branch-wise access</b><span>Staff only work in their own warehouse.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>Full activity log</b><span>Price changes, discounts and stock edits are recorded.</span></div></li>
+<li><span class="ck"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><div><b>No developer needed</b><span>VAT, units and invoice layout are editable by admin.</span></div></li>
+</ul>
+</section>
+</main>
+</div>
+</div>
+
+
+</body>
+</html>
