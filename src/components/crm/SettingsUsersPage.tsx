@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useSuspenseQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { api, API_MODE } from "@/api";
@@ -7,7 +7,8 @@ import type { CrmMaster } from "@/api/mock/crm-ops";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { err, initials } from "@/components/inventory/shared";
 import { when } from "./common";
-import { PERMISSION_ROWS, levelOf } from "@/lib/rules/roles";
+import { PERMISSION_ROWS, levelOf, levelRank, SECTIONS, accessFor, sectionsFromAccess, isLoginId, type CrmScope, type SectionKey } from "@/lib/rules/roles";
+import type { MockUserPublic } from "@/api";
 
 const ROLES: { v: AppRole; l: string }[] = [
   { v: "admin", l: "Admin" }, { v: "sales_manager", l: "Sales Manager" }, { v: "sales_executive", l: "Sales Executive" }, { v: "engineer", l: "Engineer" },
@@ -18,28 +19,39 @@ const TABS = ["Users", "Roles and permissions", "Master data", "Notifications", 
 
 export function SettingsUsersPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Users");
-  const [invite, setInvite] = useState(false);
+  // null = closed, "new" = create, a user = edit that user.
+  const [form, setForm] = useState<MockUserPublic | "new" | null>(null);
   return (
     <>
       <div className="ph">
         <div><div className="eyebrow">11 · Users, Roles &amp; Settings</div><h1>Users and settings</h1><p>Who can see what, the lists your team picks from, alerts and a full activity log.</p></div>
-        <div className="acts"><button className="btn pri" type="button" onClick={() => setInvite(true)}>+ Invite user</button></div>
+        <div className="acts"><button className="btn pri" type="button" onClick={() => setForm("new")}>+ Create user</button></div>
       </div>
       <div className="tabs" role="tablist" style={{ flexWrap: "wrap" }}>{TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={`tab${tab === t ? " on" : ""}`} onClick={() => setTab(t)}>{t}</button>)}</div>
-      {tab === "Users" && <Users />}
+      {tab === "Users" && <Users onEdit={setForm} />}
       {tab === "Roles and permissions" && <Matrix />}
       {tab === "Master data" && <Master />}
       {tab === "Notifications" && <Notify />}
       {tab === "Activity log" && <Activity />}
-      {invite && <Invite onClose={() => setInvite(false)} />}
+      {form && <UserForm user={form === "new" ? undefined : form} onClose={() => setForm(null)} />}
     </>
   );
 }
 
-function Users() {
+/** What a user can open, in the words the admin ticks. Older role-based users may also have view-only sections. */
+function accessLabels(u: MockUserPublic, rows: Parameters<typeof accessFor>[1]) {
+  if (u.roles.includes("admin")) return ["Full admin"];
+  if (u.sections) return SECTIONS.filter((s) => u.sections!.includes(s.key)).map((s) => s.label);
+  const access = accessFor(u.roles, rows);
+  const full = sectionsFromAccess(access);
+  return SECTIONS.filter((s) => s.resources.some((r) => levelRank(access[r]) > 0)).map((s) => (full.includes(s.key) ? s.label : `${s.label} (view)`));
+}
+
+function Users({ onEdit }: { onEdit: (u: MockUserPublic) => void }) {
   const qc = useQueryClient();
   const { data: users } = useSuspenseQuery({ queryKey: ["settings", "users"], queryFn: () => api.users.list() });
   const { data: m } = useSuspenseQuery({ queryKey: ["crm", "master"], queryFn: () => api.settings.master() });
+  const { data: rows } = useSuspenseQuery({ queryKey: ["settings", "perm"], queryFn: () => api.permissions.matrix() });
   const br = (id?: string) => m.branches.find((b) => b.id === id)?.name ?? "All branches";
   async function toggle(id: string, is_active: boolean) { try { await api.users.update({ id, patch: { is_active } }); await qc.invalidateQueries({ queryKey: ["settings"] }); toast.success(is_active ? "User enabled" : "User disabled"); } catch (e) { err(e); } }
   async function resetPassword(id: string, name: string) {
@@ -48,17 +60,17 @@ function Users() {
     const temp = `Uh-${Array.from(bytes, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 8)}!`;
     try { await api.users.update({ id, patch: { password: temp } as never }); toast.success(`New password for ${name}: ${temp}`, { duration: 60000, description: "Shown once. Share it privately and ask them to change it from My profile." }); } catch (e) { err(e); }
   }
-  async function role(id: string, r: AppRole) { try { await api.users.update({ id, patch: { roles: [r] } }); await qc.invalidateQueries({ queryKey: ["settings"] }); toast.success("Role changed"); } catch (e) { err(e); } }
   return (
-    <div className="card"><div className="scroll"><table className="tbl" style={{ minWidth: 760 }}>
-      <thead><tr><th>User</th><th>Role</th><th>Branch</th><th>Last active</th><th>Status</th><th>Password</th></tr></thead>
+    <div className="card"><div className="scroll"><table className="tbl" style={{ minWidth: 900 }}>
+      <thead><tr><th>User</th><th>Designation</th><th>Access</th><th>Branch</th><th>Last active</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody>{users.map((u) => <tr key={u.id}>
         <td><div className="who"><div className="av">{u.avatar_url ? <img src={u.avatar_url} alt="" /> : initials(u.full_name)}</div><div><b>{u.full_name}</b><small>{u.email}</small></div></div></td>
-        <td><select className="in" aria-label={`Role for ${u.full_name}`} value={u.roles[0]} disabled={u.roles[0] === "admin"} onChange={(e) => role(u.id, e.target.value as AppRole)}>{ROLES.map((r) => <option key={r.v} value={r.v}>{r.l}</option>)}</select></td>
+        <td>{u.designation || roleName(u.roles[0])}</td>
+        <td><div className="row" style={{ flexWrap: "wrap", gap: 6 }}>{accessLabels(u, rows).map((l) => <span key={l} className="b b-navy">{l}</span>)}</div></td>
         <td>{u.roles.includes("admin") ? "All branches" : br(u.branch_id)}</td>
-        <td>{u.last_active_at ? when(u.last_active_at) : "Invited"}</td>
-        <td>{u.roles.includes("admin") ? <span className="b b-ok">Active</span> : <label className="tg"><input type="checkbox" checked={u.is_active} onChange={(e) => toggle(u.id, e.target.checked)} />{u.is_active ? (u.last_active_at ? "Active" : "Invited") : "Disabled"}</label>}</td>
-        <td><button className="btn" type="button" onClick={() => resetPassword(u.id, u.full_name)}>Reset</button></td>
+        <td>{u.last_active_at ? when(u.last_active_at) : "Not yet"}</td>
+        <td>{u.roles.includes("admin") ? <span className="b b-ok">Active</span> : <label className="tg"><input type="checkbox" checked={u.is_active} onChange={(e) => toggle(u.id, e.target.checked)} />{u.is_active ? "Active" : "Disabled"}</label>}</td>
+        <td><div className="row" style={{ gap: 8 }}><button className="btn" type="button" onClick={() => onEdit(u)}>Edit</button><button className="btn" type="button" onClick={() => resetPassword(u.id, u.full_name)}>Reset</button></div></td>
       </tr>)}</tbody>
     </table></div></div>
   );
@@ -72,7 +84,7 @@ function Matrix() {
   const tone = (l: string) => (l === "full" ? "b-ok" : l === "own" ? "b-teal" : l === "view" ? "b-navy" : "b-gray");
   return (
     <div className="card">
-      <div className="ch"><h3>Who can open what</h3><span className="muted">Pick a level for each role and each section</span></div>
+      <div className="ch"><h3>Who can open what</h3><span className="muted">For older role-based users. A user whose access was ticked under Users is not affected.</span></div>
       <div className="scroll"><table className="tbl" style={{ minWidth: 980 }}>
         <thead><tr><th>Section</th>{ROLES.map((r) => <th key={r.v}>{r.l}</th>)}</tr></thead>
         <tbody>{PERMISSION_ROWS.filter((row) => row.key !== "cms").map((row) => <tr key={row.key}><td><b>{row.label}</b><small style={{ display: "block" }} className="muted">{row.hint}</small></td>{ROLES.map((r) => { const l = level(r.v, row.key); return <td key={r.v}>{r.v === "admin" ? <span className="b b-ok">Full</span> : <select className={`b ${tone(l)}`} aria-label={`${row.label} for ${r.l}`} value={l === "hidden" ? "none" : l} onChange={(e) => set(r.v, row.key, e.target.value)}>
@@ -148,28 +160,119 @@ function Activity() {
   );
 }
 
-function Invite({ onClose }: { onClose: () => void }) {
+const DESIGNATIONS = ["Sales Executive", "Sales Manager", "Cashier", "Project Engineer", "Store Keeper", "Store Manager", "Purchase Officer", "Accounts Officer", "Accounts Manager"];
+
+function newPassword() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `Sw-${Array.from(bytes, (b) => b.toString(36).padStart(2, "0")).join("").slice(0, 8)}!`;
+}
+
+/** Create or edit a user: tick the sections, fill in the details, set the user ID and password. */
+function UserForm({ user, onClose }: { user?: MockUserPublic | undefined; onClose: () => void }) {
   const qc = useQueryClient();
   const { data: m } = useSuspenseQuery({ queryKey: ["crm", "master"], queryFn: () => api.settings.master() });
-  const [f, setF] = useState({ full_name: "", email: "", role: "sales_executive" as AppRole, branch_id: m.branches[0]?.id ?? "" });
-  const [pw, setPw] = useState("");
-  async function save() {
-    if (!f.full_name.trim() || !/\S+@\S+\.\S+/.test(f.email)) { toast.error("Enter name and a valid email."); return; }
-    try { const r = await api.users.invite({ full_name: f.full_name, email: f.email, roles: [f.role], branch_id: f.branch_id }); setPw(r.temp_password); await qc.invalidateQueries({ queryKey: ["settings"] }); } catch (e) { err(e); }
+  const { data: rows } = useSuspenseQuery({ queryKey: ["settings", "perm"], queryFn: () => api.permissions.matrix() });
+  const [admin, setAdmin] = useState(user?.roles.includes("admin") ?? false);
+  const [sections, setSections] = useState<SectionKey[]>(() => (user ? user.sections ?? sectionsFromAccess(accessFor(user.roles, rows)) : []));
+  const [crmScope, setCrmScope] = useState<CrmScope>(user?.roles.includes("sales_manager") ? "all" : "own");
+  const [f, setF] = useState({
+    full_name: user?.full_name ?? "", designation: user?.designation ?? "", phone: user?.phone ?? "",
+    branch_id: user?.branch_id ?? m.branches[0]?.id ?? "", warehouse_id: user?.warehouse_id ?? "",
+    email: user?.email ?? "", password: "",
+  });
+  const [showPw, setShowPw] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<{ id: string; password: string } | null>(null);
+  const set = (patch: Partial<typeof f>) => setF((x) => ({ ...x, ...patch }));
+  const toggle = (k: SectionKey) => setSections((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]));
+  const needsWarehouse = !admin && sections.some((k) => k === "pos" || k === "inventory" || k === "procurement");
+  const warehouseOfBranch = m.warehouses.find((w) => (w as { branch_id?: string }).branch_id === f.branch_id)?.id ?? m.warehouses[0]?.id ?? "";
+  const warehouse = f.warehouse_id || warehouseOfBranch;
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    if (!admin && !sections.length) return void toast.error("Tick at least one section.");
+    if (!f.full_name.trim()) return void toast.error("Enter the full name.");
+    if (!isLoginId(f.email.trim())) return void toast.error("User ID needs 3 or more letters or numbers without spaces, or an email address.");
+    if ((!user || f.password) && f.password.length < 8) return void toast.error("Password needs at least 8 characters.");
+    const details = { full_name: f.full_name.trim(), email: f.email.trim(), designation: f.designation.trim(), phone: f.phone.trim(), branch_id: f.branch_id, ...(needsWarehouse ? { warehouse_id: warehouse } : {}) };
+    const grant = admin ? { roles: ["admin" as AppRole] } : { roles: [] as AppRole[], sections, crm_scope: crmScope };
+    setBusy(true);
+    try {
+      if (user) {
+        await api.users.update({ id: user.id, patch: { ...details, ...grant, ...(f.password ? { password: f.password } : {}) } as never });
+        toast.success("Saved. The new access works the next time that person opens a page.");
+        onClose();
+      } else {
+        const r = await api.users.invite({ ...details, ...grant, password: f.password });
+        setDone({ id: r.user.email, password: f.password });
+      }
+      await qc.invalidateQueries({ queryKey: ["settings"] });
+    } catch (x) { err(x); } finally { setBusy(false); }
   }
+
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader><DialogTitle>Invite user</DialogTitle><DialogDescription>{pw ? "Share this one-time password with the new user. It is shown only once." : "The user signs in with a temporary password."}</DialogDescription></DialogHeader>
-        {pw ? <div className="card" style={{ boxShadow: "none", textAlign: "center", fontSize: 20, fontWeight: 600 }}>{pw}</div> : (
-          <div className="frm">
-            <div className="fld"><label htmlFor="iv-n">Full name</label><input id="iv-n" className="in" value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /></div>
-            <div className="fld"><label htmlFor="iv-e">Email</label><input id="iv-e" type="email" className="in" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-            <div className="fld"><label htmlFor="iv-r">Role</label><select id="iv-r" className="in" value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as AppRole })}>{ROLES.map((r) => <option key={r.v} value={r.v}>{r.l}</option>)}</select></div>
-            <div className="fld"><label htmlFor="iv-b">Branch</label><select id="iv-b" className="in" value={f.branch_id} onChange={(e) => setF({ ...f, branch_id: e.target.value })}>{m.branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></div>
-          </div>
+      <DialogContent className="uh-dlg sm:max-w-[640px] max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{done ? "Account created" : user ? `Edit ${user.full_name}` : "Create user"}</DialogTitle>
+          <DialogDescription>{done ? "Give this user ID and password to the person. The password is not shown again." : "Tick what this person may open. They see only those sections."}</DialogDescription>
+        </DialogHeader>
+        {done ? (
+          <>
+            <dl className="cred"><dt>User ID</dt><dd>{done.id}</dd><dt>Password</dt><dd>{done.password}</dd></dl>
+            <DialogFooter className="uh-dlg-foot">
+              <button className="btn" type="button" onClick={() => void navigator.clipboard?.writeText(`User ID: ${done.id}\nPassword: ${done.password}`).then(() => toast.success("Copied"))}>Copy</button>
+              <button className="btn pri" type="button" onClick={onClose}>Done</button>
+            </DialogFooter>
+          </>
+        ) : (
+          <form onSubmit={save} noValidate className="stack" style={{ gap: 14 }}>
+            <fieldset className="acc-set">
+              <legend>1. Access</legend>
+              <div className="acc-grid">
+                {SECTIONS.map((s) => (
+                  <label key={s.key} className={`acc-card${!admin && sections.includes(s.key) ? " on" : ""}`}>
+                    <input type="checkbox" checked={admin || sections.includes(s.key)} disabled={admin} onChange={() => toggle(s.key)} />
+                    <span><b>{s.label}</b><small>{s.hint}</small></span>
+                  </label>
+                ))}
+                <label className={`acc-card${admin ? " on" : ""}`}>
+                  <input type="checkbox" checked={admin} onChange={(e) => setAdmin(e.target.checked)} />
+                  <span><b>Full admin</b><small>Everything, including users and settings</small></span>
+                </label>
+              </div>
+              {!admin && sections.includes("crm") && (
+                <div className="fld" style={{ marginTop: 10 }}><label htmlFor="uf-scope">CRM records</label><select id="uf-scope" className="in" value={crmScope} onChange={(e) => setCrmScope(e.target.value as CrmScope)}><option value="own">Only their own leads and quotations</option><option value="all">The whole team's records, can approve discounts (manager)</option></select></div>
+              )}
+            </fieldset>
+            <fieldset className="acc-set">
+              <legend>2. Information</legend>
+              <div className="acc-fields">
+                <div className="fld"><label htmlFor="uf-n">Full name</label><input id="uf-n" className="in" autoComplete="off" value={f.full_name} onChange={(e) => set({ full_name: e.target.value })} /></div>
+                <div className="fld"><label htmlFor="uf-d">Designation</label><input id="uf-d" className="in" list="uf-designations" autoComplete="off" value={f.designation} onChange={(e) => set({ designation: e.target.value })} /><datalist id="uf-designations">{DESIGNATIONS.map((d) => <option key={d} value={d} />)}</datalist></div>
+                <div className="fld"><label htmlFor="uf-p">Phone</label><input id="uf-p" className="in" type="tel" autoComplete="off" value={f.phone} onChange={(e) => set({ phone: e.target.value })} /></div>
+                <div className="fld"><label htmlFor="uf-b">Branch</label><select id="uf-b" className="in" value={f.branch_id} onChange={(e) => set({ branch_id: e.target.value, warehouse_id: "" })}>{m.branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></div>
+                {needsWarehouse && <div className="fld"><label htmlFor="uf-w">Warehouse</label><select id="uf-w" className="in" value={warehouse} onChange={(e) => set({ warehouse_id: e.target.value })}>{m.warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</select></div>}
+              </div>
+            </fieldset>
+            <fieldset className="acc-set">
+              <legend>3. Sign-in</legend>
+              <div className="acc-fields">
+                <div className="fld"><label htmlFor="uf-id">User ID or email</label><input id="uf-id" className="in" autoComplete="off" autoCapitalize="none" placeholder="rahim01" value={f.email} onChange={(e) => set({ email: e.target.value })} /></div>
+                <div className="fld"><label htmlFor="uf-pw">{user ? "New password (optional)" : "Password"}</label><input id="uf-pw" className="in" type={showPw ? "text" : "password"} autoComplete="new-password" placeholder={user ? "Leave empty to keep" : "At least 8 characters"} value={f.password} onChange={(e) => set({ password: e.target.value })} /></div>
+              </div>
+              <div className="row" style={{ gap: 14 }}>
+                <button type="button" className="lnk" onClick={() => { set({ password: newPassword() }); setShowPw(true); }}>Make a password</button>
+                <button type="button" className="lnk" onClick={() => setShowPw((v) => !v)}>{showPw ? "Hide password" : "Show password"}</button>
+              </div>
+            </fieldset>
+            <DialogFooter className="uh-dlg-foot">
+              <button className="btn" type="button" onClick={onClose}>Cancel</button>
+              <button className="btn pri" type="submit" disabled={busy}>{user ? "Save changes" : "Create account"}</button>
+            </DialogFooter>
+          </form>
         )}
-        <DialogFooter>{pw ? <button className="btn pri" type="button" onClick={onClose}>Done</button> : <><button className="btn" type="button" onClick={onClose}>Cancel</button><button className="btn pri" type="button" onClick={save}>Send invite</button></>}</DialogFooter>
       </DialogContent>
     </Dialog>
   );

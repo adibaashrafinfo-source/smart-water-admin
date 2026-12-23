@@ -171,14 +171,17 @@ export function resourcesOfApi(group: string, fn: string): string[] | null {
     case "leads": return ["leads"];
     case "customers": return ["customers"];
     case "quotations": return /^public/.test(fn) ? null : ["quotations"];
-    case "surveys": return ["projects"];
+    // Customer and engineer names for pick lists: Tasks and Quotations need them too.
+    case "surveys": return fn === "options" ? CRM_ANY : ["projects"];
     case "projects": return fn === "markReceived" ? ["projects", "accounts"] : ["projects"];
     case "service": return ["service"];
     case "crm": return fn === "dashboard" ? CRM_ANY : null;
     case "reports": return fn === "crm" ? ["reports"] : ["inventory", "accounts"];
     case "purchases": case "suppliers": case "parties": return ["inventory", "procurement"];
     case "procurement": return ["procurement"];
-    case "products": case "stock": case "salesBook": case "forecast": case "invSettings": return ["inventory"];
+    // The read-only product list is also the item picker in quotations and service tickets.
+    case "products": return fn === "list" ? ["inventory", "quotations", "service"] : ["inventory"];
+    case "stock": case "salesBook": case "forecast": case "invSettings": return ["inventory"];
     case "inventory": return ["inventory", "pos"];
     case "sales": return fn === "publicView" ? null : ["inventory", "pos", "accounts"];
     case "pos": return ["pos"];
@@ -292,3 +295,40 @@ export function moduleOfPath(pathname: string): AdminModule {
   if (pathname.startsWith("/admin/settings")) return "settings";
   return "crm";
 }
+
+// ---------------------------------------------------------------------------------------------
+// Per-user access. The admin ticks sections when creating a user; the user sees those and nothing else.
+// The designation (job title) is only a label and never grants access.
+// ---------------------------------------------------------------------------------------------
+export type SectionKey = "pos" | "crm" | "projects" | "inventory" | "procurement" | "accounts";
+/** For CRM: does the user see only their own records, or the whole team's? */
+export type CrmScope = "own" | "all";
+
+export const SECTIONS: Array<{ key: SectionKey; label: string; hint: string; resources: string[]; role: AppRole }> = [
+  { key: "pos", label: "POS", hint: "Counter sale, invoices, customer dues", resources: ["pos"], role: "cashier" },
+  { key: "crm", label: "CRM", hint: "Leads, customers, quotations, tasks, reports", resources: ["leads", "customers", "quotations", "reports"], role: "sales_executive" },
+  { key: "projects", label: "Project management", hint: "Site surveys, projects, service and AMC", resources: ["projects", "service"], role: "engineer" },
+  { key: "inventory", label: "Inventory", hint: "Products, stock, purchases, sales", resources: ["inventory"], role: "store_manager" },
+  { key: "procurement", label: "Procurement", hint: "Purchase requests, orders, shipments, receiving", resources: ["procurement"], role: "store_manager" },
+  { key: "accounts", label: "Accounts", hint: "Sales and profit, expenses, salary, employees", resources: ["accounts", "employees"], role: "accounts" },
+];
+
+/** The role abilities that come with the ticked sections. */
+export function rolesForSections(sections: readonly SectionKey[], crmScope: CrmScope = "own"): AppRole[] {
+  const roles = SECTIONS.filter((s) => sections.includes(s.key)).map((s) => (s.key === "crm" && crmScope === "all" ? "sales_manager" : s.role));
+  return [...new Set(roles)];
+}
+
+/** Ticked sections are open; every other row is "none", whatever the role matrix says. */
+export function accessForSections(sections: readonly SectionKey[]): Access {
+  const open = new Set(SECTIONS.filter((s) => sections.includes(s.key)).flatMap((s) => s.resources));
+  return Object.fromEntries(PERMISSION_ROWS.map((r) => [r.key, open.has(r.key) ? "full" : "none"]));
+}
+
+/** Starting ticks when editing a user who still works from the role matrix: only what they can change today. */
+export function sectionsFromAccess(access: Access): SectionKey[] {
+  return SECTIONS.filter((s) => s.resources.some((r) => levelRank(access[r]) >= levelRank("own"))).map((s) => s.key);
+}
+
+/** Sign-in ID: an email address, or a short user ID such as "rahim01". */
+export const isLoginId = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || /^[a-z0-9][a-z0-9._-]{2,39}$/i.test(v);

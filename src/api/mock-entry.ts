@@ -73,7 +73,7 @@ function guarded<T extends Record<string, Record<string, unknown>>>(api: T): T {
       if (typeof fn !== "function") { out[group]![name] = fn; continue; }
       out[group]![name] = (...args: never[]) => {
         const u = sessionUser();
-        if (u && !u.roles.includes("admin") && !canUseResources(userAccess(u.roles), resourcesOfApi(group, name))) {
+        if (u && !u.roles.includes("admin") && !canUseResources(userAccess(u), resourcesOfApi(group, name))) {
           return Promise.reject(new ApiError("forbidden", "You do not have access to this section. Ask an admin."));
         }
         return (fn as Fn)(...args);
@@ -88,6 +88,6 @@ export const mockApi = guarded(rawApi);
 /** Synchronous session read for route guards (browser only). */
 export function mockSessionSnapshot(): { user_id: string; roles: import("./types").AppRole[]; access: import("./mock/model").AuthResult["access"] } | null {
   const u = currentUser();
-  return u ? { user_id: u.id, roles: effectiveRoles(u.roles), access: userAccess(u.roles) } : null;
+  return u ? { user_id: u.id, roles: effectiveRoles(u), access: userAccess(u) } : null;
 }
 export type MockApi = typeof mockApi;

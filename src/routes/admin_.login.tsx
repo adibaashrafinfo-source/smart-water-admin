@@ -68,7 +68,7 @@ function LoginPage() {
   async function onForgot() {
     setError(null);
     if (!email) {
-      setError("Enter your email first, then click Forgot password.");
+      setError("Enter your user ID or email first, then click Forgot password.");
       return;
     }
     await api.auth.requestPasswordReset({ email });
@@ -105,15 +105,15 @@ function LoginPage() {
             <header>
               <span className="swl-eyebrow">Welcome back</span>
               <h2>Sign in</h2>
-              <p>Use your company email. Your access depends on your role and branch.</p>
+              <p>Use the user ID and password your admin gave you.</p>
             </header>
             {error && <div className="swl-msg err" role="alert">{error}</div>}
             {notice && <div className="swl-msg ok" role="status">{notice}</div>}
             <div className="swl-field">
-              <label htmlFor="em">Email</label>
+              <label htmlFor="em">User ID or email</label>
               <div className="swl-input">
                 <Mail size={18} aria-hidden />
-                <input id="em" type="email" autoComplete="email" placeholder="name@smartwater.example" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <input id="em" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="User ID or email" value={email} onChange={(e) => setEmail(e.target.value)} required />
               </div>
             </div>
             <div className="swl-field">

@@ -44,7 +44,7 @@ export function ProfileDialog({ onClose }: { onClose: () => void }) {
         <DialogHeader><DialogTitle>My profile</DialogTitle><DialogDescription>Your photo shows in the top bar and on user lists.</DialogDescription></DialogHeader>
         <div className="profile-box">
           <div className="profile-av">{user?.avatar_url ? <img src={user.avatar_url} alt={`${user.full_name} profile photo`} /> : <span>{initials(user?.full_name ?? "U")}</span>}</div>
-          <div><b>{user?.full_name}</b><small>{user?.email}</small><small>{roles.map((r) => ROLE_LABELS[r]).join(", ")}</small></div>
+          <div><b>{user?.full_name}</b><small>{user?.email}</small><small>{user?.designation || roles.map((r) => ROLE_LABELS[r]).join(", ")}</small></div>
         </div>
         <form onSubmit={(e) => { e.preventDefault(); void changePassword(); }} style={{ display: "grid", gap: 8, marginTop: 14 }} autoComplete="off">
           <b style={{ fontSize: 13 }}>Change password</b>

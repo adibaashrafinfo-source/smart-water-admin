@@ -2,12 +2,12 @@ import { load, transaction, reset, exportJson, importJson } from "./db";
 import { ApiError, type AuditLog, type AuthResult, type InviteInput, type InviteResult, type Me, type MockUser, type MockUserPublic, type Notification, type Paged, type AuditFilters, type MasterData } from "./model";
 import { clearSession, currentUser, writeSession } from "./session";
 import { delay, requireRoles, requireUser, toPublic, uid } from "./util";
-import { canSeeCost } from "@/lib/rules/roles";
+import { canSeeCost, isLoginId, rolesForSections, type CrmScope, type SectionKey } from "@/lib/rules/roles";
 import { avatarError } from "@/lib/rules/profile";
 import { blobs } from "./blobs";
 import { runtime } from "./runtime";
 import { effectiveRoles, ensurePermissions, userAccess } from "./access";
-import type { RolePermissions } from "../types";
+import type { AppRole, RolePermissions } from "../types";
 
 function audit(draft: { audit_log: AuditLog[] }, actor: MockUser | null, action: string, entity: string, summary: string, entity_id?: string) {
   draft.audit_log.unshift({ id: uid("al"), actor_id: actor?.id, actor_name: actor?.full_name, action, entity, entity_id, summary, created_at: new Date().toISOString() });
@@ -18,7 +18,7 @@ export const auth = {
     await delay();
     const e = email.trim().toLowerCase();
     const user = load().users.find((u) => u.email.toLowerCase() === e);
-    if (!user || !(await runtime.verifyPassword(user.password, password))) throw new ApiError("invalid_credentials", "Email or password is not correct.");
+    if (!user || !(await runtime.verifyPassword(user.password, password))) throw new ApiError("invalid_credentials", "User ID or password is not correct.");
     if (!user.is_active) throw new ApiError("inactive", "This account is disabled. Ask an admin.");
     const session = { token: uid("sess"), user_id: user.id, remember, created_at: new Date().toISOString() };
     transaction((d) => {
@@ -28,7 +28,7 @@ export const auth = {
     });
     writeSession(session);
     ensurePermissions();
-    return { user: toPublic(user), roles: effectiveRoles(user.roles), access: userAccess(user.roles), session };
+    return { user: toPublic(user), roles: effectiveRoles(user), access: userAccess(user), session };
   },
   async logout() {
     await delay(100, 200);
@@ -39,7 +39,7 @@ export const auth = {
     const u = currentUser();
     if (!u) return null;
     ensurePermissions();
-    return { profile: toPublic(u), roles: effectiveRoles(u.roles), access: userAccess(u.roles), branch_id: u.branch_id, warehouse_id: u.warehouse_id };
+    return { profile: toPublic(u), roles: effectiveRoles(u), access: userAccess(u), branch_id: u.branch_id, warehouse_id: u.warehouse_id };
   },
   /** Any signed-in user may change their own profile photo (a small resized data URL), or remove it with null. */
   async updateAvatar({ dataUrl }: { dataUrl: string | null }): Promise<MockUserPublic> {
@@ -76,6 +76,16 @@ export const auth = {
   },
 };
 
+const checkPassword = (pw: string) => { if (pw.length < 8) throw new ApiError("weak_password", "Password needs at least 8 characters."); };
+
+/** Roles (and the ticked sections) for a user whose access is chosen section by section. */
+function sectionGrant(roles: AppRole[], sections: SectionKey[], crmScope?: CrmScope): { roles: AppRole[]; sections?: SectionKey[] } {
+  if (roles.includes("admin")) return { roles: ["admin"] };
+  const picked = rolesForSections(sections, crmScope);
+  if (!picked.length) throw new ApiError("invalid", "Tick at least one section.");
+  return { roles: picked, sections: [...new Set(sections)] };
+}
+
 export const users = {
   async list(): Promise<MockUserPublic[]> {
     await delay();
@@ -86,27 +96,44 @@ export const users = {
     await delay();
     const actor = requireRoles(["admin"]);
     const email = input.email.trim().toLowerCase();
-    if (load().users.some((u) => u.email.toLowerCase() === email)) throw new ApiError("duplicate", "A user with this email already exists.");
-    const temp_password = `Uh-${Math.random().toString(36).slice(2, 8)}!`;
-    const user: MockUser = { id: uid("u"), email, full_name: input.full_name, roles: input.roles, branch_id: input.branch_id, warehouse_id: input.warehouse_id, password: await runtime.hashPassword(temp_password), is_active: true, created_at: new Date().toISOString() };
+    if (!isLoginId(email)) throw new ApiError("invalid", "User ID needs 3 or more letters or numbers without spaces, or an email address.");
+    if (!input.full_name.trim()) throw new ApiError("invalid", "Enter the full name.");
+    if (load().users.some((u) => u.email.toLowerCase() === email)) throw new ApiError("duplicate", "This user ID is already taken.");
+    const grant = input.sections ? sectionGrant(input.roles, input.sections, input.crm_scope) : { roles: input.roles };
+    if (input.password) checkPassword(input.password);
+    const temp_password = input.password ? "" : `Uh-${Math.random().toString(36).slice(2, 8)}!`;
+    const user: MockUser = { id: uid("u"), email, full_name: input.full_name.trim(), ...grant, designation: input.designation?.trim() || undefined, phone: input.phone?.trim() || undefined, branch_id: input.branch_id, warehouse_id: input.warehouse_id, password: await runtime.hashPassword(input.password || temp_password), is_active: true, created_at: new Date().toISOString() };
     transaction((d) => {
       d.users.push(user);
-      audit(d, actor, "invite", "users", `Invited ${email} as ${input.roles.join(", ")}`, user.id);
+      audit(d, actor, "invite", "users", `Created ${email} with access: ${(grant.sections ?? grant.roles).join(", ")}`, user.id);
     });
     return { user: toPublic(user), temp_password };
   },
-  async update({ id, patch }: { id: string; patch: Partial<Omit<MockUserPublic, "id">> }): Promise<MockUserPublic> {
+  async update({ id, patch }: { id: string; patch: Partial<Omit<MockUserPublic, "id">> & { password?: string; crm_scope?: CrmScope } }): Promise<MockUserPublic> {
     await delay();
     const actor = requireRoles(["admin"]);
-    const { password: newPassword, ...rest } = patch as typeof patch & { password?: string };
+    const { password: newPassword, crm_scope, sections, ...rest } = patch;
+    if (newPassword) checkPassword(newPassword);
     const hashed = newPassword ? await runtime.hashPassword(newPassword) : undefined;
-    patch = rest;
+    const email = rest.email?.trim().toLowerCase();
+    if (email !== undefined) {
+      const taken = load().users.some((u) => u.id !== id && u.email.toLowerCase() === email);
+      if (taken) throw new ApiError("duplicate", "This user ID is already taken.");
+    }
     return transaction((d) => {
       const u = d.users.find((x) => x.id === id);
       if (!u) throw new ApiError("not_found", "User not found.");
+      if (email !== undefined && email !== u.email.toLowerCase()) { if (!isLoginId(email)) throw new ApiError("invalid", "User ID needs 3 or more letters or numbers without spaces, or an email address."); rest.email = email; }
+      const next = sections ? sectionGrant(rest.roles ?? [], sections, crm_scope) : rest.roles ? { roles: rest.roles } : null;
+      if (id === actor.id && ((next && !next.roles.includes("admin")) || rest.is_active === false)) throw new ApiError("forbidden", "You cannot remove your own admin access.");
       if (hashed) { u.password = hashed; audit(d, actor, "password_reset", "users", `Password reset for ${u.email}`, id); }
-      if (patch.roles && patch.roles.join() !== u.roles.join()) audit(d, actor, "role_change", "users", `${u.email}: ${u.roles.join(", ")} → ${patch.roles.join(", ")}`, id);
-      Object.assign(u, patch);
+      if (next) {
+        const before = (u.sections ?? u.roles).join(", ");
+        const after = (next.sections ?? next.roles).join(", ");
+        if (before !== after) audit(d, actor, "role_change", "users", `${u.email}: ${before} → ${after}`, id);
+      }
+      Object.assign(u, rest, next ?? {});
+      if (next && !next.sections) delete u.sections;
       return toPublic(u);
     });
   },

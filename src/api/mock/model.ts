@@ -1,5 +1,6 @@
 // Shapes stored in MockDB and returned by the api. snake_case so a MySQL API can return the same JSON later.
 import type { AppRole, Branches, Warehouses, RolePermissions } from "../types";
+import type { CrmScope, SectionKey } from "@/lib/rules/roles";
 import type { CmsSeed } from '../public-types';
 import type { CatalogStore, UploadResult } from '../catalog-types';
 import type { WebsiteInquiries, CrmLeads, CrmTasks } from '../types';
@@ -13,6 +14,10 @@ export interface MockUser {
   /** Phase 1 only: plain demo password. Phase 2 stores a hash on the server. */
   password: string;
   roles: AppRole[];
+  /** Job title shown on screen. It never grants access. */
+  designation?: string | undefined;
+  /** Sections ticked by the admin. When set, they decide what this user can open (not the role matrix). */
+  sections?: SectionKey[] | undefined;
   phone?: string | undefined;
   /** Small resized profile photo (data URL). Phase 2 stores a file URL instead. */
   avatar_url?: string | undefined;
@@ -90,6 +95,13 @@ export interface InviteInput {
   roles: AppRole[];
   branch_id?: string | undefined;
   warehouse_id?: string | undefined;
+  phone?: string | undefined;
+  designation?: string | undefined;
+  /** Per-user access. `roles` is then worked out from these (unless it contains "admin"). */
+  sections?: SectionKey[] | undefined;
+  crm_scope?: CrmScope | undefined;
+  /** Chosen by the admin. A temporary one is generated when empty. */
+  password?: string | undefined;
 }
 
 export interface InviteResult {

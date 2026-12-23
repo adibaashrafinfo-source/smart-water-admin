@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Menu, X, Bell, Boxes, Ship, Wallet, ChevronDown, LayoutDashboard, LogOut, Search, SlidersHorizontal, User, UserCircle } from "lucide-react";
 import { api } from "@/api";
 import { useAuth } from "@/hooks/useAuth";
-import { canAccessPath, moduleEntry, moduleOfPath, visibleModules, ROLE_LABELS, type AdminModule } from "@/lib/rules/roles";
+import { canAccessPath, levelRank, moduleEntry, moduleOfPath, visibleModules, ROLE_LABELS, type AdminModule } from "@/lib/rules/roles";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import logoAsset from "@/assets/uh-logo.png.asset.json";
@@ -46,6 +46,11 @@ function Sidebar({ mod, open: drawerOpen, onClose }: { mod: AdminModule; open: b
     return { m, items };
   }).filter((x) => x.items.length);
   const [f1, f2] = MODULE_FOOTER[mod];
+  // Someone with project work but no sales work sees that group as "Projects", not "CRM".
+  const projectsOnly = !["leads", "customers", "quotations", "reports"].some((k) => levelRank(access[k]) > 0) && ["projects", "service"].some((k) => levelRank(access[k]) > 0);
+  // Likewise, the Inventory group of someone who only sells at the counter is named "POS".
+  const posOnly = levelRank(access["pos"]) > 0 && levelRank(access["inventory"]) === 0;
+  const label = (m: AdminModule) => (m === "crm" && projectsOnly ? "Projects" : m === "inventory" && posOnly ? "POS" : MODULE_LABEL[m]);
   const toggle = (m: AdminModule) => setOpen((o) => { const n = new Set(o); if (n.has(m)) n.delete(m); else n.add(m); return n; });
 
   return (
@@ -72,7 +77,7 @@ function Sidebar({ mod, open: drawerOpen, onClose }: { mod: AdminModule; open: b
             <div key={m} className={`grp${isOpen ? " open" : ""}${m === mod ? " cur" : ""}`}>
               <button type="button" className="grp-head" aria-expanded={isOpen} aria-controls={`grp-${m}`} onClick={() => toggle(m)}>
                 <span className="grp-ico"><Ico aria-hidden /></span>
-                <span className="grp-name">{MODULE_LABEL[m]}</span>
+                <span className="grp-name">{label(m)}</span>
                 <ChevronDown className="grp-chev" aria-hidden />
               </button>
               <div className="grp-body" id={`grp-${m}`}>
@@ -176,7 +181,7 @@ function Topbar({ mod, onMenu, menuOpen }: { mod: AdminModule; onMenu: () => voi
   const navigate = useNavigate();
   const placeholder = mod === "inventory" ? "Search products, invoices, parties…" : "Search leads, companies, quotations…";
   const [profile, setProfile] = useState(false);
-  const sub = useMemo(() => (user?.roles ?? roles).map((r) => ROLE_LABELS[r]).join(", "), [user, roles]);
+  const sub = useMemo(() => user?.designation || (user?.roles ?? roles).map((r) => ROLE_LABELS[r]).join(", "), [user, roles]);
 
   return (
     <header className="top">

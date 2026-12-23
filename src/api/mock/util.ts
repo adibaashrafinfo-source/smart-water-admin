@@ -31,7 +31,7 @@ export function requireUser(): MockUser {
   const u = currentUser();
   if (!u) throw new ApiError("unauthenticated", "Your session has ended. Please sign in again.");
   // A "full" grant in the permission matrix adds the abilities of the matching role.
-  const roles = effectiveRoles(u.roles);
+  const roles = effectiveRoles(u);
   return roles.length === u.roles.length ? u : { ...u, roles };
 }
 

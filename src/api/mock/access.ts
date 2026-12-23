@@ -1,17 +1,20 @@
 // Permission matrix as the API sees it: who may use which section, and what a "full" grant adds.
 import { load, transaction } from "./db";
-import { accessFor, impliedRoles, PERMISSION_ROWS, ROLE_ORDER, type Access } from "@/lib/rules/roles";
+import { accessFor, accessForSections, impliedRoles, PERMISSION_ROWS, ROLE_ORDER, type Access, type SectionKey } from "@/lib/rules/roles";
 import type { AppRole } from "../types";
 
 const PERM_VERSION = 2;
 
-export function userAccess(roles: readonly AppRole[]): Access {
-  return accessFor(roles, load().role_permissions);
+type Subject = { roles: readonly AppRole[]; sections?: readonly SectionKey[] | undefined };
+
+export function userAccess(user: Subject): Access {
+  if (user.sections && !user.roles.includes("admin")) return accessForSections(user.sections);
+  return accessFor(user.roles, load().role_permissions);
 }
 
-/** The user's own roles plus the abilities a "full" grant on a section implies (admins unchanged). */
-export function effectiveRoles(roles: readonly AppRole[]): AppRole[] {
-  return impliedRoles(roles, load().role_permissions);
+/** The user's own roles plus the abilities a "full" grant on a section implies (admins and per-user access unchanged). */
+export function effectiveRoles(user: Subject): AppRole[] {
+  return user.sections ? [...user.roles] : impliedRoles(user.roles, load().role_permissions);
 }
 
 /**

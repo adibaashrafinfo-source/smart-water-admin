@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -36,7 +37,6 @@ export function InvSettingsPage() {
   const { data: log } = useSuspenseQuery({ queryKey: ["admin", "audit", 1], queryFn: () => api.audit.list({ page: 1 }) });
   const refresh = () => client.invalidateQueries();
   const [tab, setTab] = useState<Tab>("Users and roles");
-  const [invite, setInvite] = useState(false);
   const all = tab === "Users and roles";
   const show = (t: Tab) => all || tab === t;
 
@@ -52,14 +52,14 @@ export function InvSettingsPage() {
           <h1>Access and system setup</h1>
           <p>Decide who can sell, see purchase prices or change stock. Set warehouses, VAT, price lists and the invoice layout.</p>
         </div>
-        <div className="acts"><button className="btn pri" type="button" onClick={() => setInvite(true)}>+ Invite user</button></div>
+        <div className="acts"><Link className="btn pri" to="/admin/settings/users">Manage users</Link></div>
       </div>
 
       <div className="tabs" role="tablist" style={{ flexWrap: "wrap" }}>{TABS.map((t) => <button key={t} type="button" role="tab" aria-selected={tab === t} className={`tab${tab === t ? " on" : ""}`} onClick={() => setTab(t)}>{t}</button>)}</div>
 
       {all && (
         <section className="card">
-          <div className="ch"><h3>Team members</h3><span className="muted">Sample users</span></div>
+          <div className="ch"><h3>Team members</h3><span className="muted">Add or change them under Settings, Users</span></div>
           <div className="scroll">
             <table className="tbl tight" style={{ minWidth: 720 }}>
               <thead><tr><th>User</th><th>Role</th><th>Warehouse</th><th>Last active</th><th>Status</th></tr></thead>
@@ -70,7 +70,7 @@ export function InvSettingsPage() {
                 return (
                   <tr key={u.id}>
                     <td><div className="who"><div className={`av ${["r", "", "t"][i % 3]}`}>{initials(u.full_name)}</div><div><b>{u.full_name}</b><small>{u.email}</small></div></div></td>
-                    <td>{u.roles.map((r) => ROLE_LABEL[r]).join(", ")}</td>
+                    <td>{u.designation || u.roles.map((r) => ROLE_LABEL[r]).join(", ")}</td>
                     <td>{u.roles.includes("admin") || u.roles.includes("accounts") ? "All" : wh ?? br ?? "—"}</td>
                     <td>{ago(u.last_active_at)}</td>
                     <td>{!u.is_active ? <span className="b b-red">Disabled</span> : invited ? <span className="b b-gray">Invited</span> : <span className="b b-ok">Active</span>}</td>
@@ -142,7 +142,6 @@ export function InvSettingsPage() {
 
       <Benefit title="Safe by design, simple to maintain" items={[["Cost stays private", "Cashiers sell without ever seeing purchase prices."], ["Branch-wise access", "Staff only work in their own warehouse."], ["Full activity log", "Price changes, discounts and stock edits are recorded."], ["No developer needed", "VAT, units and invoice layout are editable by admin."]]} />
 
-      {invite && <InviteDialog branches={master.branches} warehouses={master.warehouses} onClose={() => setInvite(false)} onDone={refresh} />}
     </>
   );
 }
@@ -297,45 +296,5 @@ function DemoData() {
         </DialogContent>
       </Dialog>
     </div>
-  );
-}
-
-function InviteDialog({ branches, warehouses, onClose, onDone }: { branches: { id: string; name: string }[]; warehouses: { id: string; name: string }[]; onClose: () => void; onDone: () => Promise<unknown> }) {
-  const [f, setF] = useState({ full_name: "", email: "", branch_id: branches[0]?.id ?? "", warehouse_id: warehouses[0]?.id ?? "", roles: ["cashier"] as AppRole[] });
-  const [result, setResult] = useState<{ email: string; temp: string } | null>(null);
-  const [busy, setBusy] = useState(false);
-  async function save() {
-    if (!f.full_name.trim() || !/^\S+@\S+\.\S+$/.test(f.email)) { toast.error("Enter a name and a valid email."); return; }
-    if (!f.roles.length) { toast.error("Choose at least one role."); return; }
-    setBusy(true);
-    try { const r = await api.users.invite({ ...f, warehouse_id: f.warehouse_id || undefined }); setResult({ email: r.user.email, temp: r.temp_password }); await onDone(); } catch (e) { err(e); } finally { setBusy(false); }
-  }
-  const toggle = (r: AppRole) => setF({ ...f, roles: f.roles.includes(r) ? f.roles.filter((x) => x !== r) : [...f.roles, r] });
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        {result ? (
-          <>
-            <DialogHeader><DialogTitle>User invited</DialogTitle><DialogDescription>Share this temporary password with {result.email}. It is shown only once.</DialogDescription></DialogHeader>
-            <div className="kv"><div><small>Temporary password</small><b style={{ fontFamily: "monospace", fontSize: 18 }}>{result.temp}</b></div></div>
-            <DialogFooter><button className="btn" type="button" onClick={() => { void navigator.clipboard?.writeText(result.temp); toast.success("Copied"); }}>Copy</button><button className="btn pri" type="button" onClick={onClose}>Done</button></DialogFooter>
-          </>
-        ) : (
-          <>
-            <DialogHeader><DialogTitle>Invite user</DialogTitle><DialogDescription>Choose their branch, warehouse and roles.</DialogDescription></DialogHeader>
-            <div className="stack" style={{ gap: 12 }}>
-              <div className="fld"><label htmlFor="iu-n">Full name</label><input id="iu-n" className="in" value={f.full_name} onChange={(e) => setF({ ...f, full_name: e.target.value })} /></div>
-              <div className="fld"><label htmlFor="iu-e">Email</label><input id="iu-e" className="in" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></div>
-              <div className="row"><div className="fld" style={{ flex: 1 }}><label htmlFor="iu-b">Branch</label><select id="iu-b" className="in" value={f.branch_id} onChange={(e) => setF({ ...f, branch_id: e.target.value })}>{branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select></div>
-                <div className="fld" style={{ flex: 1 }}><label htmlFor="iu-w">Warehouse</label><select id="iu-w" className="in" value={f.warehouse_id} onChange={(e) => setF({ ...f, warehouse_id: e.target.value })}><option value="">None</option>{warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}</select></div></div>
-              <fieldset><legend className="lbl" style={{ marginBottom: 6 }}>Roles</legend>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>{(Object.keys(ROLE_LABEL) as AppRole[]).map((r) => <label className="tg" key={r}><input type="checkbox" checked={f.roles.includes(r)} onChange={() => toggle(r)} /> {ROLE_LABEL[r]}</label>)}</div>
-              </fieldset>
-            </div>
-            <DialogFooter><button className="btn" type="button" onClick={onClose}>Cancel</button><button className="btn pri" type="button" disabled={busy} onClick={save}>Invite</button></DialogFooter>
-          </>
-        )}
-      </DialogContent>
-    </Dialog>
   );
 }
