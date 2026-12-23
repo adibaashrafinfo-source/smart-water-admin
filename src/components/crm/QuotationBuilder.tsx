@@ -158,7 +158,7 @@ export function QuotationBuilder({ id }: { id: string }) {
           <div className="card adv">
             <div className="ch"><h3>PDF preview</h3></div>
             <div style={{ border: "1px solid var(--line)", borderRadius: 12, overflow: "hidden" }}>
-              <div style={{ background: "linear-gradient(120deg,#4FA83F,#2F7D32)", color: "#fff", padding: "14px 16px", font: "600 17px Oswald,sans-serif" }}>Smart Water & Technologies · Quotation</div>
+              <div style={{ background: "linear-gradient(120deg,#4FA83F,#2F7D32)", color: "#fff", padding: "14px 16px", font: "600 17px var(--font-ui)" }}>Smart Water & Technologies · Quotation</div>
               <div style={{ padding: "14px 16px", fontSize: 12.5, display: "flex", flexDirection: "column", gap: 6 }}>
                 <div><b>To:</b> {q.customer}</div><div><b>Ref:</b> {q.number} · v{q.version}</div><div><b>Total:</b> BDT {formatLakh(t.total)}</div><div className="muted">Today's Technology For Tomorrow's Environment</div>
               </div>
@@ -200,7 +200,7 @@ function BrandOptions({ line, index, edit, onChange }: { line: QuoteLine; index:
         {opts.map((o) => { const sel = o.brand === line.brand; return (
           <div key={o.id} className="card" style={{ boxShadow: "none", ...(sel ? { border: "2px solid var(--navy)" } : {}) }}>
             <span className={`b ${sel ? "b-navy" : "b-teal"}`}>{o.label}{sel ? " · Selected" : ""}</span>
-            <h4 style={{ font: "600 17px Inter,sans-serif", marginTop: 8 }}>{o.brand}</h4>
+            <h4 style={{ font: "600 17px var(--font-ui)", marginTop: 8 }}>{o.brand}</h4>
             <p className="muted">BDT {formatLakh(o.price)} for {line.qty} {line.qty === 1 ? "pc" : "pcs"}</p><p className="muted">{o.note}</p>
             {edit && <div className="row" style={{ marginTop: 8 }}>{!sel && <button type="button" className="lnk" onClick={() => onChange(opts, o)}>Select</button>}<button type="button" className="lnk" onClick={() => onChange(opts.filter((x) => x.id !== o.id))}>Remove</button></div>}
           </div>

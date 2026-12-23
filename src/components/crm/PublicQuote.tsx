@@ -10,9 +10,9 @@ export function PublicQuote({ token }: { token: string }) {
   if (error || !q) return <main style={{ padding: 40, textAlign: "center" }}><h1>Quotation not found</h1><p>This link is not valid or has been replaced by a newer version. Please contact Smart Water & Technologies.</p></main>;
   async function accept() { try { await api.quotations.publicAccept({ token }); setMsg("Thank you. We have received your acceptance and will contact you shortly."); await refetch(); } catch (e) { setMsg(e instanceof Error ? e.message : "Could not accept."); } }
   return (
-    <main style={{ maxWidth: 860, margin: "0 auto", padding: "24px 16px", fontFamily: "Inter, sans-serif" }}>
+    <main style={{ maxWidth: 860, margin: "0 auto", padding: "24px 16px", fontFamily: "var(--font-ui)" }}>
       <div style={{ background: "linear-gradient(120deg,#4FA83F,#2F7D32)", color: "#fff", padding: "18px 22px", borderRadius: 14 }}>
-        <div style={{ font: "600 22px Oswald,sans-serif" }}>Smart Water & Technologies · Quotation</div>
+        <div style={{ font: "600 22px var(--font-ui)" }}>Smart Water & Technologies · Quotation</div>
         <div style={{ opacity: 0.9 }}>{q.number} · Version {q.version} · Valid until {formatDate(q.valid_until)}</div>
       </div>
       <p style={{ marginTop: 16 }}><b>To:</b> {q.customer}{q.contact ? ` · Attn: ${q.contact}` : ""}</p>
@@ -28,7 +28,7 @@ export function PublicQuote({ token }: { token: string }) {
         <div style={{ display: "flex", justifyContent: "space-between" }}><span>VAT ({q.totals.vat_rate}%)</span><b>{formatLakh(q.totals.vat)}</b></div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 18, color: "#0F5BA8" }}><b>Total (BDT)</b><b>{formatLakh(q.totals.total)}</b></div>
       </div>
-      <h2 style={{ font: "600 18px Oswald,sans-serif", marginTop: 24 }}>Terms</h2>
+      <h2 style={{ font: "600 18px var(--font-ui)", marginTop: 24 }}>Terms</h2>
       <p><b>Delivery:</b> {q.terms.delivery}<br /><b>Payment:</b> {q.terms.payment}<br /><b>Warranty:</b> {q.terms.warranty}</p>
       <div style={{ marginTop: 20 }}>
         {q.status === "Sent" ? <button type="button" onClick={accept} style={{ background: "#0F5BA8", color: "#fff", padding: "12px 22px", borderRadius: 10, fontWeight: 600, minHeight: 44 }}>Accept this quotation</button> : <p><b>Status:</b> {q.status === "Approved" ? "Accepted" : q.status}</p>}

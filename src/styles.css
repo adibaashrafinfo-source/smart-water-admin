@@ -37,6 +37,10 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+:root {
+  --font-ui: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -70,8 +74,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-display: "Oswald", sans-serif;
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-ui);
   --color-brand-red: var(--brand-red);
   --color-brand-red-dark: var(--brand-red-dark);
   --color-brand-maroon: var(--brand-maroon);
@@ -218,5 +222,5 @@
 .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:48px 24px;color:var(--muted-foreground)}
 .empty .ei{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--brand-navy-light);color:var(--brand-navy)}
 .empty b{color:var(--foreground);font-size:15px}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;flex:0 0 252px}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;flex:0 0 264px}
 .top{position:sticky;top:0;z-index:20}

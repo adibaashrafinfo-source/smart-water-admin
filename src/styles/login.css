@@ -7,15 +7,14 @@
 .swl-orb.o2{width:40vmax;height:40vmax;right:-8vmax;top:8vmax;background:radial-gradient(circle,#1fb8a6,transparent 68%);animation-delay:-6s}
 .swl-orb.o3{width:36vmax;height:36vmax;left:38%;bottom:-18vmax;background:radial-gradient(circle,#4fa83f,transparent 68%);animation-delay:-11s;animation-duration:22s}
 .swl-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(160,210,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,210,255,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(70% 70% at 50% 45%,#000,transparent)}
-.swl-bubble{position:absolute;bottom:-60px;left:calc(var(--i) * 8.3% + 2%);width:calc(10px + var(--i) * 1.7px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(190,235,255,.35);background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(120,200,255,.12) 40%,transparent 70%);animation:swl-rise 14s linear infinite;animation-delay:calc(var(--i) * -2.3s);opacity:0}
 .swl-wrap{width:100%;max-width:1180px;margin:auto;padding:40px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,460px);gap:64px;align-items:center}
 .swl-hero>*{animation:swl-in .8s cubic-bezier(.2,.8,.2,1) both}
 .swl-hero>:nth-child(2){animation-delay:.1s}.swl-hero>:nth-child(3){animation-delay:.18s}.swl-hero>:nth-child(4){animation-delay:.26s}.swl-hero>:nth-child(5){animation-delay:.34s}
 .swl-brand{display:flex;align-items:center;gap:14px}
 .swl-mark{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 10px 34px rgba(31,184,166,.45);animation:swl-float 6s ease-in-out infinite}
-.swl-brand b{display:block;font:600 18px/1.3 Poppins,sans-serif}
+.swl-brand b{display:block;font:600 18px/1.3 var(--font-ui)}
 .swl-brand small{display:block;font-size:12px;color:#8fd8c9}
-.swl .swl-hero h1{font:700 clamp(34px,4.6vw,58px)/1.1 Poppins,sans-serif;letter-spacing:-.02em;margin:44px 0 18px;color:#fff}
+.swl .swl-hero h1{font:700 clamp(34px,4.6vw,58px)/1.1 var(--font-ui);letter-spacing:-.02em;margin:44px 0 18px;color:#fff}
 .swl-hero h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#5cc8ff,#4fe0c0,#9be36d,#5cc8ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:swl-flow 7s linear infinite}
 .swl-hero p{max-width:480px;font-size:16px;line-height:1.7;color:#a9c3d8}
 .swl-pills{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
@@ -33,7 +32,7 @@
 .swl-shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(160,220,255,.16),transparent 65%)}
 .swl-glass>*:not(.swl-shine){position:relative;z-index:1}
 .swl-eyebrow{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#4fe0c0}
-.swl .swl-glass h2{font:600 32px/1.2 Poppins,sans-serif;margin:6px 0;color:#fff}
+.swl .swl-glass h2{font:600 32px/1.2 var(--font-ui);margin:6px 0;color:#fff}
 .swl-glass header p{font-size:13.5px;color:#a9c3d8;margin:0}
 .swl-field{display:flex;flex-direction:column;gap:7px}
 .swl-field label{font-size:13px;font-weight:600;color:#cfe4f5}
@@ -48,7 +47,7 @@
 .swl-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
 .swl-row input{accent-color:#1fb8a6;width:16px;height:16px}
 .swl-link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:600;color:#5cc8ff}
-.swl-submit{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:16px;cursor:pointer;font:600 15px Poppins,sans-serif;color:#fff;background:linear-gradient(100deg,#1479c9,#12877f,#2f8a35,#1479c9);background-size:300% 100%;box-shadow:0 14px 34px -10px rgba(31,184,166,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:swl-flow 9s linear infinite;transition:transform .18s,filter .18s}
+.swl-submit{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:16px;cursor:pointer;font:600 15px var(--font-ui);color:#fff;background:linear-gradient(100deg,#1479c9,#12877f,#2f8a35,#1479c9);background-size:300% 100%;box-shadow:0 14px 34px -10px rgba(31,184,166,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:swl-flow 9s linear infinite;transition:transform .18s,filter .18s}
 .swl-submit::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:swl-sweep 4s ease-in-out infinite}
 .swl-submit:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .swl-submit:active{transform:translateY(0) scale(.98)}
@@ -70,11 +69,10 @@
 @keyframes swl-rim-spin{to{transform:rotate(360deg)}}
 @keyframes swl-drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.15)}}
 @keyframes swl-blob{to{transform:translate(45%,35%) rotate(60deg) scale(1.15)}}
-@keyframes swl-rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.8}50%{transform:translate3d(24px,-55vh,0)}85%{opacity:.5}100%{transform:translate3d(-10px,-112vh,0);opacity:0}}
 @keyframes swl-in{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
 @keyframes swl-card{from{opacity:0;transform:translateY(40px) scale(.95)}}
 @keyframes swl-float{50%{transform:translateY(-6px)}}
 @keyframes swl-flow{to{background-position:-300% 0}}
 @keyframes swl-sweep{0%,55%{left:-40%}100%{left:130%}}
 @media(max-width:920px){.swl-wrap{grid-template-columns:minmax(0,480px);justify-content:center;gap:28px;padding:28px 16px}.swl-hero{text-align:center}.swl-brand{justify-content:center;text-align:left}.swl .swl-hero h1{margin:22px 0 0;font-size:30px}.swl-hero>p,.swl-pills,.swl-office{display:none}.swl-glass{padding:26px 20px;border-radius:26px}}
-@media(prefers-reduced-motion:reduce){.swl *,.swl *::before,.swl *::after{animation:none!important;transition:none!important}.swl-bubble{display:none}}
+@media(prefers-reduced-motion:reduce){.swl *,.swl *::before,.swl *::after{animation:none!important;transition:none!important}}

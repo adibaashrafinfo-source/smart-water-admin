@@ -80,7 +80,6 @@ function LoginPage() {
       <div className="swl-bg" aria-hidden="true">
         <i className="swl-orb o1" /><i className="swl-orb o2" /><i className="swl-orb o3" />
         <div className="swl-grid" />
-        {Array.from({ length: 12 }, (_, i) => <span key={i} className="swl-bubble" style={{ ["--i" as string]: i }} />)}
       </div>
 
       <main className="swl-wrap">
